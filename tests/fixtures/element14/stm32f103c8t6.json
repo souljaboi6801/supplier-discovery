@@ -1,0 +1,882 @@
+{
+ "status": 200,
+ "body": {
+  "manufacturerPartNumberSearchReturn": {
+   "numberOfResults": 4,
+   "products": [
+    {
+     "sku": "1447637",
+     "displayName": "STMICROELECTRONICS - STM32F103C8T6 - ARM MCU, Motor Control, STM32 Family STM32F1 Series Microcontrollers, ARM Cortex-M3, 32 bit, 72 MHz",
+     "productStatus": "STOCKED",
+     "rohsStatusCode": "YES",
+     "packSize": 1,
+     "unitOfMeasure": "EACH",
+     "id": "pf_IN1_1447637_0",
+     "image": {
+      "baseName": "/GE48LQFP05-40.jpg",
+      "vrntPath": "farnell/"
+     },
+     "datasheets": [
+      {
+       "type": "T",
+       "description": "Technical Data Sheet (1.87MB) EN",
+       "url": "http://www.farnell.com/datasheets/4595259.pdf"
+      }
+     ],
+     "prices": [
+      {
+       "to": 9,
+       "from": 1,
+       "cost": 771.17
+      },
+      {
+       "to": 24,
+       "from": 10,
+       "cost": 540.22
+      },
+      {
+       "to": 49,
+       "from": 25,
+       "cost": 478.82
+      },
+      {
+       "to": 99,
+       "from": 50,
+       "cost": 459.82
+      },
+      {
+       "to": 249,
+       "from": 100,
+       "cost": 440.82
+      },
+      {
+       "to": 499,
+       "from": 250,
+       "cost": 424.25
+      },
+      {
+       "to": 999999999,
+       "from": 500,
+       "cost": 409.64
+      }
+     ],
+     "inv": 89645,
+     "vendorId": "1000296",
+     "vendorName": "STMICROELECTRONICS",
+     "brandName": "STMICROELECTRONICS",
+     "translatedManufacturerPartNumber": "STM32F103C8T6",
+     "translatedMinimumOrderQuality": 1,
+     "attributes": [
+      {
+       "attributeLabel": "tariffCode",
+       "attributeValue": "85423100"
+      },
+      {
+       "attributeLabel": "Operating Frequency Max",
+       "attributeValue": "72"
+      },
+      {
+       "attributeLabel": "euEccn",
+       "attributeValue": "NLR"
+      },
+      {
+       "attributeLabel": "Program Memory Size",
+       "attributeValue": "64"
+      },
+      {
+       "attributeLabel": "rohsCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "IC Case / Package",
+       "attributeValue": "LQFP"
+      },
+      {
+       "attributeLabel": "Device Core",
+       "attributeValue": "ARM Cortex-M3"
+      },
+      {
+       "attributeLabel": "MCU Series",
+       "attributeValue": "STM32F1"
+      },
+      {
+       "attributeLabel": "Supply Voltage Min",
+       "attributeValue": "2"
+      },
+      {
+       "attributeLabel": "hazardous",
+       "attributeValue": "false"
+      },
+      {
+       "attributeLabel": "rohsPhthalatesCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "Operating Temperature Min",
+       "attributeValue": "-40"
+      },
+      {
+       "attributeLabel": "isCanonical",
+       "attributeValue": "Y"
+      },
+      {
+       "attributeLabel": "MCU Family",
+       "attributeValue": "STM32"
+      },
+      {
+       "attributeLabel": "No. of Pins",
+       "attributeValue": "48"
+      },
+      {
+       "attributeLabel": "Data Bus Width",
+       "attributeValue": "32 bit"
+      },
+      {
+       "attributeLabel": "ADC Resolution",
+       "attributeValue": "12Bit"
+      },
+      {
+       "attributeLabel": "MSL",
+       "attributeValue": "MSL 2 - 1 year"
+      },
+      {
+       "attributeLabel": "No. of I/O's",
+       "attributeValue": "37"
+      },
+      {
+       "attributeLabel": "Product Range",
+       "attributeValue": "STM32 Family STM32F1 Series Microcontrollers"
+      },
+      {
+       "attributeLabel": "IC Mounting",
+       "attributeValue": "Surface Mount"
+      },
+      {
+       "attributeLabel": "Qualification",
+       "attributeValue": "-"
+      },
+      {
+       "attributeLabel": "SVHC",
+       "attributeValue": "No SVHC (25-Jun-2025)"
+      },
+      {
+       "attributeLabel": "Supply Voltage Max",
+       "attributeValue": "3.6"
+      },
+      {
+       "attributeLabel": "RAM Memory Size",
+       "attributeValue": "20"
+      },
+      {
+       "attributeLabel": "productTraceability",
+       "attributeValue": "No"
+      },
+      {
+       "attributeLabel": "usEccn",
+       "attributeValue": "3A991.a.2"
+      },
+      {
+       "attributeLabel": "ADC Channels",
+       "attributeValue": "10"
+      },
+      {
+       "attributeLabel": "Interfaces",
+       "attributeValue": "CAN, I2C, SPI, USART, USB"
+      },
+      {
+       "attributeLabel": "Operating Temperature Max",
+       "attributeValue": "85"
+      }
+     ],
+     "related": {
+      "containAlternatives": false,
+      "containcontainRoHSAlternatives": false,
+      "containAccessories": false,
+      "containcontainRoHSAccessories": false
+     },
+     "stock": {
+      "level": 89645,
+      "leastLeadTime": 288,
+      "status": 1,
+      "shipsFromMultipleWarehouses": false,
+      "breakdown": [
+       {
+        "inv": 0,
+        "region": "SG",
+        "lead": 292,
+        "warehouse": "SG1"
+       },
+       {
+        "inv": 89645,
+        "region": "UK",
+        "lead": 288,
+        "warehouse": "UK1"
+       }
+      ],
+      "regionalBreakdown": [
+       {
+        "level": 0,
+        "leastLeadTime": 292,
+        "status": 1,
+        "warehouse": "SG",
+        "shipsFromMultipleWarehouses": false
+       },
+       {
+        "level": 89645,
+        "leastLeadTime": 288,
+        "status": 1,
+        "warehouse": "UK",
+        "shipsFromMultipleWarehouses": false
+       }
+      ]
+     },
+     "countryOfOrigin": "TW",
+     "comingSoon": false,
+     "inventoryCode": 5,
+     "nationalClassCode": null,
+     "publishingModule": null,
+     "releaseStatusCode": 4,
+     "isSpecialOrder": false,
+     "isAwaitingRelease": false,
+     "reeling": false,
+     "discountReason": 30,
+     "brandId": "1000296"
+    },
+    {
+     "sku": "3129604",
+     "displayName": "STMICROELECTRONICS - STM32F103C8T6TR - ARM MCU, STM32 Family STM32F1 Series Microcontrollers, ARM Cortex-M3, 32 bit, 72 MHz, 64 KB",
+     "productStatus": "STOCKED",
+     "rohsStatusCode": "YES",
+     "packSize": 1,
+     "unitOfMeasure": "EACH (SUPPLIED ON CUT TAPE)",
+     "id": "pf_IN1_3129604_0",
+     "image": {
+      "baseName": "/GE48LQFP05-40.jpg",
+      "vrntPath": "farnell/"
+     },
+     "datasheets": [
+      {
+       "type": "T",
+       "description": "Technical Data Sheet (133.00B) EN",
+       "url": "https://4donline.ihs.com/images/VipMasterIC/IC/SGST/SGST-S-A0001117293/SGST-S-A0001117293-1.pdf?hkey=6D3A4C79FDBF58556ACFDE234799DDF0"
+      }
+     ],
+     "prices": [
+      {
+       "to": 49,
+       "from": 5,
+       "cost": 503.73
+      },
+      {
+       "to": 99,
+       "from": 50,
+       "cost": 465.91
+      },
+      {
+       "to": 499,
+       "from": 100,
+       "cost": 428.08
+      },
+      {
+       "to": 999,
+       "from": 500,
+       "cost": 420.69
+      },
+      {
+       "to": 999999999,
+       "from": 1000,
+       "cost": 413.29
+      }
+     ],
+     "inv": 7056,
+     "vendorId": "1000296",
+     "vendorName": "STMICROELECTRONICS",
+     "brandName": "STMICROELECTRONICS",
+     "translatedManufacturerPartNumber": "STM32F103C8T6TR",
+     "translatedMinimumOrderQuality": 5,
+     "attributes": [
+      {
+       "attributeLabel": "tariffCode",
+       "attributeValue": "85423100"
+      },
+      {
+       "attributeLabel": "Operating Frequency Max",
+       "attributeValue": "72"
+      },
+      {
+       "attributeLabel": "euEccn",
+       "attributeValue": "NLR"
+      },
+      {
+       "attributeLabel": "Program Memory Size",
+       "attributeValue": "64"
+      },
+      {
+       "attributeLabel": "rohsCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "IC Case / Package",
+       "attributeValue": "LQFP"
+      },
+      {
+       "attributeLabel": "Device Core",
+       "attributeValue": "ARM Cortex-M3"
+      },
+      {
+       "attributeLabel": "MCU Series",
+       "attributeValue": "STM32F1"
+      },
+      {
+       "attributeLabel": "Supply Voltage Min",
+       "attributeValue": "2"
+      },
+      {
+       "attributeLabel": "hazardous",
+       "attributeValue": "false"
+      },
+      {
+       "attributeLabel": "rohsPhthalatesCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "Operating Temperature Min",
+       "attributeValue": "-40"
+      },
+      {
+       "attributeLabel": "isCanonical",
+       "attributeValue": "Y"
+      },
+      {
+       "attributeLabel": "MCU Family",
+       "attributeValue": "STM32"
+      },
+      {
+       "attributeLabel": "No. of Pins",
+       "attributeValue": "48"
+      },
+      {
+       "attributeLabel": "Data Bus Width",
+       "attributeValue": "32 bit"
+      },
+      {
+       "attributeLabel": "ADC Resolution",
+       "attributeValue": "12Bit"
+      },
+      {
+       "attributeLabel": "MSL",
+       "attributeValue": "MSL 2 - 1 year"
+      },
+      {
+       "attributeLabel": "No. of I/O's",
+       "attributeValue": "37"
+      },
+      {
+       "attributeLabel": "Product Range",
+       "attributeValue": "STM32 Family STM32F1 Series Microcontrollers"
+      },
+      {
+       "attributeLabel": "IC Mounting",
+       "attributeValue": "Surface Mount"
+      },
+      {
+       "attributeLabel": "Qualification",
+       "attributeValue": "-"
+      },
+      {
+       "attributeLabel": "SVHC",
+       "attributeValue": "No SVHC (25-Jun-2025)"
+      },
+      {
+       "attributeLabel": "Supply Voltage Max",
+       "attributeValue": "3.6"
+      },
+      {
+       "attributeLabel": "RAM Memory Size",
+       "attributeValue": "20"
+      },
+      {
+       "attributeLabel": "productTraceability",
+       "attributeValue": "No"
+      },
+      {
+       "attributeLabel": "usEccn",
+       "attributeValue": "3A991.a.2"
+      },
+      {
+       "attributeLabel": "ADC Channels",
+       "attributeValue": "10"
+      },
+      {
+       "attributeLabel": "Interfaces",
+       "attributeValue": "CAN, I2C, SPI, USART, USB"
+      },
+      {
+       "attributeLabel": "Operating Temperature Max",
+       "attributeValue": "85"
+      }
+     ],
+     "related": {
+      "containAlternatives": false,
+      "containcontainRoHSAlternatives": false,
+      "containAccessories": false,
+      "containcontainRoHSAccessories": false
+     },
+     "stock": {
+      "level": 7056,
+      "leastLeadTime": 288,
+      "status": 1,
+      "shipsFromMultipleWarehouses": true,
+      "breakdown": [
+       {
+        "inv": 1606,
+        "region": "SG",
+        "lead": 292,
+        "warehouse": "SG1"
+       },
+       {
+        "inv": 5450,
+        "region": "UK",
+        "lead": 288,
+        "warehouse": "UK1"
+       }
+      ],
+      "regionalBreakdown": [
+       {
+        "level": 1606,
+        "leastLeadTime": 292,
+        "status": 1,
+        "warehouse": "SG",
+        "shipsFromMultipleWarehouses": false
+       },
+       {
+        "level": 5450,
+        "leastLeadTime": 288,
+        "status": 1,
+        "warehouse": "UK",
+        "shipsFromMultipleWarehouses": false
+       }
+      ]
+     },
+     "countryOfOrigin": "US",
+     "comingSoon": false,
+     "inventoryCode": 5,
+     "nationalClassCode": null,
+     "publishingModule": null,
+     "releaseStatusCode": 4,
+     "isSpecialOrder": false,
+     "isAwaitingRelease": false,
+     "reeling": false,
+     "discountReason": 30,
+     "brandId": "1000296"
+    },
+    {
+     "sku": "3129604RL",
+     "displayName": "STMICROELECTRONICS - STM32F103C8T6TR - ARM MCU, STM32 Family STM32F1 Series Microcontrollers, ARM Cortex-M3, 32 bit, 72 MHz, 64 KB",
+     "productStatus": "STOCKED",
+     "rohsStatusCode": "YES",
+     "packSize": 1,
+     "unitOfMeasure": "EACH (SUPPLIED ON CUT TAPE)",
+     "id": "pf_IN1_3129604RL_0",
+     "image": {
+      "baseName": "/GE48LQFP05-40.jpg",
+      "vrntPath": "farnell/"
+     },
+     "datasheets": [
+      {
+       "type": "T",
+       "description": "Technical Data Sheet (133.00B) EN",
+       "url": "https://4donline.ihs.com/images/VipMasterIC/IC/SGST/SGST-S-A0001117293/SGST-S-A0001117293-1.pdf?hkey=6D3A4C79FDBF58556ACFDE234799DDF0"
+      }
+     ],
+     "prices": [
+      {
+       "to": 49,
+       "from": 5,
+       "cost": 503.73
+      },
+      {
+       "to": 99,
+       "from": 50,
+       "cost": 465.91
+      },
+      {
+       "to": 499,
+       "from": 100,
+       "cost": 428.08
+      },
+      {
+       "to": 999,
+       "from": 500,
+       "cost": 420.69
+      },
+      {
+       "to": 999999999,
+       "from": 1000,
+       "cost": 413.29
+      }
+     ],
+     "inv": 7056,
+     "vendorId": "1000296",
+     "vendorName": "STMICROELECTRONICS",
+     "brandName": "STMICROELECTRONICS",
+     "translatedManufacturerPartNumber": "STM32F103C8T6TR",
+     "translatedMinimumOrderQuality": 10,
+     "attributes": [
+      {
+       "attributeLabel": "tariffCode",
+       "attributeValue": "85423100"
+      },
+      {
+       "attributeLabel": "Operating Frequency Max",
+       "attributeValue": "72"
+      },
+      {
+       "attributeLabel": "euEccn",
+       "attributeValue": "NLR"
+      },
+      {
+       "attributeLabel": "Program Memory Size",
+       "attributeValue": "64"
+      },
+      {
+       "attributeLabel": "rohsCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "IC Case / Package",
+       "attributeValue": "LQFP"
+      },
+      {
+       "attributeLabel": "Device Core",
+       "attributeValue": "ARM Cortex-M3"
+      },
+      {
+       "attributeLabel": "MCU Series",
+       "attributeValue": "STM32F1"
+      },
+      {
+       "attributeLabel": "Supply Voltage Min",
+       "attributeValue": "2"
+      },
+      {
+       "attributeLabel": "hazardous",
+       "attributeValue": "false"
+      },
+      {
+       "attributeLabel": "rohsPhthalatesCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "Operating Temperature Min",
+       "attributeValue": "-40"
+      },
+      {
+       "attributeLabel": "isCanonical",
+       "attributeValue": "N"
+      },
+      {
+       "attributeLabel": "MCU Family",
+       "attributeValue": "STM32"
+      },
+      {
+       "attributeLabel": "No. of Pins",
+       "attributeValue": "48"
+      },
+      {
+       "attributeLabel": "Data Bus Width",
+       "attributeValue": "32 bit"
+      },
+      {
+       "attributeLabel": "ADC Resolution",
+       "attributeValue": "12Bit"
+      },
+      {
+       "attributeLabel": "MSL",
+       "attributeValue": "MSL 2 - 1 year"
+      },
+      {
+       "attributeLabel": "No. of I/O's",
+       "attributeValue": "37"
+      },
+      {
+       "attributeLabel": "Product Range",
+       "attributeValue": "STM32 Family STM32F1 Series Microcontrollers"
+      },
+      {
+       "attributeLabel": "IC Mounting",
+       "attributeValue": "Surface Mount"
+      },
+      {
+       "attributeLabel": "Qualification",
+       "attributeValue": "-"
+      },
+      {
+       "attributeLabel": "SVHC",
+       "attributeValue": "No SVHC (25-Jun-2025)"
+      },
+      {
+       "attributeLabel": "Supply Voltage Max",
+       "attributeValue": "3.6"
+      },
+      {
+       "attributeLabel": "RAM Memory Size",
+       "attributeValue": "20"
+      },
+      {
+       "attributeLabel": "productTraceability",
+       "attributeValue": "No"
+      },
+      {
+       "attributeLabel": "usEccn",
+       "attributeValue": "3A991.a.2"
+      },
+      {
+       "attributeLabel": "ADC Channels",
+       "attributeValue": "10"
+      },
+      {
+       "attributeLabel": "Interfaces",
+       "attributeValue": "CAN, I2C, SPI, USART, USB"
+      },
+      {
+       "attributeLabel": "Operating Temperature Max",
+       "attributeValue": "85"
+      }
+     ],
+     "related": {
+      "containAlternatives": false,
+      "containcontainRoHSAlternatives": false,
+      "containAccessories": false,
+      "containcontainRoHSAccessories": false
+     },
+     "stock": {
+      "level": 7056,
+      "leastLeadTime": 288,
+      "status": 1,
+      "shipsFromMultipleWarehouses": true,
+      "breakdown": [
+       {
+        "inv": 1606,
+        "region": "SG",
+        "lead": 292,
+        "warehouse": "SG1"
+       },
+       {
+        "inv": 5450,
+        "region": "UK",
+        "lead": 288,
+        "warehouse": "UK1"
+       }
+      ],
+      "regionalBreakdown": [
+       {
+        "level": 1606,
+        "leastLeadTime": 292,
+        "status": 1,
+        "warehouse": "SG",
+        "shipsFromMultipleWarehouses": false
+       },
+       {
+        "level": 5450,
+        "leastLeadTime": 288,
+        "status": 1,
+        "warehouse": "UK",
+        "shipsFromMultipleWarehouses": false
+       }
+      ]
+     },
+     "countryOfOrigin": "US",
+     "comingSoon": false,
+     "inventoryCode": 5,
+     "nationalClassCode": null,
+     "publishingModule": null,
+     "releaseStatusCode": 4,
+     "isSpecialOrder": false,
+     "isAwaitingRelease": false,
+     "reeling": true,
+     "discountReason": 30,
+     "brandId": "1000296"
+    },
+    {
+     "sku": "4384370",
+     "displayName": "STMICROELECTRONICS - STM32F103C8T6TR - ARM MCU, STM32 Family STM32F1 Series Microcontrollers, ARM Cortex-M3, 32 bit, 72 MHz, 64 KB",
+     "productStatus": "STOCKED",
+     "rohsStatusCode": "YES",
+     "packSize": 1,
+     "unitOfMeasure": "EACH (SUPPLIED ON FULL REEL)",
+     "id": "pf_IN1_4384370_0",
+     "image": {
+      "baseName": "/GE48LQFP05-40.jpg",
+      "vrntPath": "farnell/"
+     },
+     "datasheets": [
+      {
+       "type": "T",
+       "description": "Technical Data Sheet (133.00B) EN",
+       "url": "https://4donline.ihs.com/images/VipMasterIC/IC/SGST/SGST-S-A0001117293/SGST-S-A0001117293-1.pdf?hkey=6D3A4C79FDBF58556ACFDE234799DDF0"
+      }
+     ],
+     "prices": [
+      {
+       "to": 7199,
+       "from": 2400,
+       "cost": 364.01
+      },
+      {
+       "to": 999999999,
+       "from": 7200,
+       "cost": 356.73
+      }
+     ],
+     "inv": 0,
+     "vendorId": "1000296",
+     "vendorName": "STMICROELECTRONICS",
+     "brandName": "STMICROELECTRONICS",
+     "translatedManufacturerPartNumber": "STM32F103C8T6TR",
+     "translatedMinimumOrderQuality": 2400,
+     "attributes": [
+      {
+       "attributeLabel": "tariffCode",
+       "attributeValue": "85381090"
+      },
+      {
+       "attributeLabel": "Operating Frequency Max",
+       "attributeValue": "72"
+      },
+      {
+       "attributeLabel": "euEccn",
+       "attributeValue": "NLR"
+      },
+      {
+       "attributeLabel": "Program Memory Size",
+       "attributeValue": "64"
+      },
+      {
+       "attributeLabel": "rohsCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "IC Case / Package",
+       "attributeValue": "LQFP"
+      },
+      {
+       "attributeLabel": "Device Core",
+       "attributeValue": "ARM Cortex-M3"
+      },
+      {
+       "attributeLabel": "MCU Series",
+       "attributeValue": "STM32F1"
+      },
+      {
+       "attributeLabel": "Supply Voltage Min",
+       "attributeValue": "2"
+      },
+      {
+       "attributeLabel": "hazardous",
+       "attributeValue": "false"
+      },
+      {
+       "attributeLabel": "rohsPhthalatesCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "Operating Temperature Min",
+       "attributeValue": "-40"
+      },
+      {
+       "attributeLabel": "isCanonical",
+       "attributeValue": "N"
+      },
+      {
+       "attributeLabel": "MCU Family",
+       "attributeValue": "STM32"
+      },
+      {
+       "attributeLabel": "No. of Pins",
+       "attributeValue": "48"
+      },
+      {
+       "attributeLabel": "Data Bus Width",
+       "attributeValue": "32 bit"
+      },
+      {
+       "attributeLabel": "ADC Resolution",
+       "attributeValue": "12Bit"
+      },
+      {
+       "attributeLabel": "No. of I/O's",
+       "attributeValue": "37"
+      },
+      {
+       "attributeLabel": "Product Range",
+       "attributeValue": "STM32 Family STM32F1 Series Microcontrollers"
+      },
+      {
+       "attributeLabel": "IC Mounting",
+       "attributeValue": "Surface Mount"
+      },
+      {
+       "attributeLabel": "Qualification",
+       "attributeValue": "-"
+      },
+      {
+       "attributeLabel": "SVHC",
+       "attributeValue": "No SVHC (25-Jun-2025)"
+      },
+      {
+       "attributeLabel": "Supply Voltage Max",
+       "attributeValue": "3.6"
+      },
+      {
+       "attributeLabel": "RAM Memory Size",
+       "attributeValue": "20"
+      },
+      {
+       "attributeLabel": "productTraceability",
+       "attributeValue": "No"
+      },
+      {
+       "attributeLabel": "usEccn",
+       "attributeValue": "3A991.a.2"
+      },
+      {
+       "attributeLabel": "ADC Channels",
+       "attributeValue": "10"
+      },
+      {
+       "attributeLabel": "Interfaces",
+       "attributeValue": "CAN, I2C, SPI, USART, USB"
+      },
+      {
+       "attributeLabel": "Operating Temperature Max",
+       "attributeValue": "85"
+      }
+     ],
+     "related": {
+      "containAlternatives": false,
+      "containcontainRoHSAlternatives": false,
+      "containAccessories": false,
+      "containcontainRoHSAccessories": false
+     },
+     "stock": {
+      "level": 0,
+      "leastLeadTime": 288,
+      "status": 0
+     },
+     "countryOfOrigin": "MY",
+     "comingSoon": false,
+     "inventoryCode": 5,
+     "nationalClassCode": null,
+     "publishingModule": null,
+     "releaseStatusCode": 4,
+     "isSpecialOrder": false,
+     "isAwaitingRelease": false,
+     "reeling": false,
+     "discountReason": 30,
+     "brandId": "1000296"
+    }
+   ]
+  }
+ }
+}

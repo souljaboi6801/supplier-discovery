@@ -1,0 +1,73 @@
+# CLAUDE.md — Supplier Discovery Agent
+
+Read this first in every session. Detailed docs live in `docs/`.
+
+## What this project is
+A procurement assistant for electronic components. The user gives a manufacturer part number (or a BOM), a quantity and a deadline. The agent fetches live offers from authorized distributor APIs (Mouser, Digi-Key, element14), compares price at that quantity, stock, MOQ and lead time, and returns a ranked list for the user to approve. If no supplier can deliver, it suggests datasheet-verified alternative parts using agentic RAG. After approval, it links the user to each distributor's own site to order.
+
+## About the developer
+- Nitesh: B.Tech AI & Data Science (2026). Strong in Python, LangChain, LangGraph, Pydantic, RAG, MCP, FastAPI, Supabase. NOT comfortable with React/TypeScript, so the whole project stays in Python.
+- Windows, `uv` (one `.venv` at the project root), Cursor editor.
+- Explain each step simply with a short metaphor before writing code. Build one phase at a time (see `docs/PLAN.md`). Don't jump ahead.
+
+## Stack
+- Python 3.12, `uv`
+- LangGraph + LangChain, Pydantic v2
+- LLMs: Groq (`openai/gpt-oss-20b`, `openai/gpt-oss-120b`) primary, Gemini backup, via one gateway module
+- Supabase: Postgres, pgvector, Storage, Auth, RLS; LangGraph Postgres checkpointer
+- FastAPI (thin: only agent endpoints)
+- Streamlit frontend
+- LangSmith (tracing + evals), pytest, GitHub Actions
+- Local embeddings: `sentence-transformers/all-MiniLM-L6-v2` (384 dims)
+
+## Non-negotiable rules
+1. **Numbers come from tools, never from the LLM.** Price, stock, MOQ and lead time come only from API responses. Code removes or rejects any number the LLM writes that no source gave.
+2. **Source priority:** Tier 1 distributor APIs → Tier 2 product pages → Tier 3 user files → Tier 4 Tavily (last resort, only to discover URLs).
+3. **Every result keeps its source** (`source_name`, `source_tier`, `product_url`, `fetched_at`).
+4. **Human approval** before export, before accepting an alternative part, and before showing order links.
+5. **No in-app ordering or payments, ever.** Only links to the distributor's own site (later: pre-filled carts).
+6. **Secrets:** only in `.env`. Never print, log or commit keys. The Supabase service key is used by FastAPI only, never in Streamlit.
+7. **Respect API limits:** cache responses in Supabase (`api_cache`), rate-limit per provider, retry with backoff.
+8. **Datasheet PDFs are copyrighted:** store in a private Storage bucket, never in Git.
+9. **"Similar" is never called "drop-in"** unless the must-match spec checks pass.
+
+## API limits to respect
+- Mouser Search: ~30 calls/min, 1,000/day. Attribution required.
+- element14 Product Search (Basic): 2 calls/s, 1,000/day. Use the India store for INR.
+- Digi-Key Product Information v4: OAuth2 client credentials (2-legged), token ~10 min. 1,000 calls/day (X-RateLimit headers). Use keyword search: `productdetails` 404s when several manufacturers share an MPN.
+
+## Repo layout (target)
+```
+supplier-discovery/
+├── CLAUDE.md
+├── docs/            PROJECT_BRIEF, ARCHITECTURE, PLAN, DATA_MODEL, EVALS
+├── src/supplier_agent/
+│   ├── config.py          settings from .env (pydantic-settings)
+│   ├── models.py          Pydantic models
+│   ├── db.py              Supabase client + helpers
+│   ├── llm.py             LLM gateway (fallback, retries, cost cap)
+│   ├── sources/           mouser.py, digikey.py, element14.py, web_extract.py, tavily.py, files.py
+│   ├── graph/             state.py, nodes/, build.py
+│   ├── rag/               ingest.py, specs.py, retriever.py, alternatives.py
+│   ├── ranking.py
+│   └── api/               FastAPI app
+├── app/                   Streamlit pages
+├── supabase/migrations/   SQL
+├── evals/                 datasets + runners
+└── tests/
+```
+
+## Commands
+- Install: `uv sync`
+- Tests: `uv run pytest` (offline, recorded fixtures) · `uv run pytest -m live` (real APIs, Supabase, Groq)
+- Setup checks: `uv run python scripts/check_setup.py` · migrations: `uv run python scripts/migrate.py`
+- One search from the CLI: `uv run python scripts/search.py "need 100 STM32F103C8T6 by 2027-01-31"`, then `--approve <thread_id> [--pick 0=OFFER_ID]` or `--reject <thread_id>`
+- Search eval (30 parts, real APIs): `uv run python evals/run_search_eval.py --label "what changed"` (adds a row to `docs/EVALS.md`)
+- Windows: async Postgres (checkpointer) needs `asyncio.run(..., loop_factory=asyncio.SelectorEventLoop)`
+- API: `uv run uvicorn supplier_agent.api.main:app --loop asyncio:SelectorEventLoop` (add `--reload` while developing; docs at `/docs`)
+- UI: `uv run streamlit run app/Home.py`
+
+## Definition of done (every phase)
+- Code + tests pass
+- One short note in `docs/PLAN.md` progress log
+- No secrets in the diff

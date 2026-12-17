@@ -1,0 +1,154 @@
+{
+ "Errors": [],
+ "SearchResults": {
+  "NumberOfResult": 1,
+  "Parts": [
+   {
+    "Availability": "60300 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Timers & Support Products Precision",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_PDIP-8_P_t.jpg",
+    "Category": "Timers & Support Products",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "NE555P",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-NE555P",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "50"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹56.37",
+      "RawPrice": 56.37,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹39.27",
+      "RawPrice": 39.27,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 50,
+      "Price": "₹32.77",
+      "RawPrice": 32.77,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹30.38",
+      "RawPrice": 30.38,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹28.18",
+      "RawPrice": 28.18,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹26.85",
+      "RawPrice": 26.85,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹25.80",
+      "RawPrice": 25.8,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹25.03",
+      "RawPrice": 25.03,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹24.84",
+      "RawPrice": 24.84,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/NE555P?qs=rkhjVJ6%2F3EIf4CWgjIKuKQ%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0004404
+    },
+    "AvailabilityInStock": "60300",
+    "AvailabilityOnOrder": [
+     {
+      "Quantity": 47000,
+      "Date": "2027-09-20T00:00:00"
+     }
+    ],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542399000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542390000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542390090"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542390990"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542399000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542399999"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "United States",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   }
+  ]
+ }
+}

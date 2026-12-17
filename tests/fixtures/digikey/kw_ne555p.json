@@ -1,0 +1,2529 @@
+{
+ "status": 200,
+ "body": {
+  "Products": [
+   {
+    "Description": {
+     "ProductDescription": "IC OSC SINGLE TIMER 100KHZ 8-DIP",
+     "DetailedDescription": "555 Type, Timer/Oscillator (Single) IC 100kHz 8-PDIP"
+    },
+    "Manufacturer": {
+     "Id": 296,
+     "Name": "Texas Instruments"
+    },
+    "ManufacturerProductNumber": "NE555P",
+    "UnitPrice": 55.2,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/texas-instruments/NE555P/277057",
+    "DatasheetUrl": "https://www.ti.com/lit/ds/symlink/na555.pdf?ts=1779184670697&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FNA555",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4040082%7EP%7E8.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "296-NE555P-ND",
+      "PackageType": {
+       "Id": 6,
+       "Name": "Tube"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 55.2,
+        "TotalPrice": 55.2
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 38.64,
+        "TotalPrice": 386.4
+       },
+       {
+        "BreakQuantity": 50,
+        "UnitPrice": 32.147,
+        "TotalPrice": 1607.35
+       },
+       {
+        "BreakQuantity": 100,
+        "UnitPrice": 30.1262,
+        "TotalPrice": 3012.62
+       },
+       {
+        "BreakQuantity": 250,
+        "UnitPrice": 27.99304,
+        "TotalPrice": 6998.26
+       },
+       {
+        "BreakQuantity": 500,
+        "UnitPrice": 26.70752,
+        "TotalPrice": 13353.76
+       },
+       {
+        "BreakQuantity": 1000,
+        "UnitPrice": 25.6503,
+        "TotalPrice": 25650.3
+       },
+       {
+        "BreakQuantity": 2500,
+        "UnitPrice": 24.92615,
+        "TotalPrice": 62315.375
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 41979,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "QuantityAvailable": 41979,
+    "ProductStatus": {
+     "Id": 0,
+     "Status": "Active"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": true,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [
+     {
+      "ParameterId": 183,
+      "ParameterText": "Type",
+      "ParameterType": "String",
+      "ValueId": "243489",
+      "ValueText": "555 Type, Timer/Oscillator (Single)"
+     },
+     {
+      "ParameterId": 435,
+      "ParameterText": "Count",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 139,
+      "ParameterText": "Frequency",
+      "ParameterType": "String",
+      "ValueId": "68724",
+      "ValueText": "100kHz"
+     },
+     {
+      "ParameterId": 276,
+      "ParameterText": "Voltage - Supply",
+      "ParameterType": "String",
+      "ValueId": "208636",
+      "ValueText": "4.5V ~ 16V"
+     },
+     {
+      "ParameterId": 2095,
+      "ParameterText": "Current - Supply",
+      "ParameterType": "UnitOfMeasure",
+      "ValueId": "10 mA",
+      "ValueText": "10 mA"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "38976",
+      "ValueText": "0°C ~ 70°C"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "294032",
+      "ValueText": "8-DIP (0.300\", 7.62mm)"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "294755",
+      "ValueText": "8-PDIP"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "411897",
+      "ValueText": "Through Hole"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 6589,
+     "Name": "NE555"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "26",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 818,
+     "Name": "-"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "Not Applicable",
+     "ExportControlClassNumber": "EAR99",
+     "HtsusCode": "8542.39.0070"
+    },
+    "OtherNames": [
+     "NE555PG4",
+     "2156-NE555P",
+     "296-49463-1-ND",
+     "-296-1411-5",
+     "-NE555PE4",
+     "296-41585-5-ND",
+     "296-49463-6INACTIVE",
+     "296-49463-1INACTIVE",
+     "-296-1411-5-ND",
+     "296-41585-5",
+     "-NE555PE4-NDR",
+     "296-49463-6",
+     "-NE555P-NDR",
+     "TEXTISNE555P",
+     "296-1411-5",
+     "296-1411",
+     "296-49463-6-ND",
+     "296-49463-1",
+     "NE555PE4-ND",
+     "296-1411-5-ND",
+     "296-NE555P",
+     "NE555PE4"
+    ]
+   },
+   {
+    "Description": {
+     "ProductDescription": "IC OSC SNGL TIMER 100KHZ 8-TSSOP",
+     "DetailedDescription": "555 Type, Timer/Oscillator (Single) IC 100kHz 8-TSSOP"
+    },
+    "Manufacturer": {
+     "Id": 296,
+     "Name": "Texas Instruments"
+    },
+    "ManufacturerProductNumber": "NE555PWR",
+    "UnitPrice": 28.07,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/texas-instruments/NE555PWR/1571970",
+    "DatasheetUrl": "https://www.ti.com/lit/ds/symlink/na555.pdf?ts=1779184670697&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FNA555",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/3985/296%7E4221848%7EPW%7E8.JPG",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "296-29904-2-ND",
+      "PackageType": {
+       "Id": 1,
+       "Name": "Tape & Reel (TR)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 2000,
+        "UnitPrice": 11.63227,
+        "TotalPrice": 23264.54
+       },
+       {
+        "BreakQuantity": 4000,
+        "UnitPrice": 11.24937,
+        "TotalPrice": 44997.48
+       },
+       {
+        "BreakQuantity": 6000,
+        "UnitPrice": 11.05734,
+        "TotalPrice": 66344.04
+       },
+       {
+        "BreakQuantity": 10000,
+        "UnitPrice": 10.84477,
+        "TotalPrice": 108447.7
+       },
+       {
+        "BreakQuantity": 14000,
+        "UnitPrice": 10.72046,
+        "TotalPrice": 150086.44
+       },
+       {
+        "BreakQuantity": 20000,
+        "UnitPrice": 10.60091,
+        "TotalPrice": 212018.2
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 2000,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 2000,
+      "StandardPackage": 2000,
+      "DigiReelFee": 0.0
+     },
+     {
+      "DigiKeyProductNumber": "296-29904-1-ND",
+      "PackageType": {
+       "Id": 2,
+       "Name": "Cut Tape (CT)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 28.07,
+        "TotalPrice": 28.07
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 19.086,
+        "TotalPrice": 190.86
+       },
+       {
+        "BreakQuantity": 25,
+        "UnitPrice": 16.878,
+        "TotalPrice": 421.95
+       },
+       {
+        "BreakQuantity": 100,
+        "UnitPrice": 14.4924,
+        "TotalPrice": 1449.24
+       },
+       {
+        "BreakQuantity": 250,
+        "UnitPrice": 13.34908,
+        "TotalPrice": 3337.27
+       },
+       {
+        "BreakQuantity": 500,
+        "UnitPrice": 12.66422,
+        "TotalPrice": 6332.11
+       },
+       {
+        "BreakQuantity": 1000,
+        "UnitPrice": 12.09819,
+        "TotalPrice": 12098.19
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 2272,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "StandardPackage": 1,
+      "DigiReelFee": 0.0
+     },
+     {
+      "DigiKeyProductNumber": "296-29904-6-ND",
+      "PackageType": {
+       "Id": 243,
+       "Name": "Digi-Reel®"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 28.07,
+        "TotalPrice": 28.07
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 19.086,
+        "TotalPrice": 190.86
+       },
+       {
+        "BreakQuantity": 25,
+        "UnitPrice": 16.878,
+        "TotalPrice": 421.95
+       },
+       {
+        "BreakQuantity": 100,
+        "UnitPrice": 14.4924,
+        "TotalPrice": 1449.24
+       },
+       {
+        "BreakQuantity": 250,
+        "UnitPrice": 13.34908,
+        "TotalPrice": 3337.27
+       },
+       {
+        "BreakQuantity": 500,
+        "UnitPrice": 12.66422,
+        "TotalPrice": 6332.11
+       },
+       {
+        "BreakQuantity": 1000,
+        "UnitPrice": 12.09819,
+        "TotalPrice": 12098.19
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 2272,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "StandardPackage": 1,
+      "DigiReelFee": 452.0
+     }
+    ],
+    "QuantityAvailable": 2272,
+    "ProductStatus": {
+     "Id": 0,
+     "Status": "Active"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": true,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [
+     {
+      "ParameterId": 183,
+      "ParameterText": "Type",
+      "ParameterType": "String",
+      "ValueId": "243489",
+      "ValueText": "555 Type, Timer/Oscillator (Single)"
+     },
+     {
+      "ParameterId": 435,
+      "ParameterText": "Count",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 139,
+      "ParameterText": "Frequency",
+      "ParameterType": "String",
+      "ValueId": "68724",
+      "ValueText": "100kHz"
+     },
+     {
+      "ParameterId": 276,
+      "ParameterText": "Voltage - Supply",
+      "ParameterType": "String",
+      "ValueId": "208636",
+      "ValueText": "4.5V ~ 16V"
+     },
+     {
+      "ParameterId": 2095,
+      "ParameterText": "Current - Supply",
+      "ParameterType": "UnitOfMeasure",
+      "ValueId": "10 mA",
+      "ValueText": "10 mA"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "38976",
+      "ValueText": "0°C ~ 70°C"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "295059",
+      "ValueText": "8-TSSOP (0.173\", 4.40mm Width)"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "295058",
+      "ValueText": "8-TSSOP"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 6589,
+     "Name": "NE555"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "26",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 818,
+     "Name": "-"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "1  (Unlimited)",
+     "ExportControlClassNumber": "EAR99",
+     "HtsusCode": "8542.39.0070"
+    },
+    "OtherNames": [
+     "296-29904-2",
+     "-NE555PWR-NDR",
+     "296-29904-1",
+     "-NE555PWRE4",
+     "-NE555PWRG4",
+     "2156-NE555PWR",
+     "-296-29904-1",
+     "TEXTISNE555PWR",
+     "NE555PWR-ND",
+     "-NE555PWRG4-NDR",
+     "-NE555PWRE4-NDR",
+     "296-29904-6",
+     "-296-29904-1-ND"
+    ]
+   },
+   {
+    "Description": {
+     "ProductDescription": "IC OSC SNGL TIMER 100KHZ 8-SOIC",
+     "DetailedDescription": "555 Type, Timer/Oscillator (Single) IC 100kHz 8-SO"
+    },
+    "Manufacturer": {
+     "Id": 296,
+     "Name": "Texas Instruments"
+    },
+    "ManufacturerProductNumber": "NE555PSR",
+    "UnitPrice": 90.75,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/texas-instruments/NE555PSR/372493",
+    "DatasheetUrl": "https://www.ti.com/lit/ds/symlink/na555.pdf?ts=1782113050147&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FNA555",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4040063%7EPS%7E8.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "296-6502-2-ND",
+      "PackageType": {
+       "Id": 1,
+       "Name": "Tape & Reel (TR)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 2000,
+        "UnitPrice": 43.32511,
+        "TotalPrice": 86650.22
+       },
+       {
+        "BreakQuantity": 4000,
+        "UnitPrice": 42.18977,
+        "TotalPrice": 168759.08
+       },
+       {
+        "BreakQuantity": 6000,
+        "UnitPrice": 41.62124,
+        "TotalPrice": 249727.44
+       },
+       {
+        "BreakQuantity": 10000,
+        "UnitPrice": 40.99127,
+        "TotalPrice": 409912.7
+       },
+       {
+        "BreakQuantity": 14000,
+        "UnitPrice": 40.62298,
+        "TotalPrice": 568721.72
+       },
+       {
+        "BreakQuantity": 20000,
+        "UnitPrice": 40.26913,
+        "TotalPrice": 805382.6
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 0,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 2000,
+      "DigiReelFee": 0.0
+     },
+     {
+      "DigiKeyProductNumber": "296-6502-1-ND",
+      "PackageType": {
+       "Id": 2,
+       "Name": "Cut Tape (CT)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 90.75,
+        "TotalPrice": 90.75
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 65.305,
+        "TotalPrice": 653.05
+       },
+       {
+        "BreakQuantity": 25,
+        "UnitPrice": 58.8676,
+        "TotalPrice": 1471.69
+       },
+       {
+        "BreakQuantity": 100,
+        "UnitPrice": 51.7946,
+        "TotalPrice": 5179.46
+       },
+       {
+        "BreakQuantity": 250,
+        "UnitPrice": 48.41524,
+        "TotalPrice": 12103.81
+       },
+       {
+        "BreakQuantity": 500,
+        "UnitPrice": 46.38124,
+        "TotalPrice": 23190.62
+       },
+       {
+        "BreakQuantity": 1000,
+        "UnitPrice": 44.70465,
+        "TotalPrice": 44704.65
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 1068,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "DigiReelFee": 0.0
+     },
+     {
+      "DigiKeyProductNumber": "296-6502-6-ND",
+      "PackageType": {
+       "Id": 243,
+       "Name": "Digi-Reel®"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 90.75,
+        "TotalPrice": 90.75
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 65.305,
+        "TotalPrice": 653.05
+       },
+       {
+        "BreakQuantity": 25,
+        "UnitPrice": 58.8676,
+        "TotalPrice": 1471.69
+       },
+       {
+        "BreakQuantity": 100,
+        "UnitPrice": 51.7946,
+        "TotalPrice": 5179.46
+       },
+       {
+        "BreakQuantity": 250,
+        "UnitPrice": 48.41524,
+        "TotalPrice": 12103.81
+       },
+       {
+        "BreakQuantity": 500,
+        "UnitPrice": 46.38124,
+        "TotalPrice": 23190.62
+       },
+       {
+        "BreakQuantity": 1000,
+        "UnitPrice": 44.70465,
+        "TotalPrice": 44704.65
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 1068,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "StandardPackage": 1,
+      "DigiReelFee": 452.0
+     }
+    ],
+    "QuantityAvailable": 1068,
+    "ProductStatus": {
+     "Id": 0,
+     "Status": "Active"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": true,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [
+     {
+      "ParameterId": 183,
+      "ParameterText": "Type",
+      "ParameterType": "String",
+      "ValueId": "243489",
+      "ValueText": "555 Type, Timer/Oscillator (Single)"
+     },
+     {
+      "ParameterId": 435,
+      "ParameterText": "Count",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 139,
+      "ParameterText": "Frequency",
+      "ParameterType": "String",
+      "ValueId": "68724",
+      "ValueText": "100kHz"
+     },
+     {
+      "ParameterId": 276,
+      "ParameterText": "Voltage - Supply",
+      "ParameterType": "String",
+      "ValueId": "208636",
+      "ValueText": "4.5V ~ 16V"
+     },
+     {
+      "ParameterId": 2095,
+      "ParameterText": "Current - Supply",
+      "ParameterType": "UnitOfMeasure",
+      "ValueId": "10 mA",
+      "ValueText": "10 mA"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "38976",
+      "ValueText": "0°C ~ 70°C"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "294934",
+      "ValueText": "8-SOIC (0.209\", 5.30mm Width)"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "294918",
+      "ValueText": "8-SO"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 6589,
+     "Name": "NE555"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "26",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 818,
+     "Name": "-"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "1  (Unlimited)",
+     "ExportControlClassNumber": "EAR99",
+     "HtsusCode": "8542.39.0070"
+    },
+    "OtherNames": [
+     "-NE555PSRE4",
+     "-NE555PSRE4-NDR",
+     "-NE555PSRG4",
+     "2156-NE555PSR",
+     "296-6502-2-NDR",
+     "296-6502-1",
+     "-NE555PSRG4-NDR",
+     "-NE555PSR-NDR",
+     "296-6502-2",
+     "-296-6502-1",
+     "-296-6502-1-ND",
+     "TEXTISNE555PSR",
+     "296-6502-6"
+    ]
+   },
+   {
+    "Description": {
+     "ProductDescription": "IC OSC SNGL TIMER 100KHZ 8-SOIC",
+     "DetailedDescription": "555 Type, Timer/Oscillator (Single) IC 100kHz 8-SO"
+    },
+    "Manufacturer": {
+     "Id": 296,
+     "Name": "Texas Instruments"
+    },
+    "ManufacturerProductNumber": "NE555PS",
+    "UnitPrice": 127.24,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/texas-instruments/NE555PS/9692573",
+    "DatasheetUrl": "https://www.ti.com/lit/ds/symlink/na555.pdf?ts=1782113050147&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FNA555",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4040063%7EPS%7E8.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "296-NE555PS-ND",
+      "PackageType": {
+       "Id": 3,
+       "Name": "Bulk"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 127.24,
+        "TotalPrice": 127.24
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 92.156,
+        "TotalPrice": 921.56
+       },
+       {
+        "BreakQuantity": 80,
+        "UnitPrice": 75.22188,
+        "TotalPrice": 6017.7504
+       },
+       {
+        "BreakQuantity": 160,
+        "UnitPrice": 71.42694,
+        "TotalPrice": 11428.3104
+       },
+       {
+        "BreakQuantity": 320,
+        "UnitPrice": 68.31313,
+        "TotalPrice": 21860.2016
+       },
+       {
+        "BreakQuantity": 560,
+        "UnitPrice": 66.20177,
+        "TotalPrice": 37072.9912
+       },
+       {
+        "BreakQuantity": 1040,
+        "UnitPrice": 64.22237,
+        "TotalPrice": 66791.2648
+       },
+       {
+        "BreakQuantity": 2560,
+        "UnitPrice": 61.89333,
+        "TotalPrice": 158446.9248
+       },
+       {
+        "BreakQuantity": 5040,
+        "UnitPrice": 60.49185,
+        "TotalPrice": 304878.924
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 596,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "QuantityAvailable": 596,
+    "ProductStatus": {
+     "Id": 0,
+     "Status": "Active"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": true,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [
+     {
+      "ParameterId": 183,
+      "ParameterText": "Type",
+      "ParameterType": "String",
+      "ValueId": "243489",
+      "ValueText": "555 Type, Timer/Oscillator (Single)"
+     },
+     {
+      "ParameterId": 435,
+      "ParameterText": "Count",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 139,
+      "ParameterText": "Frequency",
+      "ParameterType": "String",
+      "ValueId": "68724",
+      "ValueText": "100kHz"
+     },
+     {
+      "ParameterId": 276,
+      "ParameterText": "Voltage - Supply",
+      "ParameterType": "String",
+      "ValueId": "208636",
+      "ValueText": "4.5V ~ 16V"
+     },
+     {
+      "ParameterId": 2095,
+      "ParameterText": "Current - Supply",
+      "ParameterType": "UnitOfMeasure",
+      "ValueId": "10 mA",
+      "ValueText": "10 mA"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "38976",
+      "ValueText": "0°C ~ 70°C"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "294934",
+      "ValueText": "8-SOIC (0.209\", 5.30mm Width)"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "294918",
+      "ValueText": "8-SO"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 6589,
+     "Name": "NE555"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "26",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 818,
+     "Name": "-"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "1  (Unlimited)",
+     "ExportControlClassNumber": "EAR99",
+     "HtsusCode": "8542.39.0070"
+    },
+    "OtherNames": [
+     "296-NE555PS",
+     "NE555PS-ND"
+    ]
+   },
+   {
+    "Description": {
+     "ProductDescription": "TIMERS 3MA 4.5V~16V DIP-8",
+     "DetailedDescription": "IC"
+    },
+    "Manufacturer": {
+     "Id": 6557,
+     "Name": "GOODWORK"
+    },
+    "ManufacturerProductNumber": "NE555P",
+    "UnitPrice": 6.5492,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/goodwork/NE555P/30388256",
+    "DatasheetUrl": "https://www.goodworksemi.com/wp-content/uploads/2026/09/NE555P-GK-DIP-8.pdf",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/9040/MFG_6557_DIP-8.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "6557-NE555PTR-ND",
+      "PackageType": {
+       "Id": 1,
+       "Name": "Tape & Reel (TR)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 50,
+        "UnitPrice": 6.5492,
+        "TotalPrice": 327.46
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": true,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 6557,
+       "Name": "GOODWORK"
+      },
+      "QuantityAvailableforPackageType": 10000,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 50,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "QuantityAvailable": 10000,
+    "ProductStatus": {
+     "Id": 0,
+     "Status": "Active"
+    },
+    "BackOrderNotAllowed": true,
+    "NormallyStocking": true,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [],
+    "BaseProductNumber": {},
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "0",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 0,
+     "Name": "*"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unknown",
+     "RohsStatus": "Unknown",
+     "MoistureSensitivityLevel": "",
+     "ExportControlClassNumber": "",
+     "HtsusCode": ""
+    },
+    "OtherNames": [
+     "6557-NE555PTR"
+    ]
+   },
+   {
+    "Description": {
+     "ProductDescription": "IC OSC SNGL TIMER 100KHZ 8-TSSOP",
+     "DetailedDescription": "555 Type, Timer/Oscillator (Single) IC 100kHz 8-TSSOP"
+    },
+    "Manufacturer": {
+     "Id": 296,
+     "Name": "Texas Instruments"
+    },
+    "ManufacturerProductNumber": "NE555PW",
+    "UnitPrice": 86.07,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/texas-instruments/NE555PW/565674",
+    "DatasheetUrl": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fse555",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/3985/296%7E4221848%7EPW%7E8.JPG",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "2156-NE555PW-ND",
+      "PackageType": {
+       "Id": 3,
+       "Name": "Bulk"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 380,
+        "UnitPrice": 73.91208,
+        "TotalPrice": 28086.5904
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": true,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 2156,
+       "Name": "Rochester Electronics, LLC"
+      },
+      "QuantityAvailableforPackageType": 10176,
+      "MinimumOrderQuantity": 380,
+      "DigiReelFee": 0.0
+     },
+     {
+      "DigiKeyProductNumber": "296-15086-5-ND",
+      "PackageType": {
+       "Id": 6,
+       "Name": "Tube"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 86.07,
+        "TotalPrice": 86.07
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 61.843,
+        "TotalPrice": 618.43
+       },
+       {
+        "BreakQuantity": 25,
+        "UnitPrice": 55.6868,
+        "TotalPrice": 1392.17
+       },
+       {
+        "BreakQuantity": 150,
+        "UnitPrice": 47.4098,
+        "TotalPrice": 7111.47
+       },
+       {
+        "BreakQuantity": 300,
+        "UnitPrice": 45.17057,
+        "TotalPrice": 13551.171
+       },
+       {
+        "BreakQuantity": 600,
+        "UnitPrice": 43.32902,
+        "TotalPrice": 25997.412
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 637,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "StandardPackage": 150,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "QuantityAvailable": 10813,
+    "ProductStatus": {
+     "Id": 1,
+     "Status": "Obsolete"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": false,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [
+     {
+      "ParameterId": 183,
+      "ParameterText": "Type",
+      "ParameterType": "String",
+      "ValueId": "243489",
+      "ValueText": "555 Type, Timer/Oscillator (Single)"
+     },
+     {
+      "ParameterId": 435,
+      "ParameterText": "Count",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 139,
+      "ParameterText": "Frequency",
+      "ParameterType": "String",
+      "ValueId": "68724",
+      "ValueText": "100kHz"
+     },
+     {
+      "ParameterId": 276,
+      "ParameterText": "Voltage - Supply",
+      "ParameterType": "String",
+      "ValueId": "208636",
+      "ValueText": "4.5V ~ 16V"
+     },
+     {
+      "ParameterId": 2095,
+      "ParameterText": "Current - Supply",
+      "ParameterType": "UnitOfMeasure",
+      "ValueId": "10 mA",
+      "ValueText": "10 mA"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "38976",
+      "ValueText": "0°C ~ 70°C"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "295059",
+      "ValueText": "8-TSSOP (0.173\", 4.40mm Width)"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "295058",
+      "ValueText": "8-TSSOP"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 6589,
+     "Name": "NE555"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "DateLastBuyChance": "2023-12-06T06:00:00+00:00",
+    "ManufacturerLeadWeeks": "53",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 818,
+     "Name": "-"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "1  (Unlimited)",
+     "ExportControlClassNumber": "EAR99",
+     "HtsusCode": "8542.39.0070"
+    },
+    "OtherNames": [
+     "NE555PWE4-ND",
+     "2156-NE555PW",
+     "NE555PWE4",
+     "-296-15086-5",
+     "NE555PWG4",
+     "TEXTISNE555PW",
+     "-NE555PW-NDR",
+     "-NE555PWG4-NDR",
+     "-NE555PWE4",
+     "-NE555PWE4-NDR",
+     "NE555PWG4-ND",
+     "-NE555PWG4",
+     "296-15086-5",
+     "-296-15086-5-ND"
+    ]
+   },
+   {
+    "Description": {
+     "ProductDescription": "IC OSC SNGL TIMER 100KHZ 8-TSSOP",
+     "DetailedDescription": "555 Type, Timer/Oscillator (Single) IC 100kHz 8-TSSOP"
+    },
+    "Manufacturer": {
+     "Id": 296,
+     "Name": "Texas Instruments"
+    },
+    "ManufacturerProductNumber": "NE555PWRE4",
+    "UnitPrice": 7.93339,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/texas-instruments/NE555PWRE4/1571971",
+    "DatasheetUrl": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fse555",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/3985/296%7E4221848%7EPW%7E8.JPG",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "NE555PWRE4-ND",
+      "PackageType": {
+       "Id": 1,
+       "Name": "Tape & Reel (TR)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 6000,
+        "UnitPrice": 7.93339,
+        "TotalPrice": 47600.34
+       },
+       {
+        "BreakQuantity": 10000,
+        "UnitPrice": 7.77303,
+        "TotalPrice": 77730.3
+       },
+       {
+        "BreakQuantity": 14000,
+        "UnitPrice": 7.67924,
+        "TotalPrice": 107509.36
+       },
+       {
+        "BreakQuantity": 20000,
+        "UnitPrice": 7.58909,
+        "TotalPrice": 151781.8
+       },
+       {
+        "BreakQuantity": 50000,
+        "UnitPrice": 7.39489,
+        "TotalPrice": 369744.5
+       },
+       {
+        "BreakQuantity": 100000,
+        "UnitPrice": 7.27792,
+        "TotalPrice": 727792.0
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 0,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 6000,
+      "StandardPackage": 2000,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "ProductStatus": {
+     "Id": 1,
+     "Status": "Obsolete"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": false,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [
+     {
+      "ParameterId": 183,
+      "ParameterText": "Type",
+      "ParameterType": "String",
+      "ValueId": "243489",
+      "ValueText": "555 Type, Timer/Oscillator (Single)"
+     },
+     {
+      "ParameterId": 435,
+      "ParameterText": "Count",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 139,
+      "ParameterText": "Frequency",
+      "ParameterType": "String",
+      "ValueId": "68724",
+      "ValueText": "100kHz"
+     },
+     {
+      "ParameterId": 276,
+      "ParameterText": "Voltage - Supply",
+      "ParameterType": "String",
+      "ValueId": "208636",
+      "ValueText": "4.5V ~ 16V"
+     },
+     {
+      "ParameterId": 2095,
+      "ParameterText": "Current - Supply",
+      "ParameterType": "UnitOfMeasure",
+      "ValueId": "10 mA",
+      "ValueText": "10 mA"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "38976",
+      "ValueText": "0°C ~ 70°C"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "295059",
+      "ValueText": "8-TSSOP (0.173\", 4.40mm Width)"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "295058",
+      "ValueText": "8-TSSOP"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 6589,
+     "Name": "NE555"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "6",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 818,
+     "Name": "-"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "1  (Unlimited)",
+     "ExportControlClassNumber": "EAR99",
+     "HtsusCode": "8542.39.0070"
+    },
+    "OtherNames": []
+   },
+   {
+    "Description": {
+     "ProductDescription": "IC OSC SNGL TIMER 100KHZ 8-TSSOP",
+     "DetailedDescription": "555 Type, Timer/Oscillator (Single) IC 100kHz 8-TSSOP"
+    },
+    "Manufacturer": {
+     "Id": 296,
+     "Name": "Texas Instruments"
+    },
+    "ManufacturerProductNumber": "NE555PWRG4",
+    "UnitPrice": 7.93339,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/texas-instruments/NE555PWRG4/1899565",
+    "DatasheetUrl": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fse555",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/3985/296%7E4221848%7EPW%7E8.JPG",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "NE555PWRG4-ND",
+      "PackageType": {
+       "Id": 1,
+       "Name": "Tape & Reel (TR)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 6000,
+        "UnitPrice": 7.93339,
+        "TotalPrice": 47600.34
+       },
+       {
+        "BreakQuantity": 10000,
+        "UnitPrice": 7.77303,
+        "TotalPrice": 77730.3
+       },
+       {
+        "BreakQuantity": 14000,
+        "UnitPrice": 7.67924,
+        "TotalPrice": 107509.36
+       },
+       {
+        "BreakQuantity": 20000,
+        "UnitPrice": 7.58909,
+        "TotalPrice": 151781.8
+       },
+       {
+        "BreakQuantity": 50000,
+        "UnitPrice": 7.39489,
+        "TotalPrice": 369744.5
+       },
+       {
+        "BreakQuantity": 100000,
+        "UnitPrice": 7.27792,
+        "TotalPrice": 727792.0
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 0,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 6000,
+      "StandardPackage": 2000,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "ProductStatus": {
+     "Id": 1,
+     "Status": "Obsolete"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": false,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [
+     {
+      "ParameterId": 183,
+      "ParameterText": "Type",
+      "ParameterType": "String",
+      "ValueId": "243489",
+      "ValueText": "555 Type, Timer/Oscillator (Single)"
+     },
+     {
+      "ParameterId": 435,
+      "ParameterText": "Count",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 139,
+      "ParameterText": "Frequency",
+      "ParameterType": "String",
+      "ValueId": "68724",
+      "ValueText": "100kHz"
+     },
+     {
+      "ParameterId": 276,
+      "ParameterText": "Voltage - Supply",
+      "ParameterType": "String",
+      "ValueId": "208636",
+      "ValueText": "4.5V ~ 16V"
+     },
+     {
+      "ParameterId": 2095,
+      "ParameterText": "Current - Supply",
+      "ParameterType": "UnitOfMeasure",
+      "ValueId": "10 mA",
+      "ValueText": "10 mA"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "38976",
+      "ValueText": "0°C ~ 70°C"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "295059",
+      "ValueText": "8-TSSOP (0.173\", 4.40mm Width)"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "295058",
+      "ValueText": "8-TSSOP"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 6589,
+     "Name": "NE555"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "6",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 818,
+     "Name": "-"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "1  (Unlimited)",
+     "ExportControlClassNumber": "EAR99",
+     "HtsusCode": "8542.39.0070"
+    },
+    "OtherNames": []
+   },
+   {
+    "Description": {
+     "ProductDescription": "IC OSC SNGL TIMER 100KHZ 8-SOIC",
+     "DetailedDescription": "555 Type, Timer/Oscillator (Single) IC 100kHz 8-SO"
+    },
+    "Manufacturer": {
+     "Id": 296,
+     "Name": "Texas Instruments"
+    },
+    "ManufacturerProductNumber": "NE555PSRE4",
+    "UnitPrice": 11.50058,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/texas-instruments/NE555PSRE4/1571968",
+    "DatasheetUrl": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fse555",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4040063%7EPS%7E8.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "NE555PSRE4-ND",
+      "PackageType": {
+       "Id": 1,
+       "Name": "Tape & Reel (TR)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 4000,
+        "UnitPrice": 11.50058,
+        "TotalPrice": 46002.32
+       },
+       {
+        "BreakQuantity": 6000,
+        "UnitPrice": 11.30668,
+        "TotalPrice": 67840.08
+       },
+       {
+        "BreakQuantity": 10000,
+        "UnitPrice": 11.09196,
+        "TotalPrice": 110919.6
+       },
+       {
+        "BreakQuantity": 14000,
+        "UnitPrice": 10.96659,
+        "TotalPrice": 153532.26
+       },
+       {
+        "BreakQuantity": 20000,
+        "UnitPrice": 10.84585,
+        "TotalPrice": 216917.0
+       },
+       {
+        "BreakQuantity": 50000,
+        "UnitPrice": 10.58606,
+        "TotalPrice": 529303.0
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 0,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 4000,
+      "StandardPackage": 2000,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "ProductStatus": {
+     "Id": 1,
+     "Status": "Obsolete"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": false,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [
+     {
+      "ParameterId": 183,
+      "ParameterText": "Type",
+      "ParameterType": "String",
+      "ValueId": "243489",
+      "ValueText": "555 Type, Timer/Oscillator (Single)"
+     },
+     {
+      "ParameterId": 435,
+      "ParameterText": "Count",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 139,
+      "ParameterText": "Frequency",
+      "ParameterType": "String",
+      "ValueId": "68724",
+      "ValueText": "100kHz"
+     },
+     {
+      "ParameterId": 276,
+      "ParameterText": "Voltage - Supply",
+      "ParameterType": "String",
+      "ValueId": "208636",
+      "ValueText": "4.5V ~ 16V"
+     },
+     {
+      "ParameterId": 2095,
+      "ParameterText": "Current - Supply",
+      "ParameterType": "UnitOfMeasure",
+      "ValueId": "10 mA",
+      "ValueText": "10 mA"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "38976",
+      "ValueText": "0°C ~ 70°C"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "294934",
+      "ValueText": "8-SOIC (0.209\", 5.30mm Width)"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "294918",
+      "ValueText": "8-SO"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 6589,
+     "Name": "NE555"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "6",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 818,
+     "Name": "-"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "1  (Unlimited)",
+     "ExportControlClassNumber": "EAR99",
+     "HtsusCode": "8542.39.0070"
+    },
+    "OtherNames": []
+   },
+   {
+    "Description": {
+     "ProductDescription": "IC OSC SNGL TIMER 100KHZ 8-SOIC",
+     "DetailedDescription": "555 Type, Timer/Oscillator (Single) IC 100kHz 8-SO"
+    },
+    "Manufacturer": {
+     "Id": 296,
+     "Name": "Texas Instruments"
+    },
+    "ManufacturerProductNumber": "NE555PSRG4",
+    "UnitPrice": 11.50058,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/texas-instruments/NE555PSRG4/1899563",
+    "DatasheetUrl": "https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl=https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fse555",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4040063%7EPS%7E8.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "NE555PSRG4-ND",
+      "PackageType": {
+       "Id": 1,
+       "Name": "Tape & Reel (TR)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 4000,
+        "UnitPrice": 11.50058,
+        "TotalPrice": 46002.32
+       },
+       {
+        "BreakQuantity": 6000,
+        "UnitPrice": 11.30668,
+        "TotalPrice": 67840.08
+       },
+       {
+        "BreakQuantity": 10000,
+        "UnitPrice": 11.09196,
+        "TotalPrice": 110919.6
+       },
+       {
+        "BreakQuantity": 14000,
+        "UnitPrice": 10.96659,
+        "TotalPrice": 153532.26
+       },
+       {
+        "BreakQuantity": 20000,
+        "UnitPrice": 10.84585,
+        "TotalPrice": 216917.0
+       },
+       {
+        "BreakQuantity": 50000,
+        "UnitPrice": 10.58606,
+        "TotalPrice": 529303.0
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 0,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 4000,
+      "StandardPackage": 2000,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "ProductStatus": {
+     "Id": 1,
+     "Status": "Obsolete"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": false,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [
+     {
+      "ParameterId": 183,
+      "ParameterText": "Type",
+      "ParameterType": "String",
+      "ValueId": "243489",
+      "ValueText": "555 Type, Timer/Oscillator (Single)"
+     },
+     {
+      "ParameterId": 435,
+      "ParameterText": "Count",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 139,
+      "ParameterText": "Frequency",
+      "ParameterType": "String",
+      "ValueId": "68724",
+      "ValueText": "100kHz"
+     },
+     {
+      "ParameterId": 276,
+      "ParameterText": "Voltage - Supply",
+      "ParameterType": "String",
+      "ValueId": "208636",
+      "ValueText": "4.5V ~ 16V"
+     },
+     {
+      "ParameterId": 2095,
+      "ParameterText": "Current - Supply",
+      "ParameterType": "UnitOfMeasure",
+      "ValueId": "10 mA",
+      "ValueText": "10 mA"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "38976",
+      "ValueText": "0°C ~ 70°C"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "294934",
+      "ValueText": "8-SOIC (0.209\", 5.30mm Width)"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "294918",
+      "ValueText": "8-SO"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 6589,
+     "Name": "NE555"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "6",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 818,
+     "Name": "-"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "1  (Unlimited)",
+     "ExportControlClassNumber": "EAR99",
+     "HtsusCode": "8542.39.0070"
+    },
+    "OtherNames": []
+   }
+  ],
+  "ProductsCount": 12,
+  "ExactMatches": [
+   {
+    "Description": {
+     "ProductDescription": "IC OSC SINGLE TIMER 100KHZ 8-DIP",
+     "DetailedDescription": "555 Type, Timer/Oscillator (Single) IC 100kHz 8-PDIP"
+    },
+    "Manufacturer": {
+     "Id": 296,
+     "Name": "Texas Instruments"
+    },
+    "ManufacturerProductNumber": "NE555P",
+    "UnitPrice": 55.2,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/texas-instruments/NE555P/277057",
+    "DatasheetUrl": "https://www.ti.com/lit/ds/symlink/na555.pdf?ts=1779184670697&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FNA555",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6222/296%7E4040082%7EP%7E8.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "296-NE555P-ND",
+      "PackageType": {
+       "Id": 6,
+       "Name": "Tube"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 55.2,
+        "TotalPrice": 55.2
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 38.64,
+        "TotalPrice": 386.4
+       },
+       {
+        "BreakQuantity": 50,
+        "UnitPrice": 32.147,
+        "TotalPrice": 1607.35
+       },
+       {
+        "BreakQuantity": 100,
+        "UnitPrice": 30.1262,
+        "TotalPrice": 3012.62
+       },
+       {
+        "BreakQuantity": 250,
+        "UnitPrice": 27.99304,
+        "TotalPrice": 6998.26
+       },
+       {
+        "BreakQuantity": 500,
+        "UnitPrice": 26.70752,
+        "TotalPrice": 13353.76
+       },
+       {
+        "BreakQuantity": 1000,
+        "UnitPrice": 25.6503,
+        "TotalPrice": 25650.3
+       },
+       {
+        "BreakQuantity": 2500,
+        "UnitPrice": 24.92615,
+        "TotalPrice": 62315.375
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 296,
+       "Name": "Texas Instruments"
+      },
+      "QuantityAvailableforPackageType": 41979,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "QuantityAvailable": 41979,
+    "ProductStatus": {
+     "Id": 0,
+     "Status": "Active"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": true,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [
+     {
+      "ParameterId": 183,
+      "ParameterText": "Type",
+      "ParameterType": "String",
+      "ValueId": "243489",
+      "ValueText": "555 Type, Timer/Oscillator (Single)"
+     },
+     {
+      "ParameterId": 435,
+      "ParameterText": "Count",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 139,
+      "ParameterText": "Frequency",
+      "ParameterType": "String",
+      "ValueId": "68724",
+      "ValueText": "100kHz"
+     },
+     {
+      "ParameterId": 276,
+      "ParameterText": "Voltage - Supply",
+      "ParameterType": "String",
+      "ValueId": "208636",
+      "ValueText": "4.5V ~ 16V"
+     },
+     {
+      "ParameterId": 2095,
+      "ParameterText": "Current - Supply",
+      "ParameterType": "UnitOfMeasure",
+      "ValueId": "10 mA",
+      "ValueText": "10 mA"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "38976",
+      "ValueText": "0°C ~ 70°C"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "294032",
+      "ValueText": "8-DIP (0.300\", 7.62mm)"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "294755",
+      "ValueText": "8-PDIP"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "411897",
+      "ValueText": "Through Hole"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 6589,
+     "Name": "NE555"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "26",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 818,
+     "Name": "-"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "Not Applicable",
+     "ExportControlClassNumber": "EAR99",
+     "HtsusCode": "8542.39.0070"
+    },
+    "OtherNames": [
+     "NE555PG4",
+     "2156-NE555P",
+     "296-49463-1-ND",
+     "-296-1411-5",
+     "-NE555PE4",
+     "296-41585-5-ND",
+     "296-49463-6INACTIVE",
+     "296-49463-1INACTIVE",
+     "-296-1411-5-ND",
+     "296-41585-5",
+     "-NE555PE4-NDR",
+     "296-49463-6",
+     "-NE555P-NDR",
+     "TEXTISNE555P",
+     "296-1411-5",
+     "296-1411",
+     "296-49463-6-ND",
+     "296-49463-1",
+     "NE555PE4-ND",
+     "296-1411-5-ND",
+     "296-NE555P",
+     "NE555PE4"
+    ]
+   },
+   {
+    "Description": {
+     "ProductDescription": "TIMERS 3MA 4.5V~16V DIP-8",
+     "DetailedDescription": "IC"
+    },
+    "Manufacturer": {
+     "Id": 6557,
+     "Name": "GOODWORK"
+    },
+    "ManufacturerProductNumber": "NE555P",
+    "UnitPrice": 6.5492,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/goodwork/NE555P/30388256",
+    "DatasheetUrl": "https://www.goodworksemi.com/wp-content/uploads/2026/09/NE555P-GK-DIP-8.pdf",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/9040/MFG_6557_DIP-8.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "6557-NE555PTR-ND",
+      "PackageType": {
+       "Id": 1,
+       "Name": "Tape & Reel (TR)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 50,
+        "UnitPrice": 6.5492,
+        "TotalPrice": 327.46
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": true,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 6557,
+       "Name": "GOODWORK"
+      },
+      "QuantityAvailableforPackageType": 10000,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 50,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "QuantityAvailable": 10000,
+    "ProductStatus": {
+     "Id": 0,
+     "Status": "Active"
+    },
+    "BackOrderNotAllowed": true,
+    "NormallyStocking": true,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "",
+    "Parameters": [],
+    "BaseProductNumber": {},
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2006,
+       "ParentId": 32,
+       "Name": "Clock/Timing",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/966/073/296_8-SOIC_tmb.jpg",
+       "SeoDescription": "Clock/Timing products are used to provide timing for data transmission. There are specified categories including application-specific, buffers, drivers, generators, PLLs, frequency synthesizers, delay lines, IC batteries, programmable timers and oscillators, and real-time clocks.",
+       "ChildCategories": [
+        {
+         "CategoryId": 689,
+         "ParentId": 2006,
+         "Name": "Programmable Timers and Oscillators",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+         "SeoDescription": "Devices that can be set to provide timing pulses at a specified frequency.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "0",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 0,
+     "Name": "*"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unknown",
+     "RohsStatus": "Unknown",
+     "MoistureSensitivityLevel": "",
+     "ExportControlClassNumber": "",
+     "HtsusCode": ""
+    },
+    "OtherNames": [
+     "6557-NE555PTR"
+    ]
+   }
+  ],
+  "SearchLocaleUsed": {
+   "Site": "IN",
+   "Language": "en",
+   "Currency": "INR"
+  },
+  "AppliedParametricFiltersDto": []
+ }
+}

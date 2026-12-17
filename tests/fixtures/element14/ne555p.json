@@ -1,0 +1,817 @@
+{
+ "status": 200,
+ "body": {
+  "manufacturerPartNumberSearchReturn": {
+   "numberOfResults": 5,
+   "products": [
+    {
+     "sku": "3006909",
+     "displayName": "TEXAS INSTRUMENTS - NE555P - Timer, Precision, 100 kHz, 4.5 V to 16 Supply, 0 to 70 °C, PDIP-8",
+     "productStatus": "STOCKED",
+     "rohsStatusCode": "YES",
+     "packSize": 1,
+     "unitOfMeasure": "EACH",
+     "id": "pf_IN1_3006909_0",
+     "image": {
+      "baseName": "/42268235.jpg",
+      "vrntPath": "farnell/"
+     },
+     "prices": [
+      {
+       "to": 9,
+       "from": 1,
+       "cost": 57.5
+      },
+      {
+       "to": 99,
+       "from": 10,
+       "cost": 33.43
+      },
+      {
+       "to": 499,
+       "from": 100,
+       "cost": 28.76
+      },
+      {
+       "to": 999,
+       "from": 500,
+       "cost": 27.39
+      },
+      {
+       "to": 2499,
+       "from": 1000,
+       "cost": 26.32
+      },
+      {
+       "to": 4999,
+       "from": 2500,
+       "cost": 25.15
+      },
+      {
+       "to": 999999999,
+       "from": 5000,
+       "cost": 24.27
+      }
+     ],
+     "inv": 9227,
+     "vendorId": "1000062",
+     "vendorName": "TEXAS INSTRUMENTS",
+     "brandName": "TEXAS INSTRUMENTS",
+     "translatedManufacturerPartNumber": "NE555P",
+     "translatedMinimumOrderQuality": 1,
+     "attributes": [
+      {
+       "attributeLabel": "tariffCode",
+       "attributeValue": "85423100"
+      },
+      {
+       "attributeLabel": "euEccn",
+       "attributeValue": "NLR"
+      },
+      {
+       "attributeLabel": "rohsCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "IC Case / Package",
+       "attributeValue": "PDIP"
+      },
+      {
+       "attributeLabel": "Supply Voltage Min",
+       "attributeValue": "4.5"
+      },
+      {
+       "attributeLabel": "hazardous",
+       "attributeValue": "false"
+      },
+      {
+       "attributeLabel": "rohsPhthalatesCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "Operating Temperature Min",
+       "attributeValue": "0"
+      },
+      {
+       "attributeLabel": "isCanonical",
+       "attributeValue": "Y"
+      },
+      {
+       "attributeLabel": "No. of Pins",
+       "attributeValue": "8"
+      },
+      {
+       "attributeLabel": "MSL",
+       "attributeValue": "-"
+      },
+      {
+       "attributeLabel": "Product Range",
+       "attributeValue": "-"
+      },
+      {
+       "attributeLabel": "Digital IC Case",
+       "attributeValue": "PDIP"
+      },
+      {
+       "attributeLabel": "SVHC",
+       "attributeValue": "No SVHC (27-Jun-2018)"
+      },
+      {
+       "attributeLabel": "Frequency",
+       "attributeValue": "100"
+      },
+      {
+       "attributeLabel": "Supply Voltage Max",
+       "attributeValue": "16"
+      },
+      {
+       "attributeLabel": "productTraceability",
+       "attributeValue": "No"
+      },
+      {
+       "attributeLabel": "usEccn",
+       "attributeValue": "EAR99"
+      },
+      {
+       "attributeLabel": "Operating Temperature Max",
+       "attributeValue": "70"
+      }
+     ],
+     "related": {
+      "containAlternatives": false,
+      "containcontainRoHSAlternatives": false,
+      "containAccessories": false,
+      "containcontainRoHSAccessories": false
+     },
+     "stock": {
+      "level": 9227,
+      "leastLeadTime": 106,
+      "status": 1,
+      "shipsFromMultipleWarehouses": false,
+      "breakdown": [
+       {
+        "inv": 0,
+        "region": "SG",
+        "lead": 110,
+        "warehouse": "SG1"
+       },
+       {
+        "inv": 29227,
+        "region": "UK",
+        "lead": 106,
+        "warehouse": "UK1"
+       }
+      ],
+      "regionalBreakdown": [
+       {
+        "level": 0,
+        "leastLeadTime": 110,
+        "status": 1,
+        "warehouse": "SG",
+        "shipsFromMultipleWarehouses": false
+       },
+       {
+        "level": 29227,
+        "leastLeadTime": 106,
+        "status": 1,
+        "warehouse": "UK",
+        "shipsFromMultipleWarehouses": false
+       }
+      ]
+     },
+     "countryOfOrigin": "MX",
+     "comingSoon": false,
+     "inventoryCode": 5,
+     "nationalClassCode": null,
+     "publishingModule": null,
+     "releaseStatusCode": 4,
+     "isSpecialOrder": false,
+     "isAwaitingRelease": false,
+     "reeling": false,
+     "discountReason": 30,
+     "brandId": "1000062"
+    },
+    {
+     "sku": "3121193",
+     "displayName": "TEXAS INSTRUMENTS - NE555PSR - Timer IC, Timing Microseconds to Hours, Astable, Monostable, 4.5 V to 16 V, 200 mA out, SOP-8",
+     "productStatus": "NO_LONGER_STOCKED",
+     "rohsStatusCode": "YES",
+     "packSize": 1,
+     "unitOfMeasure": "EACH (SUPPLIED ON CUT TAPE)",
+     "id": "pf_IN1_3121193_0",
+     "image": {
+      "baseName": "/GE8HTSSOP05-40.jpg",
+      "vrntPath": "farnell/"
+     },
+     "prices": [
+      {
+       "to": 9,
+       "from": 5,
+       "cost": 29.79
+      },
+      {
+       "to": 999999999,
+       "from": 10,
+       "cost": 28.35
+      }
+     ],
+     "inv": 0,
+     "vendorId": "1000062",
+     "vendorName": "TEXAS INSTRUMENTS",
+     "brandName": "TEXAS INSTRUMENTS",
+     "translatedManufacturerPartNumber": "NE555PSR",
+     "translatedMinimumOrderQuality": 5,
+     "attributes": [
+      {
+       "attributeLabel": "tariffCode",
+       "attributeValue": "90303100"
+      },
+      {
+       "attributeLabel": "euEccn",
+       "attributeValue": "NLR"
+      },
+      {
+       "attributeLabel": "rohsCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "IC Case / Package",
+       "attributeValue": "SOP"
+      },
+      {
+       "attributeLabel": "Supply Voltage Min",
+       "attributeValue": "4.5"
+      },
+      {
+       "attributeLabel": "hazardous",
+       "attributeValue": "false"
+      },
+      {
+       "attributeLabel": "rohsPhthalatesCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "Operating Temperature Min",
+       "attributeValue": "0"
+      },
+      {
+       "attributeLabel": "isCanonical",
+       "attributeValue": "Y"
+      },
+      {
+       "attributeLabel": "No. of Pins",
+       "attributeValue": "8"
+      },
+      {
+       "attributeLabel": "MSL",
+       "attributeValue": "MSL 1 - Unlimited"
+      },
+      {
+       "attributeLabel": "Product Range",
+       "attributeValue": "-"
+      },
+      {
+       "attributeLabel": "Digital IC Case",
+       "attributeValue": "SOP"
+      },
+      {
+       "attributeLabel": "Frequency",
+       "attributeValue": "100"
+      },
+      {
+       "attributeLabel": "Supply Voltage Max",
+       "attributeValue": "16"
+      },
+      {
+       "attributeLabel": "productTraceability",
+       "attributeValue": "No"
+      },
+      {
+       "attributeLabel": "usEccn",
+       "attributeValue": "EAR99"
+      },
+      {
+       "attributeLabel": "Operating Temperature Max",
+       "attributeValue": "70"
+      }
+     ],
+     "related": {
+      "containAlternatives": false,
+      "containcontainRoHSAlternatives": false,
+      "containAccessories": false,
+      "containcontainRoHSAccessories": false
+     },
+     "stock": {
+      "level": 0,
+      "leastLeadTime": 373,
+      "status": -4
+     },
+     "countryOfOrigin": "US",
+     "comingSoon": false,
+     "inventoryCode": 6,
+     "nationalClassCode": null,
+     "publishingModule": null,
+     "releaseStatusCode": 7,
+     "isSpecialOrder": false,
+     "isAwaitingRelease": false,
+     "reeling": false,
+     "discountReason": 30,
+     "brandId": "1000062"
+    },
+    {
+     "sku": "3121194RL",
+     "displayName": "TEXAS INSTRUMENTS - NE555PWR - Timer IC, Timing Microseconds to Hours, Astable, Monostable, 4.5 V to 16 V, 200 mA out, TSSOP-8",
+     "productStatus": "STOCKED",
+     "rohsStatusCode": "YES",
+     "packSize": 1,
+     "unitOfMeasure": "EACH (SUPPLIED ON CUT TAPE)",
+     "id": "pf_IN1_3121194RL_0",
+     "image": {
+      "baseName": "/GE8TSSOP-40.jpg",
+      "vrntPath": "farnell/"
+     },
+     "prices": [
+      {
+       "to": 9,
+       "from": 5,
+       "cost": 29.25
+      },
+      {
+       "to": 99,
+       "from": 10,
+       "cost": 17.65
+      },
+      {
+       "to": 499,
+       "from": 100,
+       "cost": 13.95
+      },
+      {
+       "to": 999,
+       "from": 500,
+       "cost": 13.26
+      },
+      {
+       "to": 4999,
+       "from": 1000,
+       "cost": 11.51
+      },
+      {
+       "to": 9999,
+       "from": 5000,
+       "cost": 11.28
+      },
+      {
+       "to": 999999999,
+       "from": 10000,
+       "cost": 11.05
+      }
+     ],
+     "inv": 540,
+     "vendorId": "1000062",
+     "vendorName": "TEXAS INSTRUMENTS",
+     "brandName": "TEXAS INSTRUMENTS",
+     "translatedManufacturerPartNumber": "NE555PWR",
+     "translatedMinimumOrderQuality": 100,
+     "attributes": [
+      {
+       "attributeLabel": "tariffCode",
+       "attributeValue": "90303100"
+      },
+      {
+       "attributeLabel": "euEccn",
+       "attributeValue": "NLR"
+      },
+      {
+       "attributeLabel": "rohsCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "IC Case / Package",
+       "attributeValue": "TSSOP"
+      },
+      {
+       "attributeLabel": "Supply Voltage Min",
+       "attributeValue": "4.5"
+      },
+      {
+       "attributeLabel": "hazardous",
+       "attributeValue": "false"
+      },
+      {
+       "attributeLabel": "rohsPhthalatesCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "Operating Temperature Min",
+       "attributeValue": "0"
+      },
+      {
+       "attributeLabel": "isCanonical",
+       "attributeValue": "N"
+      },
+      {
+       "attributeLabel": "No. of Pins",
+       "attributeValue": "8"
+      },
+      {
+       "attributeLabel": "MSL",
+       "attributeValue": "MSL 1 - Unlimited"
+      },
+      {
+       "attributeLabel": "Product Range",
+       "attributeValue": "-"
+      },
+      {
+       "attributeLabel": "Digital IC Case",
+       "attributeValue": "TSSOP"
+      },
+      {
+       "attributeLabel": "Frequency",
+       "attributeValue": "100"
+      },
+      {
+       "attributeLabel": "Supply Voltage Max",
+       "attributeValue": "16"
+      },
+      {
+       "attributeLabel": "productTraceability",
+       "attributeValue": "No"
+      },
+      {
+       "attributeLabel": "usEccn",
+       "attributeValue": "EAR99"
+      },
+      {
+       "attributeLabel": "Operating Temperature Max",
+       "attributeValue": "70"
+      }
+     ],
+     "related": {
+      "containAlternatives": false,
+      "containcontainRoHSAlternatives": false,
+      "containAccessories": false,
+      "containcontainRoHSAccessories": false
+     },
+     "stock": {
+      "level": 540,
+      "leastLeadTime": 106,
+      "status": 1,
+      "shipsFromMultipleWarehouses": false,
+      "breakdown": [
+       {
+        "inv": 0,
+        "region": "SG",
+        "lead": 110,
+        "warehouse": "SG1"
+       },
+       {
+        "inv": 540,
+        "region": "UK",
+        "lead": 106,
+        "warehouse": "UK1"
+       }
+      ],
+      "regionalBreakdown": [
+       {
+        "level": 0,
+        "leastLeadTime": 110,
+        "status": 1,
+        "warehouse": "SG",
+        "shipsFromMultipleWarehouses": false
+       },
+       {
+        "level": 540,
+        "leastLeadTime": 106,
+        "status": 1,
+        "warehouse": "UK",
+        "shipsFromMultipleWarehouses": false
+       }
+      ]
+     },
+     "countryOfOrigin": "US",
+     "comingSoon": false,
+     "inventoryCode": 5,
+     "nationalClassCode": null,
+     "publishingModule": null,
+     "releaseStatusCode": 4,
+     "isSpecialOrder": false,
+     "isAwaitingRelease": false,
+     "reeling": true,
+     "discountReason": 30,
+     "brandId": "1000062"
+    },
+    {
+     "sku": "3121194",
+     "displayName": "TEXAS INSTRUMENTS - NE555PWR - Timer IC, Timing Microseconds to Hours, Astable, Monostable, 4.5 V to 16 V, 200 mA out, TSSOP-8",
+     "productStatus": "STOCKED",
+     "rohsStatusCode": "YES",
+     "packSize": 1,
+     "unitOfMeasure": "EACH (SUPPLIED ON CUT TAPE)",
+     "id": "pf_IN1_3121194_0",
+     "image": {
+      "baseName": "/GE8TSSOP-40.jpg",
+      "vrntPath": "farnell/"
+     },
+     "prices": [
+      {
+       "to": 9,
+       "from": 5,
+       "cost": 29.25
+      },
+      {
+       "to": 99,
+       "from": 10,
+       "cost": 17.65
+      },
+      {
+       "to": 499,
+       "from": 100,
+       "cost": 13.95
+      },
+      {
+       "to": 999,
+       "from": 500,
+       "cost": 13.26
+      },
+      {
+       "to": 4999,
+       "from": 1000,
+       "cost": 11.51
+      },
+      {
+       "to": 9999,
+       "from": 5000,
+       "cost": 11.28
+      },
+      {
+       "to": 999999999,
+       "from": 10000,
+       "cost": 11.05
+      }
+     ],
+     "inv": 540,
+     "vendorId": "1000062",
+     "vendorName": "TEXAS INSTRUMENTS",
+     "brandName": "TEXAS INSTRUMENTS",
+     "translatedManufacturerPartNumber": "NE555PWR",
+     "translatedMinimumOrderQuality": 5,
+     "attributes": [
+      {
+       "attributeLabel": "tariffCode",
+       "attributeValue": "90303100"
+      },
+      {
+       "attributeLabel": "euEccn",
+       "attributeValue": "NLR"
+      },
+      {
+       "attributeLabel": "rohsCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "IC Case / Package",
+       "attributeValue": "TSSOP"
+      },
+      {
+       "attributeLabel": "Supply Voltage Min",
+       "attributeValue": "4.5"
+      },
+      {
+       "attributeLabel": "hazardous",
+       "attributeValue": "false"
+      },
+      {
+       "attributeLabel": "rohsPhthalatesCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "Operating Temperature Min",
+       "attributeValue": "0"
+      },
+      {
+       "attributeLabel": "isCanonical",
+       "attributeValue": "Y"
+      },
+      {
+       "attributeLabel": "No. of Pins",
+       "attributeValue": "8"
+      },
+      {
+       "attributeLabel": "MSL",
+       "attributeValue": "MSL 1 - Unlimited"
+      },
+      {
+       "attributeLabel": "Product Range",
+       "attributeValue": "-"
+      },
+      {
+       "attributeLabel": "Digital IC Case",
+       "attributeValue": "TSSOP"
+      },
+      {
+       "attributeLabel": "Frequency",
+       "attributeValue": "100"
+      },
+      {
+       "attributeLabel": "Supply Voltage Max",
+       "attributeValue": "16"
+      },
+      {
+       "attributeLabel": "productTraceability",
+       "attributeValue": "No"
+      },
+      {
+       "attributeLabel": "usEccn",
+       "attributeValue": "EAR99"
+      },
+      {
+       "attributeLabel": "Operating Temperature Max",
+       "attributeValue": "70"
+      }
+     ],
+     "related": {
+      "containAlternatives": false,
+      "containcontainRoHSAlternatives": false,
+      "containAccessories": false,
+      "containcontainRoHSAccessories": false
+     },
+     "stock": {
+      "level": 540,
+      "leastLeadTime": 106,
+      "status": 1,
+      "shipsFromMultipleWarehouses": false,
+      "breakdown": [
+       {
+        "inv": 0,
+        "region": "SG",
+        "lead": 110,
+        "warehouse": "SG1"
+       },
+       {
+        "inv": 540,
+        "region": "UK",
+        "lead": 106,
+        "warehouse": "UK1"
+       }
+      ],
+      "regionalBreakdown": [
+       {
+        "level": 0,
+        "leastLeadTime": 110,
+        "status": 1,
+        "warehouse": "SG",
+        "shipsFromMultipleWarehouses": false
+       },
+       {
+        "level": 540,
+        "leastLeadTime": 106,
+        "status": 1,
+        "warehouse": "UK",
+        "shipsFromMultipleWarehouses": false
+       }
+      ]
+     },
+     "countryOfOrigin": "US",
+     "comingSoon": false,
+     "inventoryCode": 5,
+     "nationalClassCode": null,
+     "publishingModule": null,
+     "releaseStatusCode": 4,
+     "isSpecialOrder": false,
+     "isAwaitingRelease": false,
+     "reeling": false,
+     "discountReason": 30,
+     "brandId": "1000062"
+    },
+    {
+     "sku": "3121193RL",
+     "displayName": "TEXAS INSTRUMENTS - NE555PSR - Timer IC, Timing Microseconds to Hours, Astable, Monostable, 4.5 V to 16 V, 200 mA out, SOP-8",
+     "productStatus": "NO_LONGER_STOCKED",
+     "rohsStatusCode": "YES",
+     "packSize": 1,
+     "unitOfMeasure": "EACH (SUPPLIED ON CUT TAPE)",
+     "id": "pf_IN1_3121193RL_0",
+     "image": {
+      "baseName": "/GE8HTSSOP05-40.jpg",
+      "vrntPath": "farnell/"
+     },
+     "prices": [
+      {
+       "to": 9,
+       "from": 5,
+       "cost": 29.79
+      },
+      {
+       "to": 999999999,
+       "from": 10,
+       "cost": 28.35
+      }
+     ],
+     "inv": 0,
+     "vendorId": "1000062",
+     "vendorName": "TEXAS INSTRUMENTS",
+     "brandName": "TEXAS INSTRUMENTS",
+     "translatedManufacturerPartNumber": "NE555PSR",
+     "translatedMinimumOrderQuality": 100,
+     "attributes": [
+      {
+       "attributeLabel": "tariffCode",
+       "attributeValue": "90303100"
+      },
+      {
+       "attributeLabel": "euEccn",
+       "attributeValue": "NLR"
+      },
+      {
+       "attributeLabel": "rohsCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "IC Case / Package",
+       "attributeValue": "SOP"
+      },
+      {
+       "attributeLabel": "Supply Voltage Min",
+       "attributeValue": "4.5"
+      },
+      {
+       "attributeLabel": "hazardous",
+       "attributeValue": "false"
+      },
+      {
+       "attributeLabel": "rohsPhthalatesCompliant",
+       "attributeValue": "YES"
+      },
+      {
+       "attributeLabel": "Operating Temperature Min",
+       "attributeValue": "0"
+      },
+      {
+       "attributeLabel": "isCanonical",
+       "attributeValue": "Y"
+      },
+      {
+       "attributeLabel": "No. of Pins",
+       "attributeValue": "8"
+      },
+      {
+       "attributeLabel": "MSL",
+       "attributeValue": "MSL 1 - Unlimited"
+      },
+      {
+       "attributeLabel": "Product Range",
+       "attributeValue": "-"
+      },
+      {
+       "attributeLabel": "Digital IC Case",
+       "attributeValue": "SOP"
+      },
+      {
+       "attributeLabel": "Frequency",
+       "attributeValue": "100"
+      },
+      {
+       "attributeLabel": "Supply Voltage Max",
+       "attributeValue": "16"
+      },
+      {
+       "attributeLabel": "productTraceability",
+       "attributeValue": "No"
+      },
+      {
+       "attributeLabel": "usEccn",
+       "attributeValue": "EAR99"
+      },
+      {
+       "attributeLabel": "Operating Temperature Max",
+       "attributeValue": "70"
+      }
+     ],
+     "related": {
+      "containAlternatives": false,
+      "containcontainRoHSAlternatives": false,
+      "containAccessories": false,
+      "containcontainRoHSAccessories": false
+     },
+     "stock": {
+      "level": 0,
+      "leastLeadTime": 373,
+      "status": -4
+     },
+     "countryOfOrigin": "US",
+     "comingSoon": false,
+     "inventoryCode": 6,
+     "nationalClassCode": null,
+     "publishingModule": null,
+     "releaseStatusCode": 7,
+     "isSpecialOrder": false,
+     "isAwaitingRelease": false,
+     "reeling": true,
+     "discountReason": 30,
+     "brandId": "1000062"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+datasheets/
+*.pdf
+exports/
+.DS_Store
+.ipynb_checkpoints/

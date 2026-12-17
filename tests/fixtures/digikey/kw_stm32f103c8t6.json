@@ -1,0 +1,848 @@
+{
+ "status": 200,
+ "body": {
+  "Products": [
+   {
+    "Description": {
+     "ProductDescription": "IC MCU 32BIT 64KB FLASH 48LQFP",
+     "DetailedDescription": "ARM® Cortex®-M3 STM32F1 Microcontroller IC 32-Bit 72MHz 64KB (64K x 8) FLASH 48-LQFP (7x7)"
+    },
+    "Manufacturer": {
+     "Id": 497,
+     "Name": "STMicroelectronics"
+    },
+    "ManufacturerProductNumber": "STM32F103C8T6TR",
+    "UnitPrice": 742.86,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/stmicroelectronics/STM32F103C8T6TR/2122442",
+    "DatasheetUrl": "https://www.st.com/resource/en/datasheet/stm32f103cb.pdf",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/389/48-LQFP.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "497-17666-2-ND",
+      "PackageType": {
+       "Id": 1,
+       "Name": "Tape & Reel (TR)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 2400,
+        "UnitPrice": 414.84717,
+        "TotalPrice": 995633.208
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": true,
+      "Supplier": {
+       "Id": 497,
+       "Name": "STMicroelectronics"
+      },
+      "QuantityAvailableforPackageType": 0,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 2400,
+      "StandardPackage": 2400,
+      "DigiReelFee": 0.0
+     },
+     {
+      "DigiKeyProductNumber": "497-17666-1-ND",
+      "PackageType": {
+       "Id": 2,
+       "Name": "Cut Tape (CT)"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 742.86,
+        "TotalPrice": 742.86
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 570.62,
+        "TotalPrice": 5706.2
+       },
+       {
+        "BreakQuantity": 50,
+        "UnitPrice": 501.6292,
+        "TotalPrice": 25081.46
+       },
+       {
+        "BreakQuantity": 100,
+        "UnitPrice": 480.2695,
+        "TotalPrice": 48026.95
+       },
+       {
+        "BreakQuantity": 500,
+        "UnitPrice": 444.12742,
+        "TotalPrice": 222063.71
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": true,
+      "Supplier": {
+       "Id": 497,
+       "Name": "STMicroelectronics"
+      },
+      "QuantityAvailableforPackageType": 1952,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "DigiReelFee": 0.0
+     },
+     {
+      "DigiKeyProductNumber": "497-17666-6-ND",
+      "PackageType": {
+       "Id": 243,
+       "Name": "Digi-Reel®"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 742.86,
+        "TotalPrice": 742.86
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 570.62,
+        "TotalPrice": 5706.2
+       },
+       {
+        "BreakQuantity": 50,
+        "UnitPrice": 501.6292,
+        "TotalPrice": 25081.46
+       },
+       {
+        "BreakQuantity": 100,
+        "UnitPrice": 480.2695,
+        "TotalPrice": 48026.95
+       },
+       {
+        "BreakQuantity": 500,
+        "UnitPrice": 444.12742,
+        "TotalPrice": 222063.71
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": true,
+      "Supplier": {
+       "Id": 497,
+       "Name": "STMicroelectronics"
+      },
+      "QuantityAvailableforPackageType": 1952,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "StandardPackage": 1,
+      "DigiReelFee": 452.0
+     }
+    ],
+    "QuantityAvailable": 1952,
+    "ProductStatus": {
+     "Id": 0,
+     "Status": "Active"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": true,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "https://www.digikey.com/api/videos/videoplayer/smallplayer/6080749895001",
+    "Parameters": [
+     {
+      "ParameterId": 2697,
+      "ParameterText": "DigiKey Programmable",
+      "ParameterType": "String",
+      "ValueId": "750491",
+      "ValueText": "Not Verified"
+     },
+     {
+      "ParameterId": 506,
+      "ParameterText": "Core Processor",
+      "ParameterType": "String",
+      "ValueId": "314890",
+      "ValueText": "ARM® Cortex®-M3"
+     },
+     {
+      "ParameterId": 689,
+      "ParameterText": "Core Size",
+      "ParameterType": "String",
+      "ValueId": "188239",
+      "ValueText": "32-Bit"
+     },
+     {
+      "ParameterId": 143,
+      "ParameterText": "Speed",
+      "ParameterType": "String",
+      "ValueId": "275575",
+      "ValueText": "72MHz"
+     },
+     {
+      "ParameterId": 1113,
+      "ParameterText": "Connectivity",
+      "ParameterType": "String",
+      "ValueId": "800915",
+      "ValueText": "CANbus, I2C, IrDA, LINbus, SPI, UART/USART, USB"
+     },
+     {
+      "ParameterId": 1114,
+      "ParameterText": "Peripherals",
+      "ParameterType": "String",
+      "ValueId": "339865",
+      "ValueText": "DMA, Motor Control PWM, PDR, POR, PVD, PWM, Temp Sensor, WDT"
+     },
+     {
+      "ParameterId": 2208,
+      "ParameterText": "Number of I/O",
+      "ParameterType": "Double",
+      "ValueId": "37",
+      "ValueText": "37"
+     },
+     {
+      "ParameterId": 155,
+      "ParameterText": "Program Memory Size",
+      "ParameterType": "String",
+      "ValueId": "261548",
+      "ValueText": "64KB (64K x 8)"
+     },
+     {
+      "ParameterId": 290,
+      "ParameterText": "Program Memory Type",
+      "ParameterType": "String",
+      "ValueId": "347758",
+      "ValueText": "FLASH"
+     },
+     {
+      "ParameterId": 291,
+      "ParameterText": "EEPROM Size",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 156,
+      "ParameterText": "RAM Size",
+      "ParameterType": "String",
+      "ValueId": "142947",
+      "ValueText": "20K x 8"
+     },
+     {
+      "ParameterId": 1112,
+      "ParameterText": "Voltage - Supply (Vcc/Vdd)",
+      "ParameterType": "String",
+      "ValueId": "168980",
+      "ValueText": "2V ~ 3.6V"
+     },
+     {
+      "ParameterId": 519,
+      "ParameterText": "Data Converters",
+      "ParameterType": "String",
+      "ValueId": "305817",
+      "ValueText": "A/D 10x12b"
+     },
+     {
+      "ParameterId": 283,
+      "ParameterText": "Oscillator Type",
+      "ParameterType": "String",
+      "ValueId": "359690",
+      "ValueText": "Internal"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "212621",
+      "ValueText": "-40°C ~ 85°C (TA)"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     },
+     {
+      "ParameterId": 1291,
+      "ParameterText": "Supplier Device Package",
+      "ParameterType": "String",
+      "ValueId": "225912",
+      "ValueText": "48-LQFP (7x7)"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "225910",
+      "ValueText": "48-LQFP"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 57040,
+     "Name": "STM32F103"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2012,
+       "ParentId": 32,
+       "Name": "Embedded",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/433/524/MFG_MK21DX128VLK5_tmb.jpg",
+       "SeoDescription": "Embedded systems perform a specific task via software within various applications. Included in this category are programmable logic devices (PLDs), complex programmable logic devices (CPLDs), digital signal processors (DSPs), field programmable gate arrays (FPGAs), microcontollers or microprocessors, system-on-chip (SoC), and more.",
+       "ChildCategories": [
+        {
+         "CategoryId": 685,
+         "ParentId": 2012,
+         "Name": "Microcontrollers",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/116/683/28-PDip_tmb.jpg",
+         "SeoDescription": "Microcontroller products are relatively complex, user-programmable digital logic devices. Closely related to devices considered microprocessors, the distinction between the two reduces largely to the manufacturer's choice of noun, though by tradition microcontrollers integrate working memory, are more likely to incorporate mixed-signal peripherals and tend to be used with simpler software paradigms oriented toward repetitive execution of a predefined series of tasks.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "40",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 42723,
+     "Name": "STM32F1"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "3  (168 Hours)",
+     "ExportControlClassNumber": "3A991A2",
+     "HtsusCode": "8542.31.0025"
+    },
+    "OtherNames": [
+     "497-17666-6",
+     "497-17666-1",
+     "STM32F103C8T6TR-ND",
+     "497-17666-2"
+    ]
+   },
+   {
+    "Description": {
+     "ProductDescription": "IC MCU 32BIT 64KB FLASH 48LQFP",
+     "DetailedDescription": "ARM® Cortex®-M3 STM32F1 Microcontroller IC 32-Bit 72MHz 64KB (64K x 8) FLASH"
+    },
+    "Manufacturer": {
+     "Id": 497,
+     "Name": "STMicroelectronics"
+    },
+    "ManufacturerProductNumber": "STM32F103C8T6",
+    "UnitPrice": 777.48,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/stmicroelectronics/STM32F103C8T6/1646338",
+    "DatasheetUrl": "https://www.st.com/resource/en/datasheet/stm32f103cb.pdf",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/389/48-LQFP.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "497-6063-ND",
+      "PackageType": {
+       "Id": 17,
+       "Name": "Tray"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 777.48,
+        "TotalPrice": 777.48
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 598.688,
+        "TotalPrice": 5986.88
+       },
+       {
+        "BreakQuantity": 50,
+        "UnitPrice": 527.0212,
+        "TotalPrice": 26351.06
+       },
+       {
+        "BreakQuantity": 100,
+        "UnitPrice": 504.8102,
+        "TotalPrice": 50481.02
+       },
+       {
+        "BreakQuantity": 250,
+        "UnitPrice": 481.3604,
+        "TotalPrice": 120340.1
+       },
+       {
+        "BreakQuantity": 500,
+        "UnitPrice": 467.23102,
+        "TotalPrice": 233615.51
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 497,
+       "Name": "STMicroelectronics"
+      },
+      "QuantityAvailableforPackageType": 8550,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "QuantityAvailable": 8550,
+    "ProductStatus": {
+     "Id": 0,
+     "Status": "Active"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": true,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "https://www.digikey.com/api/videos/videoplayer/smallplayer/6080749895001",
+    "Parameters": [
+     {
+      "ParameterId": 2697,
+      "ParameterText": "DigiKey Programmable",
+      "ParameterType": "String",
+      "ValueId": "750491",
+      "ValueText": "Not Verified"
+     },
+     {
+      "ParameterId": 506,
+      "ParameterText": "Core Processor",
+      "ParameterType": "String",
+      "ValueId": "314890",
+      "ValueText": "ARM® Cortex®-M3"
+     },
+     {
+      "ParameterId": 689,
+      "ParameterText": "Core Size",
+      "ParameterType": "String",
+      "ValueId": "188239",
+      "ValueText": "32-Bit"
+     },
+     {
+      "ParameterId": 143,
+      "ParameterText": "Speed",
+      "ParameterType": "String",
+      "ValueId": "275575",
+      "ValueText": "72MHz"
+     },
+     {
+      "ParameterId": 1113,
+      "ParameterText": "Connectivity",
+      "ParameterType": "String",
+      "ValueId": "800915",
+      "ValueText": "CANbus, I2C, IrDA, LINbus, SPI, UART/USART, USB"
+     },
+     {
+      "ParameterId": 1114,
+      "ParameterText": "Peripherals",
+      "ParameterType": "String",
+      "ValueId": "339865",
+      "ValueText": "DMA, Motor Control PWM, PDR, POR, PVD, PWM, Temp Sensor, WDT"
+     },
+     {
+      "ParameterId": 2208,
+      "ParameterText": "Number of I/O",
+      "ParameterType": "Double",
+      "ValueId": "37",
+      "ValueText": "37"
+     },
+     {
+      "ParameterId": 155,
+      "ParameterText": "Program Memory Size",
+      "ParameterType": "String",
+      "ValueId": "261548",
+      "ValueText": "64KB (64K x 8)"
+     },
+     {
+      "ParameterId": 290,
+      "ParameterText": "Program Memory Type",
+      "ParameterType": "String",
+      "ValueId": "347758",
+      "ValueText": "FLASH"
+     },
+     {
+      "ParameterId": 291,
+      "ParameterText": "EEPROM Size",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 156,
+      "ParameterText": "RAM Size",
+      "ParameterType": "String",
+      "ValueId": "142947",
+      "ValueText": "20K x 8"
+     },
+     {
+      "ParameterId": 1112,
+      "ParameterText": "Voltage - Supply (Vcc/Vdd)",
+      "ParameterType": "String",
+      "ValueId": "168980",
+      "ValueText": "2V ~ 3.6V"
+     },
+     {
+      "ParameterId": 519,
+      "ParameterText": "Data Converters",
+      "ParameterType": "String",
+      "ValueId": "305817",
+      "ValueText": "A/D 10x12b"
+     },
+     {
+      "ParameterId": 283,
+      "ParameterText": "Oscillator Type",
+      "ParameterType": "String",
+      "ValueId": "359690",
+      "ValueText": "Internal"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "212621",
+      "ValueText": "-40°C ~ 85°C (TA)"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "225910",
+      "ValueText": "48-LQFP"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 57040,
+     "Name": "STM32F103"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2012,
+       "ParentId": 32,
+       "Name": "Embedded",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/433/524/MFG_MK21DX128VLK5_tmb.jpg",
+       "SeoDescription": "Embedded systems perform a specific task via software within various applications. Included in this category are programmable logic devices (PLDs), complex programmable logic devices (CPLDs), digital signal processors (DSPs), field programmable gate arrays (FPGAs), microcontollers or microprocessors, system-on-chip (SoC), and more.",
+       "ChildCategories": [
+        {
+         "CategoryId": 685,
+         "ParentId": 2012,
+         "Name": "Microcontrollers",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/116/683/28-PDip_tmb.jpg",
+         "SeoDescription": "Microcontroller products are relatively complex, user-programmable digital logic devices. Closely related to devices considered microprocessors, the distinction between the two reduces largely to the manufacturer's choice of noun, though by tradition microcontrollers integrate working memory, are more likely to incorporate mixed-signal peripherals and tend to be used with simpler software paradigms oriented toward repetitive execution of a predefined series of tasks.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "40",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 42723,
+     "Name": "STM32F1"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "3  (168 Hours)",
+     "ExportControlClassNumber": "3A991A2",
+     "HtsusCode": "8542.31.0025"
+    },
+    "OtherNames": [
+     "5060-STM32F103C8T6",
+     "497-6063"
+    ]
+   }
+  ],
+  "ProductsCount": 2,
+  "ExactMatches": [
+   {
+    "Description": {
+     "ProductDescription": "IC MCU 32BIT 64KB FLASH 48LQFP",
+     "DetailedDescription": "ARM® Cortex®-M3 STM32F1 Microcontroller IC 32-Bit 72MHz 64KB (64K x 8) FLASH"
+    },
+    "Manufacturer": {
+     "Id": 497,
+     "Name": "STMicroelectronics"
+    },
+    "ManufacturerProductNumber": "STM32F103C8T6",
+    "UnitPrice": 777.48,
+    "ProductUrl": "https://www.digikey.in/en/products/detail/stmicroelectronics/STM32F103C8T6/1646338",
+    "DatasheetUrl": "https://www.st.com/resource/en/datasheet/stm32f103cb.pdf",
+    "PhotoUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/389/48-LQFP.jpg",
+    "ProductVariations": [
+     {
+      "DigiKeyProductNumber": "497-6063-ND",
+      "PackageType": {
+       "Id": 17,
+       "Name": "Tray"
+      },
+      "StandardPricing": [
+       {
+        "BreakQuantity": 1,
+        "UnitPrice": 777.48,
+        "TotalPrice": 777.48
+       },
+       {
+        "BreakQuantity": 10,
+        "UnitPrice": 598.688,
+        "TotalPrice": 5986.88
+       },
+       {
+        "BreakQuantity": 50,
+        "UnitPrice": 527.0212,
+        "TotalPrice": 26351.06
+       },
+       {
+        "BreakQuantity": 100,
+        "UnitPrice": 504.8102,
+        "TotalPrice": 50481.02
+       },
+       {
+        "BreakQuantity": 250,
+        "UnitPrice": 481.3604,
+        "TotalPrice": 120340.1
+       },
+       {
+        "BreakQuantity": 500,
+        "UnitPrice": 467.23102,
+        "TotalPrice": 233615.51
+       }
+      ],
+      "MyPricing": [],
+      "MarketPlace": false,
+      "TariffActive": false,
+      "Supplier": {
+       "Id": 497,
+       "Name": "STMicroelectronics"
+      },
+      "QuantityAvailableforPackageType": 8550,
+      "MaxQuantityForDistribution": 999999999,
+      "MinimumOrderQuantity": 1,
+      "DigiReelFee": 0.0
+     }
+    ],
+    "QuantityAvailable": 8550,
+    "ProductStatus": {
+     "Id": 0,
+     "Status": "Active"
+    },
+    "BackOrderNotAllowed": false,
+    "NormallyStocking": true,
+    "Discontinued": false,
+    "EndOfLife": false,
+    "Ncnr": false,
+    "PrimaryVideoUrl": "https://www.digikey.com/api/videos/videoplayer/smallplayer/6080749895001",
+    "Parameters": [
+     {
+      "ParameterId": 2697,
+      "ParameterText": "DigiKey Programmable",
+      "ParameterType": "String",
+      "ValueId": "750491",
+      "ValueText": "Not Verified"
+     },
+     {
+      "ParameterId": 506,
+      "ParameterText": "Core Processor",
+      "ParameterType": "String",
+      "ValueId": "314890",
+      "ValueText": "ARM® Cortex®-M3"
+     },
+     {
+      "ParameterId": 689,
+      "ParameterText": "Core Size",
+      "ParameterType": "String",
+      "ValueId": "188239",
+      "ValueText": "32-Bit"
+     },
+     {
+      "ParameterId": 143,
+      "ParameterText": "Speed",
+      "ParameterType": "String",
+      "ValueId": "275575",
+      "ValueText": "72MHz"
+     },
+     {
+      "ParameterId": 1113,
+      "ParameterText": "Connectivity",
+      "ParameterType": "String",
+      "ValueId": "800915",
+      "ValueText": "CANbus, I2C, IrDA, LINbus, SPI, UART/USART, USB"
+     },
+     {
+      "ParameterId": 1114,
+      "ParameterText": "Peripherals",
+      "ParameterType": "String",
+      "ValueId": "339865",
+      "ValueText": "DMA, Motor Control PWM, PDR, POR, PVD, PWM, Temp Sensor, WDT"
+     },
+     {
+      "ParameterId": 2208,
+      "ParameterText": "Number of I/O",
+      "ParameterType": "Double",
+      "ValueId": "37",
+      "ValueText": "37"
+     },
+     {
+      "ParameterId": 155,
+      "ParameterText": "Program Memory Size",
+      "ParameterType": "String",
+      "ValueId": "261548",
+      "ValueText": "64KB (64K x 8)"
+     },
+     {
+      "ParameterId": 290,
+      "ParameterText": "Program Memory Type",
+      "ParameterType": "String",
+      "ValueId": "347758",
+      "ValueText": "FLASH"
+     },
+     {
+      "ParameterId": 291,
+      "ParameterText": "EEPROM Size",
+      "ParameterType": "String",
+      "ValueId": "1",
+      "ValueText": "-"
+     },
+     {
+      "ParameterId": 156,
+      "ParameterText": "RAM Size",
+      "ParameterType": "String",
+      "ValueId": "142947",
+      "ValueText": "20K x 8"
+     },
+     {
+      "ParameterId": 1112,
+      "ParameterText": "Voltage - Supply (Vcc/Vdd)",
+      "ParameterType": "String",
+      "ValueId": "168980",
+      "ValueText": "2V ~ 3.6V"
+     },
+     {
+      "ParameterId": 519,
+      "ParameterText": "Data Converters",
+      "ParameterType": "String",
+      "ValueId": "305817",
+      "ValueText": "A/D 10x12b"
+     },
+     {
+      "ParameterId": 283,
+      "ParameterText": "Oscillator Type",
+      "ParameterType": "String",
+      "ValueId": "359690",
+      "ValueText": "Internal"
+     },
+     {
+      "ParameterId": 252,
+      "ParameterText": "Operating Temperature",
+      "ParameterType": "String",
+      "ValueId": "212621",
+      "ValueText": "-40°C ~ 85°C (TA)"
+     },
+     {
+      "ParameterId": 69,
+      "ParameterText": "Mounting Type",
+      "ParameterType": "String",
+      "ValueId": "409393",
+      "ValueText": "Surface Mount"
+     },
+     {
+      "ParameterId": 16,
+      "ParameterText": "Package / Case",
+      "ParameterType": "String",
+      "ValueId": "225910",
+      "ValueText": "48-LQFP"
+     }
+    ],
+    "BaseProductNumber": {
+     "Id": 57040,
+     "Name": "STM32F103"
+    },
+    "Category": {
+     "CategoryId": 32,
+     "ParentId": 0,
+     "Name": "Integrated Circuits (ICs)",
+     "ProductCount": 0,
+     "NewProductCount": 0,
+     "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/153/598/8-SOIC%2CM8_tmb.jpg",
+     "SeoDescription": "Integrated circuits combine a large number of transistors and other elementary electronic components in miniaturized form into a single physical device, that is designed for a specific purpose or function and characterized by its performance of that function rather than by the behavior of its component pieces. Examples include microcontrollers, battery monitors and charge controllers, analog to digital converters, operational amplifiers, logic gates, voltage regulators, gate drivers, motro controllers, and others.",
+     "ChildCategories": [
+      {
+       "CategoryId": 2012,
+       "ParentId": 32,
+       "Name": "Embedded",
+       "ProductCount": 0,
+       "NewProductCount": 0,
+       "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/100/433/524/MFG_MK21DX128VLK5_tmb.jpg",
+       "SeoDescription": "Embedded systems perform a specific task via software within various applications. Included in this category are programmable logic devices (PLDs), complex programmable logic devices (CPLDs), digital signal processors (DSPs), field programmable gate arrays (FPGAs), microcontollers or microprocessors, system-on-chip (SoC), and more.",
+       "ChildCategories": [
+        {
+         "CategoryId": 685,
+         "ParentId": 2012,
+         "Name": "Microcontrollers",
+         "ProductCount": 0,
+         "NewProductCount": 0,
+         "ImageUrl": "https://mm.digikey.com/Volume0/opasdata/d220001/derivates/3/010/116/683/28-PDip_tmb.jpg",
+         "SeoDescription": "Microcontroller products are relatively complex, user-programmable digital logic devices. Closely related to devices considered microprocessors, the distinction between the two reduces largely to the manufacturer's choice of noun, though by tradition microcontrollers integrate working memory, are more likely to incorporate mixed-signal peripherals and tend to be used with simpler software paradigms oriented toward repetitive execution of a predefined series of tasks.",
+         "ChildCategories": []
+        }
+       ]
+      }
+     ]
+    },
+    "ManufacturerLeadWeeks": "40",
+    "ManufacturerPublicQuantity": 0,
+    "Series": {
+     "Id": 42723,
+     "Name": "STM32F1"
+    },
+    "Classifications": {
+     "ReachStatus": "REACH Unaffected",
+     "RohsStatus": "ROHS3 Compliant",
+     "MoistureSensitivityLevel": "3  (168 Hours)",
+     "ExportControlClassNumber": "3A991A2",
+     "HtsusCode": "8542.31.0025"
+    },
+    "OtherNames": [
+     "5060-STM32F103C8T6",
+     "497-6063"
+    ]
+   }
+  ],
+  "SearchLocaleUsed": {
+   "Site": "IN",
+   "Language": "en",
+   "Currency": "INR"
+  },
+  "AppliedParametricFiltersDto": []
+ }
+}

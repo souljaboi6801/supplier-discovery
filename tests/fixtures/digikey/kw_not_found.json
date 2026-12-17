@@ -1,0 +1,12 @@
+{
+ "status": 200,
+ "body": {
+  "Products": [],
+  "ExactMatches": [],
+  "SearchLocaleUsed": {
+   "Site": "IN",
+   "Language": "en",
+   "Currency": "INR"
+  }
+ }
+}

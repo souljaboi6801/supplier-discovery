@@ -1,0 +1,176 @@
+"""The core graph:
+
+    input_guardrail -> parse_request
+      -> fetch (Send: one per item x provider, in parallel)
+      -> merge_and_normalise (FX rates) -> rank -> output_guardrail
+      -> human_review (interrupt: approve / reject) -> END
+
+Dependencies (provider clients, LLM, FX) are passed in, so tests use fakes.
+human_review needs a checkpointer (it pauses the run); pass human_review=False to stop
+after output_guardrail instead (evals).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from datetime import date
+from typing import Any, Protocol
+
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Send, interrupt
+
+from supplier_agent.fx import FxRates
+from supplier_agent.graph.nodes.parse import StructuredLLM, parse_free_text
+from supplier_agent.graph.nodes.review import apply_decision, review_payload
+from supplier_agent.graph.state import AgentState, FetchTask
+from supplier_agent.guardrails import check_request, clean_query, verify_results
+from supplier_agent.models import (
+    FetchResult,
+    ItemResult,
+    RankedOffer,
+    ReviewDecision,
+    SupplierRecord,
+)
+from supplier_agent.ranking import rank_offers
+from supplier_agent.sources.http import ProviderError
+
+
+class Provider(Protocol):
+    async def search_mpn(self, mpn: str) -> list[SupplierRecord]: ...
+
+
+class Rates(Protocol):
+    async def to_inr(self, currencies: set[str]) -> dict: ...
+
+
+def build_graph(
+    providers: dict[str, Provider],
+    fx: Rates | FxRates,
+    llm: StructuredLLM | None = None,
+    checkpointer: Any = None,
+    today: Callable[[], date] = date.today,
+    human_review: bool = True,
+):
+    async def input_guardrail(state: AgentState) -> dict:
+        if state.get("request") is not None:
+            return {"parse_notes": [], "status": "running"}
+        text, notes = clean_query(state.get("query"))
+        if not text:
+            return {"query": "", "parse_notes": [*notes, "Empty request"], "status": "failed"}
+        return {"query": text, "parse_notes": notes, "status": "running"}
+
+    async def parse_request(state: AgentState) -> dict:
+        if state.get("status") == "failed":
+            return {}
+        notes = list(state.get("parse_notes", []))
+        request = state.get("request")
+        if request is None:
+            if llm is None:
+                return {"parse_notes": [*notes, "Free-text requests need the LLM"], "status": "failed"}
+            request, parse_notes = await parse_free_text(llm, state["query"] or "", today())
+            notes += parse_notes
+        if request is not None:
+            if state.get("import_duty_pct") is not None:  # user setting, applied by code
+                request = request.model_copy(update={"import_duty_pct": state["import_duty_pct"]})
+            request, check_notes = check_request(request, today())
+            notes += check_notes
+        return {"request": request, "parse_notes": notes, "status": "running" if request else "failed"}
+
+    def fan_out(state: AgentState):
+        request = state.get("request")
+        if request is None or state.get("status") == "failed":
+            return END
+        return [
+            Send("fetch", FetchTask(item_index=i, mpn=item.mpn, provider=name))
+            for i, item in enumerate(request.items)
+            for name in providers
+        ]
+
+    async def fetch(task: FetchTask) -> dict:
+        provider = providers[task["provider"]]
+        try:
+            records = await provider.search_mpn(task["mpn"])
+            result = FetchResult(item_index=task["item_index"], provider=task["provider"], records=records)
+        except ProviderError as e:  # message is safe: never contains URLs or keys
+            result = FetchResult(item_index=task["item_index"], provider=task["provider"], error=str(e))
+        except Exception as e:  # noqa: BLE001  one failing provider must not sink the search
+            result = FetchResult(
+                item_index=task["item_index"], provider=task["provider"], error=f"{task['provider']}: {type(e).__name__}"
+            )
+        return {"fetches": [result]}
+
+    async def merge_and_normalise(state: AgentState) -> dict:
+        currencies = {b.currency for f in state.get("fetches", []) for r in f.records for b in r.price_breaks}
+        return {"fx_rates": await fx.to_inr(currencies)}
+
+    async def rank(state: AgentState) -> dict:
+        request = state["request"]
+        assert request is not None
+        fetches = state.get("fetches", [])
+        results = []
+        for i, item in enumerate(request.items):
+            mine = [f for f in fetches if f.item_index == i]
+            records = _dedupe([r for f in mine for r in f.records])
+            offers = _with_ids(
+                rank_offers(records, item, state.get("fx_rates", {}), request.deadline, today(), request.import_duty_pct)
+            )
+            results.append(ItemResult(item=item, offers=offers, errors=[f.error for f in mine if f.error]))
+        return {"results": results}
+
+    async def output_guardrail(state: AgentState) -> dict:
+        request = state["request"]
+        results, violations = verify_results(
+            state["results"], state.get("fetches", []), state.get("fx_rates", {}), request.import_duty_pct if request else None
+        )
+        return {"results": results, "violations": violations, "status": "awaiting_review"}
+
+    async def review(state: AgentState) -> dict:
+        answer = interrupt(review_payload(state["results"], state.get("parse_notes", [])))
+        decision = ReviewDecision.model_validate(answer)
+        return {
+            "review": decision,
+            "selected": apply_decision(state["results"], decision),
+            "status": "approved" if decision.action == "approve" else "rejected",
+        }
+
+    g = StateGraph(AgentState)
+    g.add_node("input_guardrail", input_guardrail)
+    g.add_node("parse_request", parse_request)
+    g.add_node("fetch", fetch)
+    g.add_node("merge_and_normalise", merge_and_normalise)
+    g.add_node("rank", rank)
+    g.add_node("output_guardrail", output_guardrail)
+    g.add_edge(START, "input_guardrail")
+    g.add_edge("input_guardrail", "parse_request")
+    g.add_conditional_edges("parse_request", fan_out, ["fetch", END])
+    g.add_edge("fetch", "merge_and_normalise")
+    g.add_edge("merge_and_normalise", "rank")
+    g.add_edge("rank", "output_guardrail")
+    if human_review:
+        g.add_node("human_review", review)
+        g.add_edge("output_guardrail", "human_review")
+        g.add_edge("human_review", END)
+    else:
+        g.add_edge("output_guardrail", END)
+    return g.compile(checkpointer=checkpointer)
+
+
+def _dedupe(records: list[SupplierRecord]) -> list[SupplierRecord]:
+    seen, out = set(), []
+    for r in records:
+        key = (r.source_name, r.supplier_part_number or r.product_url, r.mpn.upper())
+        if key not in seen:
+            seen.add(key)
+            out.append(r)
+    return out
+
+
+def _with_ids(offers: list[RankedOffer]) -> list[RankedOffer]:
+    seen: dict[str, int] = {}
+    out = []
+    for o in offers:
+        base = f"{o.record.source_name}:{o.record.supplier_part_number or o.record.mpn}"
+        seen[base] = seen.get(base, 0) + 1
+        oid = base if seen[base] == 1 else f"{base}#{seen[base]}"
+        out.append(o.model_copy(update={"offer_id": oid}))
+    return out

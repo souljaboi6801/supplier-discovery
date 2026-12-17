@@ -1,0 +1,47 @@
+[project]
+name = "supplier-agent"
+version = "0.1.0"
+description = "Procurement agent: live distributor offers, ranking and datasheet-verified alternatives for electronic components"
+authors = [
+    { name = "Nitesh", email = "nskkumar2004@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "httpx>=0.28.1",
+    "langchain-groq>=1.2.1",
+    "langgraph>=1.3.4",
+    "langgraph-checkpoint-postgres>=3.3.0",
+    "langsmith>=0.17.0",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "supabase>=2.34.3",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["BLE001"]  # smoke checks report any failure as FAIL
+
+[tool.ruff.lint.isort]
+known-third-party = ["supabase"]  # the supabase/ folder holds SQL, not Python
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: calls real APIs / Supabase (run with: uv run pytest -m live)"]
+addopts = "-m 'not live'"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Header"]  # FastAPI dependency style

@@ -1,0 +1,5735 @@
+{
+ "Errors": [],
+ "SearchResults": {
+  "NumberOfResult": 71,
+  "Parts": [
+   {
+    "DataSheetUrl": "",
+    "Description": " ANA DUAL OP AMP",
+    "FactoryStock": null,
+    "ImagePath": null,
+    "Category": null,
+    "LeadTime": "0 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "onsemi",
+    "ManufacturerPartNumber": "LM358",
+    "Min": "0",
+    "Mult": "0",
+    "MouserPartNumber": "N/A",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/onsemi/LM358?qs=%252BEew9%252B0nqrA3vzUVqGGu%252Bw%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542390090"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": []
+   },
+   {
+    "DataSheetUrl": "https://www.mouser.com/datasheet/3/175/1/LM358.pdf",
+    "Description": "Operational Amplifiers - Op Amps",
+    "FactoryStock": null,
+    "ImagePath": null,
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Diodes Incorporated",
+    "ManufacturerPartNumber": "LM358",
+    "Min": "0",
+    "Mult": "0",
+    "MouserPartNumber": "N/A",
+    "ProductAttributes": [],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Diodes-Incorporated/LM358?qs=Wj%2FVkw3K%252BMAPnIGjekigCg%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": []
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps 2 circuits; 3 to 32V 0 to +70 Op Temp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/ITP_SOIC_8_new_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "49 Days",
+    "LifecycleStatus": "Not Recommended for New Designs",
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358DT",
+    "Min": "2500",
+    "Mult": "2500",
+    "MouserPartNumber": "755-LM358DT",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358DT?qs=rew4TcUmwq9arFfHg%2FmKOQ%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "755-LM358FJ-GE2",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00054
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "United States",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "5895 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_TSSOP-8_PW_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "End of Life",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PWRG4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PWRG4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2000"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹25.80",
+      "RawPrice": 25.8,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹17.67",
+      "RawPrice": 17.67,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹15.57",
+      "RawPrice": 15.57,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹13.28",
+      "RawPrice": 13.28,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹12.23",
+      "RawPrice": 12.23,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹11.56",
+      "RawPrice": 11.56,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹11.46",
+      "RawPrice": 11.46,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2000,
+      "Price": "₹9.75",
+      "RawPrice": 9.75,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358PW"
+     },
+     {
+      "APMfrPN": " LM358PWR"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PWRG4?qs=VBduBm9rCJSf3wn%252BAu5Duw%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358PWR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 3.9e-05
+    },
+    "AvailabilityInStock": "5895",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "507 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual 32-V 1-MHz op a mp 8-TO-99 0 to 70",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_TO-99-8_LMC_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358H/NOPB",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "926-LM358H/NOPB",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹979.29",
+      "RawPrice": 979.29,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹764.32",
+      "RawPrice": 764.32,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹709.86",
+      "RawPrice": 709.86,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹650.63",
+      "RawPrice": 650.63,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹622.92",
+      "RawPrice": 622.92,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹575.15",
+      "RawPrice": 575.15,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358H-NOPB?qs=QbsRYf82W3FdMvUTJaAjvw%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.023375
+    },
+    "AvailabilityInStock": "507",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330201"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Philippines",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Philippines",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "United Kingdom",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "3285 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual Op Amp A 595-LM 358BIDR A 595-LM358 A 595-LM358BIDR",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_SO-8_PS_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PSR",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PSR",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2000"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹90.76",
+      "RawPrice": 90.76,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹65.06",
+      "RawPrice": 65.06,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹58.57",
+      "RawPrice": 58.57,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹51.50",
+      "RawPrice": 51.5,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹48.15",
+      "RawPrice": 48.15,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹46.15",
+      "RawPrice": 46.15,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹44.62",
+      "RawPrice": 44.62,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2000,
+      "Price": "₹38.79",
+      "RawPrice": 38.79,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 4000,
+      "Price": "₹38.31",
+      "RawPrice": 38.31,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358PSRG4"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PSR?qs=8yeEWhuAOtPnZfjYrrxkeA%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358BIDR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0001226
+    },
+    "AvailabilityInStock": "3285",
+    "AvailabilityOnOrder": [
+     {
+      "Quantity": 6000,
+      "Date": "2027-01-04T00:00:00"
+     }
+    ],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "United States",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "397 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual Op Amp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_TSSOP-8_PW_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PWR",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PWR",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2000"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹31.53",
+      "RawPrice": 31.53,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹21.40",
+      "RawPrice": 21.4,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹18.92",
+      "RawPrice": 18.92,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹16.15",
+      "RawPrice": 16.15,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹14.81",
+      "RawPrice": 14.81,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹14.04",
+      "RawPrice": 14.04,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹13.38",
+      "RawPrice": 13.38,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2000,
+      "Price": "₹12.23",
+      "RawPrice": 12.23,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358PW"
+     },
+     {
+      "APMfrPN": " LM358PWRG4"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PWR?qs=8yeEWhuAOtNCy5zXFreuYg%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358PW",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00018
+    },
+    "AvailabilityInStock": "397",
+    "AvailabilityOnOrder": [
+     {
+      "Quantity": 8000,
+      "Date": "2026-12-31T00:00:00"
+     },
+     {
+      "Quantity": 2000,
+      "Date": "2027-01-04T00:00:00"
+     },
+     {
+      "Quantity": 12000,
+      "Date": "2027-02-11T00:00:00"
+     },
+     {
+      "Quantity": 20000,
+      "Date": "2027-08-02T00:00:00"
+     }
+    ],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "United States",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "685 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_VSSOP-8_DGK_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "End of Life",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358DGKRG4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358DGKRG4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹19.11",
+      "RawPrice": 19.11,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹13.09",
+      "RawPrice": 13.09,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹11.56",
+      "RawPrice": 11.56,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹9.84",
+      "RawPrice": 9.84,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹9.08",
+      "RawPrice": 9.08,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹8.60",
+      "RawPrice": 8.6,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹8.22",
+      "RawPrice": 8.22,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹7.55",
+      "RawPrice": 7.55,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹7.17",
+      "RawPrice": 7.17,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358DGKR"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358DGKRG4?qs=pAO1Z172M86DWgwe%2FiIiiw%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358DGKR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 1.9e-05
+    },
+    "AvailabilityInStock": "685",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps 2 circuits; 3 to 32V 0 to +70 Op Temp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/ITP_SOIC_8_new_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "49 Days",
+    "LifecycleStatus": "Not Recommended for New Designs",
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358WDT",
+    "Min": "2500",
+    "Mult": "2500",
+    "MouserPartNumber": "755-LM358WDT",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358WDT?qs=rew4TcUmwq%2FZzymxEtFc0w%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "755-LM358FJ-GE2",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0005066
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps",
+    "FactoryStock": null,
+    "ImagePath": null,
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358FJ-E2",
+    "Min": "0",
+    "Mult": "0",
+    "MouserPartNumber": "N/A",
+    "ProductAttributes": [],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358FJ-E2?qs=4v%252BiZTmLVHGn1JB4J%2FYjlg%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [],
+    "TradeCompliance": []
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps",
+    "FactoryStock": null,
+    "ImagePath": null,
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358FV-E2",
+    "Min": "0",
+    "Mult": "0",
+    "MouserPartNumber": "N/A",
+    "ProductAttributes": [],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358FV-E2?qs=4v%252BiZTmLVHF9SB6RGZFRww%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [],
+    "TradeCompliance": []
+   },
+   {
+    "Availability": "1757 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Ind 2Ch 3-32V Ground Sense",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/rohmsemiconductor/images/BR24G64FVJ-3_SPL.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "56 Days",
+    "LifecycleStatus": "Not Recommended for New Designs",
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358FVJ-E2",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "755-LM358FVJ-E2",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹51.59",
+      "RawPrice": 51.59,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹36.31",
+      "RawPrice": 36.31,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹32.48",
+      "RawPrice": 32.48,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹28.28",
+      "RawPrice": 28.28,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹26.27",
+      "RawPrice": 26.27,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹25.03",
+      "RawPrice": 25.03,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹23.98",
+      "RawPrice": 23.98,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358FVJ-E2?qs=4v%252BiZTmLVHEps3y6sLZQgg%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "AvailabilityInStock": "1757",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330201"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Thailand",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps OP AMP DUAL GP +/-16V/32V 8PIN",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/TSSOP_8_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "63 Days",
+    "LifecycleStatus": "Not Recommended for New Designs",
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358PWR",
+    "Min": "3000",
+    "Mult": "3000",
+    "MouserPartNumber": "755-LM358PWR",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "3000"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358PWR?qs=IsRgwgmxh69sjxLLuAlpIQ%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "755-LM358FVM-GTR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.000158
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319090"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330201"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Philippines",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "798 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual 32-V 1-MHz op a mp 8-DSBGA 0 to 70 A 926-LM358TP/NOPB",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/TI_DSBGA_8_Square.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358TPX/NOPB",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "926-LM358TPX/NOPB",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "3000"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹107.00",
+      "RawPrice": 107.0,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹76.81",
+      "RawPrice": 76.81,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹69.36",
+      "RawPrice": 69.36,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹61.15",
+      "RawPrice": 61.15,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹57.32",
+      "RawPrice": 57.32,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹54.94",
+      "RawPrice": 54.94,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹52.55",
+      "RawPrice": 52.55,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 3000,
+      "Price": "₹48.82",
+      "RawPrice": 48.82,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 6000,
+      "Price": "₹47.87",
+      "RawPrice": 47.87,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358TP/NOPB"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358TPX-NOPB?qs=QbsRYf82W3FAEc%2F4G1xE9g%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "926-LM358TP/NOPB",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 2.3e-06
+    },
+    "AvailabilityInStock": "798",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330201"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_SOIC-8_D_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358DE4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358DE4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "75"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358DRE4"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358DE4?qs=VBduBm9rCJQTkaX6SbhomQ%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 7.26e-05
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "5137 In Stock",
+    "DataSheetUrl": "https://www.mouser.com/datasheet/3/175/1/LM358.pdf",
+    "Description": "Operational Amplifiers - Op Amps Low Power Dual OP AMP 100 dB",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/SO_8_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "168 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Diodes Incorporated",
+    "ManufacturerPartNumber": "LM358S-13",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "621-LM358S-13",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹22.93",
+      "RawPrice": 22.93,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹15.19",
+      "RawPrice": 15.19,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹12.90",
+      "RawPrice": 12.9,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹11.46",
+      "RawPrice": 11.46,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹10.99",
+      "RawPrice": 10.99,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹10.70",
+      "RawPrice": 10.7,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹10.13",
+      "RawPrice": 10.13,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹8.22",
+      "RawPrice": 8.22,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹7.93",
+      "RawPrice": 7.93,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Diodes-Incorporated/LM358S-13?qs=FRHfhEBFk1cUgiwjEgUNzQ%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00075
+    },
+    "AvailabilityInStock": "5137",
+    "AvailabilityOnOrder": [
+     {
+      "Quantity": 7500,
+      "Date": "2027-01-01T00:00:00"
+     }
+    ],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542390990"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Taiwan",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Taiwan",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "8265 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_TSSOP-8_PW_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "End of Life",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PW",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PW",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "150"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹92.67",
+      "RawPrice": 92.67,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹66.40",
+      "RawPrice": 66.4,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹59.81",
+      "RawPrice": 59.81,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹51.02",
+      "RawPrice": 51.02,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 300,
+      "Price": "₹48.63",
+      "RawPrice": 48.63,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 600,
+      "Price": "₹46.62",
+      "RawPrice": 46.62,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1050,
+      "Price": "₹45.29",
+      "RawPrice": 45.29,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2550,
+      "Price": "₹43.57",
+      "RawPrice": 43.57,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5100,
+      "Price": "₹42.61",
+      "RawPrice": 42.61,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358PWR"
+     },
+     {
+      "APMfrPN": " LM358PWRG4"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PW?qs=VBduBm9rCJT4gzV2Zhpx%2Fg%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358PWR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 3.9e-05
+    },
+    "AvailabilityInStock": "8265",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps 3-32V Dual Lo PWR",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/onsemiconductor/images/SOIC_8_case_751AZ_DSL.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "End of Life",
+    "Manufacturer": "onsemi",
+    "ManufacturerPartNumber": "LM358DR2",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "863-LM358DR2",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/onsemi/LM358DR2?qs=2OtswVQKCOF8HBQL87hTyw%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "No",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00054
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual Op Amp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_SOIC-8_D_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358DRG3",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358DRG3",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358DRG3?qs=EuM%2FBx4ov4Rx34%252Bm5fT4Qw%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 7.59e-05
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542390990"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "85423999"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "12423 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps 3-32V Dual Lo PWR Commercial Temp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/ITP_MSOP_8_new_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "70 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "onsemi",
+    "ManufacturerPartNumber": "LM358DMR2G",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "863-LM358DMR2G",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "4000"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹30.57",
+      "RawPrice": 30.57,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹20.92",
+      "RawPrice": 20.92,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹18.53",
+      "RawPrice": 18.53,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹15.76",
+      "RawPrice": 15.76,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹14.43",
+      "RawPrice": 14.43,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹13.66",
+      "RawPrice": 13.66,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹12.99",
+      "RawPrice": 12.99,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2000,
+      "Price": "₹12.23",
+      "RawPrice": 12.23,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 4000,
+      "Price": "₹11.46",
+      "RawPrice": 11.46,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/onsemi/LM358DMR2G?qs=2OtswVQKCOE29DTqUuRMwA%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00014
+    },
+    "AvailabilityInStock": "12423",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Czech Republic",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "23608 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps 3-32V dual improved VIO Commercial Temp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/ITP_SOIC_8_new_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "77 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "onsemi",
+    "ManufacturerPartNumber": "LM358ADR2G",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "863-LM358ADR2G",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹25.80",
+      "RawPrice": 25.8,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹17.58",
+      "RawPrice": 17.58,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹15.67",
+      "RawPrice": 15.67,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹13.38",
+      "RawPrice": 13.38,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹12.32",
+      "RawPrice": 12.32,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹11.66",
+      "RawPrice": 11.66,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹11.18",
+      "RawPrice": 11.18,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹10.13",
+      "RawPrice": 10.13,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹9.94",
+      "RawPrice": 9.94,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/onsemi/LM358ADR2G?qs=HEOlnOCGiuJfsoeLY%252BqMsw%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00054
+    },
+    "AvailabilityInStock": "23608",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542390990"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Czech Republic",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "177 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual Grnd Sense Op Amp SOP8",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/rohmsemiconductor/images/BR24G16F-3A_SPL.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "63 Days",
+    "LifecycleStatus": "Not Recommended for New Designs",
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358F-GE2",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "755-LM358F-GE2",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹51.59",
+      "RawPrice": 51.59,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹36.31",
+      "RawPrice": 36.31,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹33.15",
+      "RawPrice": 33.15,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹28.85",
+      "RawPrice": 28.85,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358F-GE2?qs=4v%252BiZTmLVHGkumLF8qeRww%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.000352315
+    },
+    "AvailabilityInStock": "177",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542310000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542310302"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Philippines",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "22156 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps LOW PWR DUAL OP AMP",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_PDIP-8_P_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358AN/NOPB",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "926-LM358AN/NOPB",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "40"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹106.05",
+      "RawPrice": 106.05,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹76.62",
+      "RawPrice": 76.62,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹66.11",
+      "RawPrice": 66.11,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 120,
+      "Price": "₹60.19",
+      "RawPrice": 60.19,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 280,
+      "Price": "₹56.75",
+      "RawPrice": 56.75,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 520,
+      "Price": "₹54.65",
+      "RawPrice": 54.65,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹52.83",
+      "RawPrice": 52.83,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2520,
+      "Price": "₹50.83",
+      "RawPrice": 50.83,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹49.59",
+      "RawPrice": 49.59,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358AN-NOPB?qs=QbsRYf82W3GCff2Ox79KQw%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0005286
+    },
+    "AvailabilityInStock": "22156",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330201"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Germany",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps",
+    "FactoryStock": null,
+    "ImagePath": null,
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358FVT-E2",
+    "Min": "0",
+    "Mult": "0",
+    "MouserPartNumber": "N/A",
+    "ProductAttributes": [],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358FVT-E2?qs=4v%252BiZTmLVHHCMgfYxN9ctw%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [],
+    "TradeCompliance": []
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps OP AMP DUAL GP +/-16V/32V 8PIN",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/ITP_MSOP_8_new_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358DGKR",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "755-LM358DGKR",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358DGKR?qs=LU7oW20kJpMntaF27ewhUQ%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "755-LM358FVM-GTR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00014
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330201"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Thailand",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "https://www.mouser.com/datasheet/3/101/1/LM358-D.PDF",
+    "Description": "Operational Amplifiers - Op Amps 3-32V Dual Lo PWR Commercial Temp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/ITP_SOIC_8_new_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "End of Life",
+    "Manufacturer": "onsemi",
+    "ManufacturerPartNumber": "LM358DG",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "863-LM358DG",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "98"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/onsemi/LM358DG?qs=2OtswVQKCOFEFldtsG1kFA%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "863-LM358DR2G",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00054
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_SO-8_PS_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PSRE4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PSRE4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2000"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PSRE4?qs=VBduBm9rCJS4uySQqMbcsQ%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358PSR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0001226
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_SO-8_PS_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PSRG4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PSRG4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2000"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358PSR"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PSRG4?qs=VBduBm9rCJRQY%2FqqbxylxA%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358PSR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0001226
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "4802 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual, 30-V, 700-kHz operational amplifier 8-TSSOP 0 to 70",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_TSSOP-8_PW_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "End of Life",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PWRG4-JF",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PWRG4-JF",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2000"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹29.62",
+      "RawPrice": 29.62,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹20.16",
+      "RawPrice": 20.16,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹17.77",
+      "RawPrice": 17.77,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹15.19",
+      "RawPrice": 15.19,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹13.95",
+      "RawPrice": 13.95,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹13.18",
+      "RawPrice": 13.18,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹12.52",
+      "RawPrice": 12.52,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2000,
+      "Price": "₹11.66",
+      "RawPrice": 11.66,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 4000,
+      "Price": "₹11.27",
+      "RawPrice": 11.27,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PWRG4-JF?qs=CinXaP2cUj046r%2F%2Fq8dcew%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358PWR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 3.45e-05
+    },
+    "AvailabilityInStock": "4802",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542390000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "854239099"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542399000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542399901"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Operational Amplifier, Single Supply, Dual",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/DIP_8_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "onsemi",
+    "ManufacturerPartNumber": "LM358N",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "512-LM358N",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "3000"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/onsemi/LM358N?qs=K0aVCp%2F7QwafyMXZgr%2FPfw%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "863-LM358DR2G",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.000851
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "4922 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_SOIC-8_D_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "End of Life",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358DRE4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358DRE4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹25.80",
+      "RawPrice": 25.8,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹17.39",
+      "RawPrice": 17.39,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹15.38",
+      "RawPrice": 15.38,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹13.09",
+      "RawPrice": 13.09,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹12.04",
+      "RawPrice": 12.04,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹11.37",
+      "RawPrice": 11.37,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹9.65",
+      "RawPrice": 9.65,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹9.55",
+      "RawPrice": 9.55,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358DE4"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358DRE4?qs=VBduBm9rCJSVfmsVZ%252BV5xA%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358DR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 7.26e-05
+    },
+    "AvailabilityInStock": "4922",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "2416 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp ALT 595-LM35 ALT 595-LM358P",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_PDIP-8_P_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PE4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PE4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "50"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹53.50",
+      "RawPrice": 53.5,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹37.55",
+      "RawPrice": 37.55,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 50,
+      "Price": "₹33.53",
+      "RawPrice": 33.53,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹29.14",
+      "RawPrice": 29.14,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹27.04",
+      "RawPrice": 27.04,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹25.80",
+      "RawPrice": 25.8,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹24.74",
+      "RawPrice": 24.74,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹23.41",
+      "RawPrice": 23.41,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹22.83",
+      "RawPrice": 22.83,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PE4?qs=VBduBm9rCJTWtuRHSrRjAg%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358P",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0004404
+    },
+    "AvailabilityInStock": "2416",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "3757 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps CONDITIONING & INTERFACES",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/stmicroelectronics/images/ITP_511-LM358YDT_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "STMicroelectronics",
+    "ManufacturerPartNumber": "LM358YDT",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "511-LM358YDT",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹31.53",
+      "RawPrice": 31.53,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹21.59",
+      "RawPrice": 21.59,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹19.20",
+      "RawPrice": 19.2,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹16.53",
+      "RawPrice": 16.53,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹15.29",
+      "RawPrice": 15.29,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹14.52",
+      "RawPrice": 14.52,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹14.14",
+      "RawPrice": 14.14,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹13.57",
+      "RawPrice": 13.57,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹11.37",
+      "RawPrice": 11.37,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/STMicroelectronics/LM358YDT?qs=fnYUjNMxfVC7Cymh%2FvDA2w%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 8e-05
+    },
+    "AvailabilityInStock": "3757",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Morocco",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "752 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_VSSOP-8_DGK_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358DGKR",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358DGKR",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹25.80",
+      "RawPrice": 25.8,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹17.67",
+      "RawPrice": 17.67,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹15.57",
+      "RawPrice": 15.57,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹13.28",
+      "RawPrice": 13.28,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹12.23",
+      "RawPrice": 12.23,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹11.56",
+      "RawPrice": 11.56,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹10.99",
+      "RawPrice": 10.99,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹10.03",
+      "RawPrice": 10.03,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358DGKRG4"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358DGKR?qs=VBduBm9rCJQpfL21a%2FCtGg%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 1.9e-05
+    },
+    "AvailabilityInStock": "752",
+    "AvailabilityOnOrder": [
+     {
+      "Quantity": 15000,
+      "Date": "2027-07-12T00:00:00"
+     }
+    ],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps 2 circuits; 3 to 32V 0 to +70 Op Temp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/ITP_SOIC_8_new_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "49 Days",
+    "LifecycleStatus": "Not Recommended for New Designs",
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358DR",
+    "Min": "2500",
+    "Mult": "2500",
+    "MouserPartNumber": "755-LM358DR",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358DR?qs=rew4TcUmwq8k4%252BUaGUH2bg%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "755-LM358FJ-GE2",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00054
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Philippines",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual Op Amp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_PDIP-8_P_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PE3",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PE3",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "50"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PE3?qs=EuM%2FBx4ov4QR1JWWo%252BSKOg%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358P",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0005286
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "85423999"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "None",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Low Pwr Dual Op Amp A 926-LM358TPX/NOPB A 926-LM358TPX/NOPB",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/TI_DSBGA_8_Square.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358TP/NOPB",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "926-LM358TP/NOPB",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "250"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹153.82",
+      "RawPrice": 153.82,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹111.78",
+      "RawPrice": 111.78,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹102.23",
+      "RawPrice": 102.23,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹89.90",
+      "RawPrice": 89.9,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹84.46",
+      "RawPrice": 84.46,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹79.97",
+      "RawPrice": 79.97,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹79.49",
+      "RawPrice": 79.49,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹77.10",
+      "RawPrice": 77.1,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹76.34",
+      "RawPrice": 76.34,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358TPX/NOPB"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358TP-NOPB?qs=QbsRYf82W3Ff0NdvOS8G5g%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "926-LM358TPX/NOPB",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 2.3e-06
+    },
+    "AvailabilityInStock": "0",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330201"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual Low Power",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/mouserelectronics_PDIP_8_t_G.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "STMicroelectronics",
+    "ManufacturerPartNumber": "LM358AN",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "511-LM358AN",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "50"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/STMicroelectronics/LM358AN?qs=LPKLnBpMevjcpr%252BakxD3Cw%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "511-LM358ADT",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00093
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542310399"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps SOP-8 Dual Op Amp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/SOP_8_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "onsemi",
+    "ManufacturerPartNumber": "LM358MX",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "512-LM358MX",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "3000"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358M"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/onsemi/LM358MX?qs=k6rL%2Fc%252BPp3K5YsPvcEtWGQ%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "863-LM358DR2G",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0002304
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "42746 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps LOW PWR DUAL OP AMP",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_PDIP-8_P_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358N/NOPB",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "926-LM358N/NOPB",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "40"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹110.83",
+      "RawPrice": 110.83,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹79.49",
+      "RawPrice": 79.49,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹68.98",
+      "RawPrice": 68.98,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 120,
+      "Price": "₹61.72",
+      "RawPrice": 61.72,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 280,
+      "Price": "₹57.61",
+      "RawPrice": 57.61,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 520,
+      "Price": "₹55.22",
+      "RawPrice": 55.22,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹53.41",
+      "RawPrice": 53.41,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2520,
+      "Price": "₹51.59",
+      "RawPrice": 51.59,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹51.02",
+      "RawPrice": 51.02,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358N-NOPB?qs=QbsRYf82W3GXbWt%2FvwDTcQ%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0005286
+    },
+    "AvailabilityInStock": "42746",
+    "AvailabilityOnOrder": [
+     {
+      "Quantity": 10520,
+      "Date": "2026-12-28T00:00:00"
+     },
+     {
+      "Quantity": 42480,
+      "Date": "2027-01-14T00:00:00"
+     }
+    ],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "United Kingdom",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "United Kingdom",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "18264 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual Op Amp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_SOIC-8_D_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358DR",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358DR",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹32.48",
+      "RawPrice": 32.48,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹22.17",
+      "RawPrice": 22.17,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹19.59",
+      "RawPrice": 19.59,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹16.72",
+      "RawPrice": 16.72,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹15.29",
+      "RawPrice": 15.29,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹14.52",
+      "RawPrice": 14.52,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹14.24",
+      "RawPrice": 14.24,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹12.04",
+      "RawPrice": 12.04,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358DG4"
+     },
+     {
+      "APMfrPN": " LM358DRG4"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358DR?qs=Zu35EjizYSSY6pJ37yjmHA%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00019
+    },
+    "AvailabilityInStock": "18264",
+    "AvailabilityOnOrder": [
+     {
+      "Quantity": 97500,
+      "Date": "2027-02-26T00:00:00"
+     },
+     {
+      "Quantity": 110000,
+      "Date": "2027-08-09T00:00:00"
+     }
+    ],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "United States",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "9780 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual Low Power",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/SO_8_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "210 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "STMicroelectronics",
+    "ManufacturerPartNumber": "LM358D",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "511-LM358D",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "4000"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹54.46",
+      "RawPrice": 54.46,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹37.74",
+      "RawPrice": 37.74,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹33.82",
+      "RawPrice": 33.82,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹28.85",
+      "RawPrice": 28.85,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹26.94",
+      "RawPrice": 26.94,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹25.70",
+      "RawPrice": 25.7,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹24.94",
+      "RawPrice": 24.94,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2000,
+      "Price": "₹22.55",
+      "RawPrice": 22.55,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 4000,
+      "Price": "₹21.78",
+      "RawPrice": 21.78,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358DT"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/STMicroelectronics/LM358D?qs=4kXaGCtSlT3mFye4RVsPfA%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0005066
+    },
+    "AvailabilityInStock": "9780",
+    "AvailabilityOnOrder": [
+     {
+      "Quantity": 6000,
+      "Date": "2027-01-18T00:00:00"
+     }
+    ],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "5946 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Low Power DUAL OP 100 dB 1.1MHz 20nA",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/DFN_8_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "210 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "STMicroelectronics",
+    "ManufacturerPartNumber": "LM358QT",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "511-LM358QT",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "3000"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹42.99",
+      "RawPrice": 42.99,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹29.62",
+      "RawPrice": 29.62,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹26.37",
+      "RawPrice": 26.37,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹22.83",
+      "RawPrice": 22.83,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹21.11",
+      "RawPrice": 21.11,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹20.06",
+      "RawPrice": 20.06,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹19.30",
+      "RawPrice": 19.3,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 3000,
+      "Price": "₹18.34",
+      "RawPrice": 18.34,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 6000,
+      "Price": "₹17.01",
+      "RawPrice": 17.01,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/STMicroelectronics/LM358QT?qs=GkDVaEP5dcs4xwTXUtddog%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 3.74e-05
+    },
+    "AvailabilityInStock": "5946",
+    "AvailabilityOnOrder": [
+     {
+      "Quantity": 30000,
+      "Date": "2027-08-16T00:00:00"
+     }
+    ],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Singapore",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Singapore",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "2621 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual Op Amp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_TSSOP-8_PW_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "End of Life",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PWRG3",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PWRG3",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2000"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹24.84",
+      "RawPrice": 24.84,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹17.10",
+      "RawPrice": 17.1,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹15.19",
+      "RawPrice": 15.19,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹12.99",
+      "RawPrice": 12.99,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹11.94",
+      "RawPrice": 11.94,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹11.37",
+      "RawPrice": 11.37,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹10.80",
+      "RawPrice": 10.8,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2000,
+      "Price": "₹10.22",
+      "RawPrice": 10.22,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 4000,
+      "Price": "₹9.94",
+      "RawPrice": 9.94,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PWRG3?qs=CLImetaeaXVzJrQt7EP4%252BQ%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358PWR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 3.9e-05
+    },
+    "AvailabilityInStock": "2621",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330201"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "1161 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual Operational Amp lifier ALT 595-LM35 ALT 595-LM358AP",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_PDIP-8_P_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "182 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358APE4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358APE4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "50"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹51.59",
+      "RawPrice": 51.59,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹36.21",
+      "RawPrice": 36.21,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 50,
+      "Price": "₹32.39",
+      "RawPrice": 32.39,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹28.09",
+      "RawPrice": 28.09,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹26.08",
+      "RawPrice": 26.08,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹24.84",
+      "RawPrice": 24.84,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹23.89",
+      "RawPrice": 23.89,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 2500,
+      "Price": "₹22.64",
+      "RawPrice": 22.64,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 5000,
+      "Price": "₹21.97",
+      "RawPrice": 21.97,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358APE4?qs=VBduBm9rCJTOdx3RyeRhNA%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358AP",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.0004404
+    },
+    "AvailabilityInStock": "1161",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "China",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps OP AMP DUAL GP +/-16V/32V 8PIN",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/mouserelectronics/images/TSSOP_8_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "ROHM Semiconductor",
+    "ManufacturerPartNumber": "LM358WPT",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "755-LM358WPT",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "3000"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": null,
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/ROHM-Semiconductor/LM358WPT?qs=IsRgwgmxh682hH095OYajg%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "755-LM358FVM-GTR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.000158
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330201"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "Availability": "2122 In Stock",
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_SOIC-8_D_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "End of Life",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358DG4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358DG4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "75"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹88.85",
+      "RawPrice": 88.85,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹62.01",
+      "RawPrice": 62.01,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹57.23",
+      "RawPrice": 57.23,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 75,
+      "Price": "₹48.63",
+      "RawPrice": 48.63,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 300,
+      "Price": "₹45.19",
+      "RawPrice": 45.19,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 525,
+      "Price": "₹43.18",
+      "RawPrice": 43.18,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1050,
+      "Price": "₹41.56",
+      "RawPrice": 41.56,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 3000,
+      "Price": "₹39.74",
+      "RawPrice": 39.74,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 6000,
+      "Price": "₹38.69",
+      "RawPrice": 38.69,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358DR"
+     },
+     {
+      "APMfrPN": " LM358DRG4"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358DG4?qs=VBduBm9rCJTncCN00xZWPA%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 7.26e-05
+    },
+    "AvailabilityInStock": "2122",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_SOIC-8_D_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358DRG4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358DRG4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2500"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358DG4"
+     },
+     {
+      "APMfrPN": " LM358DR"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358DRG4?qs=VBduBm9rCJQ28fT54GxXvw%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358DR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 7.26e-05
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542339000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542330996"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8532331000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Mexico",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_TSSOP-8_PW_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PWE4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PWE4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tube"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "150"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358PWRE4"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PWE4?qs=VBduBm9rCJQEqufhwCHhDA%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358PW",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 3.9e-05
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   },
+   {
+    "DataSheetUrl": "",
+    "Description": "Operational Amplifiers - Op Amps Dual General-Purpose Op Amp",
+    "FactoryStock": null,
+    "ImagePath": "https://www.mouser.com/images/texasinstruments/images/ITP_TI_TSSOP-8_PW_t.jpg",
+    "Category": "Operational Amplifiers - Op Amps",
+    "LeadTime": "0 Days",
+    "LifecycleStatus": "Obsolete",
+    "Manufacturer": "Texas Instruments",
+    "ManufacturerPartNumber": "LM358PWRE4",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "595-LM358PWRE4",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Reel"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Cut Tape"
+     },
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "MouseReel",
+      "AttributeCost": "A MouseReel™ fee of ₹475.00 will be added and calculated in your basket. All MouseReel™ orders are non-cancellable and non-returnable."
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "2000"
+     }
+    ],
+    "PriceBreaks": [],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "LM358PWE4"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/Texas-Instruments/LM358PWRE4?qs=VBduBm9rCJTnxvrmdzvOPg%3D%3D",
+    "Reeling": true,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "595-LM358PWR",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 3.9e-05
+    },
+    "AvailabilityInStock": null,
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [
+     "Mouser does not presently sell this product in your region."
+    ],
+    "SurchargeMessages": null,
+    "RestrictionMessage": "Mouser does not presently sell this product in your region.",
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542330001"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542330000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542330299"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "EAR99"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Malaysia",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   }
+  ]
+ }
+}

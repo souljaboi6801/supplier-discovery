@@ -1,0 +1,150 @@
+{
+ "Errors": [],
+ "SearchResults": {
+  "NumberOfResult": 1,
+  "Parts": [
+   {
+    "DataSheetUrl": "",
+    "Description": "ARM Microcontrollers - MCU 32BIT Cortex M3 64KB 20KB RAM 2X12 ADC",
+    "FactoryStock": "0",
+    "ImagePath": "https://www.mouser.com/images/stmicroelectronics/images/STM32F103C8T6_DSL.jpg",
+    "Category": "ARM Microcontrollers - MCU",
+    "LeadTime": "280 Days",
+    "LifecycleStatus": null,
+    "Manufacturer": "STMicroelectronics",
+    "ManufacturerPartNumber": "STM32F103C8T6",
+    "Min": "1",
+    "Mult": "1",
+    "MouserPartNumber": "511-STM32F103C8T6",
+    "ProductAttributes": [
+     {
+      "AttributeName": "Packaging",
+      "AttributeValue": "Tray"
+     },
+     {
+      "AttributeName": "Standard Pack Qty",
+      "AttributeValue": "1500"
+     }
+    ],
+    "PriceBreaks": [
+     {
+      "Quantity": 1,
+      "Price": "₹783.43",
+      "RawPrice": 783.43,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 10,
+      "Price": "₹542.67",
+      "RawPrice": 542.67,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 25,
+      "Price": "₹479.61",
+      "RawPrice": 479.61,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 100,
+      "Price": "₹442.35",
+      "RawPrice": 442.35,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 250,
+      "Price": "₹424.20",
+      "RawPrice": 424.2,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 500,
+      "Price": "₹410.82",
+      "RawPrice": 410.82,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1000,
+      "Price": "₹406.05",
+      "RawPrice": 406.05,
+      "Currency": "INR"
+     },
+     {
+      "Quantity": 1500,
+      "Price": "₹400.31",
+      "RawPrice": 400.31,
+      "Currency": "INR"
+     }
+    ],
+    "AlternatePackagings": [
+     {
+      "APMfrPN": "STM32F103C8T6TR"
+     }
+    ],
+    "ProductDetailUrl": "https://www.mouser.in/en/ProductDetail/STMicroelectronics/STM32F103C8T6?qs=bhCVus9SdFtq6kqxsU5%2FDA%3D%3D",
+    "Reeling": false,
+    "ROHSStatus": "RoHS Compliant",
+    "SuggestedReplacement": "",
+    "MultiSimBlue": 0,
+    "UnitWeightKg": {
+     "UnitWeight": 0.00018
+    },
+    "AvailabilityInStock": "0",
+    "AvailabilityOnOrder": [],
+    "InfoMessages": [],
+    "SurchargeMessages": null,
+    "ProductCompliance": [
+     {
+      "ComplianceName": "CNHTS",
+      "ComplianceValue": "8542319092"
+     },
+     {
+      "ComplianceName": "CAHTS",
+      "ComplianceValue": "8542310000"
+     },
+     {
+      "ComplianceName": "USHTS",
+      "ComplianceValue": "8542310025"
+     },
+     {
+      "ComplianceName": "JPHTS",
+      "ComplianceValue": "8542310394"
+     },
+     {
+      "ComplianceName": "KRHTS",
+      "ComplianceValue": "8542311000"
+     },
+     {
+      "ComplianceName": "TARIC",
+      "ComplianceValue": "8542319000"
+     },
+     {
+      "ComplianceName": "MXHTS",
+      "ComplianceValue": "8542310399"
+     },
+     {
+      "ComplianceName": "ECCN",
+      "ComplianceValue": "3A991.a.2"
+     }
+    ],
+    "TradeCompliance": [
+     {
+      "ComplianceName": "Country of Origin",
+      "ComplianceValue": "Taiwan",
+      "ComplianceDescription": "The country in which a product was manufactured, produced or substantially transformed."
+     },
+     {
+      "ComplianceName": "Assembly Country of Origin",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the final product is physically assembled from its components."
+     },
+     {
+      "ComplianceName": "Country of Diffusion",
+      "ComplianceValue": "Not available",
+      "ComplianceDescription": "The country in which the wafer used in a semiconductor was made."
+     }
+    ]
+   }
+  ]
+ }
+}
