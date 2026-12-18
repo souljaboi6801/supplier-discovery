@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
+from decimal import Decimal
 
 
 @dataclass(frozen=True)
@@ -96,3 +97,47 @@ def add_days(start: date, days: int, business: bool) -> date:
         if d.weekday() < 5:
             left -= 1
     return d
+
+
+# ---------------------------------------------------------------- delivery charges (per order, per distributor)
+
+
+@dataclass(frozen=True)
+class DeliveryCharge:
+    charge_inr: Decimal
+    free_from_inr: Decimal | None  # order subtotal (excl. GST) at or above which delivery is free; None = never
+    label: str
+    source: str
+    checked: date
+
+
+DELIVERY_CHARGES: dict[str, DeliveryCharge] = {
+    "element14": DeliveryCharge(
+        Decimal(200), Decimal(7000), "Rs.200 below Rs.7,000, free from Rs.7,000",
+        "https://in.element14.com/terms-and-conditions, section 7 'Standard delivery': 'delivery charge of "
+        "Rs.200/- for orders below Rs.7,000/-' (the same sentence also says 'three hundred' in words)",
+        CHECKED,
+    ),
+    "digikey": DeliveryCharge(
+        Decimal(1200), Decimal(7000), "Rs.1,200 below Rs.7,000, free from Rs.7,000 (INR orders)",
+        "https://www.digikey.in/en/help-support/delivery-information/delivery-time-and-cost",
+        CHECKED,
+    ),
+    "mouser": DeliveryCharge(
+        Decimal(1200), None, "Rs.1,200 flat rate (DHL)",
+        "https://www.mouser.in/en/new-customers/ ('Rs.1200 OR $20 USD FLAT-RATE SHIPPING for DHL Delivery'; "
+        "no free-delivery threshold stated)",
+        CHECKED,
+    ),
+}
+NOT_VERIFIED = "delivery charge not verified"
+
+
+def delivery_charge(source_name: str, subtotal_inr: Decimal, distributor_type: str = "authorized"):
+    """(charge in INR or None, label). None = no verified source page: never guessed."""
+    rule = DELIVERY_CHARGES.get(source_name) if distributor_type == "authorized" else None
+    if rule is None:
+        return None, NOT_VERIFIED
+    if rule.free_from_inr is not None and subtotal_inr >= rule.free_from_inr:
+        return Decimal(0), f"free ({rule.label})"
+    return rule.charge_inr, rule.label

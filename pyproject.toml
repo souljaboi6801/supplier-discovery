@@ -7,15 +7,18 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "defusedxml>=0.7.1",
     "fastapi>=0.168.1",
     "httpx>=0.28.1",
     "langchain-groq>=1.2.1",
     "langgraph>=1.3.4",
     "langgraph-checkpoint-postgres>=3.3.0",
     "langsmith>=0.17.0",
+    "openpyxl>=3.1.5",
     "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "python-multipart>=0.0.36",
     "supabase>=2.34.3",
     "uvicorn>=0.58.0",
 ]
@@ -44,4 +47,4 @@ markers = ["live: calls real APIs / Supabase (run with: uv run pytest -m live)"]
 addopts = "-m 'not live'"
 
 [tool.ruff.lint.flake8-bugbear]
-extend-immutable-calls = ["fastapi.Depends", "fastapi.Header"]  # FastAPI dependency style
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Header", "fastapi.File", "fastapi.Form"]  # FastAPI dependency style

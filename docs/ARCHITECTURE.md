@@ -28,6 +28,11 @@ Streamlit (UI) ──supabase-py──► Supabase (Auth, Postgres+RLS, Storage,
 ## Distributor terms not in the APIs (`terms.py`)
 Tax basis and delivery time come from the distributors' own pages, each entry citing its URL and check date. The output guardrail rejects any offer whose label differs from the table. Re-check the pages every few months.
 
+## BOM upload and order summary (P4b)
+- `sources/files.py` reads CSV/.xlsx into `RequestItem`s; the BOM path skips the LLM. Bad rows are skipped and reported with their row number.
+- After approval, `order.py` builds one order per distributor: goods subtotal (excl. GST), delivery charge from `terms.py` (only with a cited page; otherwise "delivery charge not verified"), latest arrival, and lines not filled with reasons.
+- Export (CSV/XLSX) only for approved runs; text cells starting with `= + - @` are prefixed with `'` so spreadsheets never run them.
+
 ## Workflow vs agent
 Mostly a fixed **workflow** (code decides steps). Two **agentic** parts only:
 1. Research subagent (Tier 2/4 fallback) — decides which sites to try.

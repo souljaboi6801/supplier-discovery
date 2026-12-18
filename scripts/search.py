@@ -4,6 +4,9 @@
     uv run python scripts/search.py --resume <thread_id>      # reload a saved run
     uv run python scripts/search.py --approve <thread_id> [--pick 0=digikey:497-6063-ND]
     uv run python scripts/search.py --reject <thread_id>
+    uv run python scripts/search.py --bom my_bom.csv --deadline 2027-01-31     # CSV or .xlsx
+    uv run python scripts/search.py --approve <thread_id> --export order.xlsx    # export only after approval
+    uv run python scripts/search.py --resume <thread_id> --export order.csv      # re-export an approved run
 
 Uses the real providers, Groq for parsing, and the Supabase Postgres checkpointer.
 """
@@ -14,7 +17,9 @@ import argparse
 import asyncio
 import sys
 import uuid
+from datetime import date
 from decimal import Decimal
+from pathlib import Path
 
 from langgraph.types import Command
 
@@ -25,9 +30,11 @@ from supplier_agent.graph import build_graph
 from supplier_agent.graph.checkpoint import postgres_checkpointer
 from supplier_agent.graph.nodes.review import decision_errors
 from supplier_agent.llm import LLMGateway
-from supplier_agent.models import ItemResult, ReviewDecision
+from supplier_agent.models import ItemResult, ReviewDecision, SearchRequest
+from supplier_agent.order import OrderSummary, build_summary, to_csv, to_xlsx
 from supplier_agent.sources.digikey import DigiKeyClient
 from supplier_agent.sources.element14 import Element14Client
+from supplier_agent.sources.files import BomError, parse_bom
 from supplier_agent.sources.mouser import MouserClient
 
 
@@ -53,6 +60,28 @@ def show(results: list[ItemResult], notes: list[str]) -> None:
             print(f"       {terms}" + (f" | {'; '.join(o.reasons)}" if o.reasons else ""))
 
 
+def show_summary(summary: OrderSummary) -> None:
+    print("\nOrder summary (one order per distributor; order on their own sites)")
+    for o in summary.orders:
+        charge = f"INR {o.delivery_charge_inr:,.2f}" if o.delivery_charge_inr is not None else "?"
+        total = f"INR {o.total_inr:,.2f}" if o.total_inr is not None else "INR ? (charge not verified)"
+        badge = f" [{o.import_duty_badge}]" if o.import_duty_badge else ""
+        print(f"  {o.supplier}: {len(o.lines)} lines, goods INR {o.subtotal_inr:,.2f} ({o.price_basis}){badge}")
+        print(f"     delivery charge {charge} ({o.delivery_charge_label}) -> {total}; "
+              f"latest arrival {o.latest_arrival or 'not stated'}")
+    for u in summary.unfilled:
+        print(f"  NOT FILLED line {u.item_index + 1} {u.mpn} x {u.qty}: {u.reason[:150]}")
+    print(f"  Grand total INR {summary.grand_total_inr:,.2f} ({summary.grand_total_label})")
+
+
+def export(summary: OrderSummary, thread: str, path: str) -> None:
+    out = Path(path)
+    if out.suffix.lower() not in (".csv", ".xlsx"):
+        sys.exit("--export file must end in .csv or .xlsx")
+    out.write_bytes(to_csv(summary, thread) if out.suffix.lower() == ".csv" else to_xlsx(summary, thread))
+    print(f"  exported to {out.resolve()}")
+
+
 async def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("query", nargs="?")
@@ -60,10 +89,25 @@ async def main() -> None:
     ap.add_argument("--approve")
     ap.add_argument("--reject")
     ap.add_argument("--pick", action="append", default=[], help="ITEM_INDEX=OFFER_ID (with --approve)")
+    ap.add_argument("--bom", help="BOM file (.csv or .xlsx) with MPN and Qty columns")
+    ap.add_argument("--deadline", type=date.fromisoformat, help="YYYY-MM-DD (with --bom)")
+    ap.add_argument("--export", help="write the approved order to .csv or .xlsx")
     ap.add_argument("--duty-pct", type=float, help="your own import duty estimate in %% (adds an estimate column)")
     args = ap.parse_args()
-    if not (args.query or args.resume or args.approve or args.reject):
-        ap.error("give a query, or --resume / --approve / --reject THREAD_ID")
+    if not (args.query or args.bom or args.resume or args.approve or args.reject):
+        ap.error("give a query or --bom FILE, or --resume / --approve / --reject THREAD_ID")
+    if args.export and not (args.approve or args.resume):
+        ap.error("--export needs --approve (or --resume of an approved run): export only after approval")
+    request = None
+    if args.bom:
+        try:
+            bom = parse_bom(Path(args.bom).read_bytes(), args.bom)
+            request = SearchRequest(items=bom.items, deadline=args.deadline)
+        except (BomError, OSError, ValueError) as e:
+            sys.exit(f"BOM not usable: {e}")
+        print(f"BOM: {len(bom.items)} lines read" + (f", {len(bom.problems)} rows skipped" if bom.problems else ""))
+        for prob in bom.problems:
+            print(f"  skipped {prob}")
 
     get_settings().apply_langsmith_env()  # trace runs to LangSmith project 'supplier-discovery'
     cache = SupabaseApiCache()
@@ -94,14 +138,26 @@ async def main() -> None:
                     print(f"  {r.mpn} x {sel.offer.order_qty} from {r.supplier_name}: INR {r.total_inr_at_qty:,.2f} "
                           f"({sel.offer.price_basis}); delivery {sel.offer.delivery_label or 'not stated'}")
                     print(f"    order here: {r.product_url}")
+                if values["status"] == "approved":
+                    summary = build_summary(values["results"], values["selected"])
+                    show_summary(summary)
+                    if args.export:
+                        export(summary, thread, args.export)
                 return
             if args.resume:
                 values = (await graph.aget_state(config)).values
                 if not values:
                     sys.exit(f"no saved run {thread}")
                 print(f"Reloaded run {thread} from the Supabase checkpointer")
+                if args.export:
+                    if values.get("status") != "approved":
+                        sys.exit(f"run {thread} is '{values.get('status')}': approve it before exporting")
+                    summary = build_summary(values["results"], values.get("selected", []))
+                    show_summary(summary)
+                    export(summary, thread, args.export)
+                    return
             else:
-                graph_input = {"query": args.query}
+                graph_input = {"request": request} if request is not None else {"query": args.query}
                 if args.duty_pct is not None:
                     graph_input["import_duty_pct"] = Decimal(str(args.duty_pct))
                 values = await graph.ainvoke(graph_input, config)

@@ -8,11 +8,22 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator, Callable
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
+from datetime import date
 from decimal import Decimal
 from typing import Any
 
-from fastapi import Depends, FastAPI, HTTPException, Request, status
-from pydantic import BaseModel, Field, model_validator
+from fastapi import (
+    Depends,
+    FastAPI,
+    File,
+    Form,
+    HTTPException,
+    Request,
+    Response,
+    UploadFile,
+    status,
+)
+from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from supplier_agent.api.auth import current_user_id
 from supplier_agent.api.runtime import Runtime, TooManySearchesError
@@ -23,6 +34,8 @@ from supplier_agent.models import (
     SearchRequest,
     SelectedOffer,
 )
+from supplier_agent.order import build_summary, to_csv, to_xlsx
+from supplier_agent.sources.files import MAX_BYTES, BomError, parse_bom
 
 # ---------------------------------------------------------------- schemas
 
@@ -76,6 +89,10 @@ def order_links(selected: list[SelectedOffer]) -> list[dict[str, Any]]:
     ]
 
 
+def summary_json(results: list[ItemResult], selected: list[SelectedOffer]) -> dict[str, Any]:
+    return build_summary(results, selected).model_dump(mode="json")
+
+
 # ---------------------------------------------------------------- app
 
 
@@ -124,7 +141,7 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
             app.state.runtime = runtime
             yield
 
-    app = FastAPI(title="Supplier Discovery Agent", version="0.4.0", lifespan=lifespan)
+    app = FastAPI(title="Supplier Discovery Agent", version="0.4.1", lifespan=lifespan)
 
     def rt(request: Request) -> Runtime:
         return request.app.state.runtime
@@ -150,6 +167,48 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
             raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, str(e)) from None
         return SearchOut(search_id=sid, status="queued")
 
+    @app.post("/search/bom", status_code=status.HTTP_202_ACCEPTED)
+    async def search_bom(
+        file: UploadFile = File(...),
+        deadline: date | None = Form(default=None),
+        import_duty_pct: Decimal | None = Form(default=None, ge=0, le=100),
+        user_id: str = Depends(current_user_id),
+        runtime: Runtime = Depends(rt),
+    ):
+        data = await file.read(MAX_BYTES + 1)
+        try:
+            bom = parse_bom(data, file.filename or "")
+            request = SearchRequest(items=bom.items, deadline=deadline)
+        except (BomError, ValidationError) as e:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(e)) from None
+        graph_input: dict[str, Any] = {"request": request}
+        if import_duty_pct is not None:
+            graph_input["import_duty_pct"] = import_duty_pct
+        record = {"bom_file": (file.filename or "")[:200], "request": request.model_dump(mode="json")}
+        try:
+            sid = await runtime.start(user_id, graph_input, record)
+        except TooManySearchesError as e:
+            raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, str(e)) from None
+        return {"search_id": sid, "status": "queued", "lines": len(bom.items), "skipped_rows": bom.problems}
+
+    @app.get("/search/{search_id}/export")
+    async def export(
+        search_id: str, format: str = "xlsx", user_id: str = Depends(current_user_id), runtime: Runtime = Depends(rt)
+    ):
+        if format not in ("csv", "xlsx"):
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "format must be csv or xlsx")
+        row = await owned(search_id, user_id, runtime)
+        if row["status"] != "approved":  # rule 4: export only after human approval
+            raise HTTPException(status.HTTP_409_CONFLICT, f"search is '{row['status']}'; approve it before exporting")
+        values, _ = await runtime.state(search_id)
+        summary = build_summary(values.get("results", []), values.get("selected", []))
+        if format == "csv":
+            body, media = to_csv(summary, search_id), "text/csv; charset=utf-8"
+        else:
+            body, media = to_xlsx(summary, search_id), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        name = f"order-{search_id[:8]}.{format}"
+        return Response(body, media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
     @app.get("/search/{search_id}")
     async def get_search(search_id: str, user_id: str = Depends(current_user_id), runtime: Runtime = Depends(rt)):
         row = await owned(search_id, user_id, runtime)
@@ -165,6 +224,7 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
             "deadline": values["request"].deadline if values.get("request") else None,
             "results": public_results(values.get("results", [])),
             "order_links": order_links(selected),
+            "order_summary": summary_json(values.get("results", []), selected) if approved else None,
         }
 
     @app.post("/review/{search_id}")
@@ -183,7 +243,10 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
         except TooManySearchesError as e:
             raise HTTPException(status.HTTP_409_CONFLICT, str(e)) from None
         selected = values.get("selected", [])
-        return {"search_id": search_id, "status": values.get("status"), "order_links": order_links(selected)}
+        out = {"search_id": search_id, "status": values.get("status"), "order_links": order_links(selected)}
+        if values.get("status") == "approved":
+            out["order_summary"] = summary_json(values.get("results", []), selected)
+        return out
 
     return app
 

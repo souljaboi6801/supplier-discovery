@@ -1,0 +1,23 @@
+Demo controller board BOM,,,,
+Rev A - 20 lines,,,,
+Ref,Description,Mfr Part #,Manufacturer,Qty
+U1,MCU,STM32F103C8T6,STMicroelectronics,100
+U2,Timer,NE555P,Texas Instruments,500
+U3,Op-amp,LM358DR,Texas Instruments,250
+U4,MCU,ATMEGA328P-AU,Microchip,50
+U5,LDO 3.3V,LM1117IMPX-3.3/NOPB,Texas Instruments,200
+Q1,N-MOSFET,2N7002LT1G,onsemi,1000
+Q2,N-MOSFET,BSS138,,500
+D1,Diode,1N4148W-7-F,Diodes Inc,1000
+U6,Shift register,SN74HC595N,Texas Instruments,100
+U7,LDO 3.3V,TLV1117-33IDCYR,Texas Instruments,300
+U8,CAN transceiver,MCP2551-I/SN,Microchip,100
+U9,USB-UART,CP2102N-A02-GQFN28,Silicon Labs,100
+U10,5V regulator,L7805CV,STMicroelectronics,200
+M1,WiFi module,ESP32-WROOM-32E-N4,Espressif,50
+U11,Shunt reference,TL431AIDBZR,Texas Instruments,500
+U12,In-amp,AD8226ARZ,Analog Devices,20
+U13,Isolator,ADUM1201ARZ,Analog Devices,50
+U14,LDO low noise,TPS7A4700RGWR,Texas Instruments,25
+U15,FPGA,XC6SLX9-2TQG144C,AMD Xilinx,5
+U16,RS-232 (obsolete),MAX232CPE,Analog Devices,20

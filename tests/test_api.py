@@ -159,3 +159,50 @@ async def test_duty_estimate_setting_flows_through(api):
     assert dk["import_duty_badge"] == "+ import duty at delivery"
     assert "12.5% import duty estimate" in dk["est_landed_label"]
     assert (await client.post("/search", json={**STM32_REQ, "import_duty_pct": 500}, headers=ALICE)).status_code == 422
+
+
+# ---------------------------------------------------------------- P4b: BOM upload + export
+
+
+BOM_CSV = b"Mfr Part #,Qty,Manufacturer\nSTM32F103C8T6,100,STMicroelectronics\nNE555P,500,Texas Instruments\n=evil(),1,\n"
+
+
+async def upload(client, runtime, data=BOM_CSV, name="board.csv", headers=ALICE, **form):
+    r = await client.post("/search/bom", files={"file": (name, data, "text/csv")}, data=form, headers=headers)
+    if r.status_code == 202:
+        await runtime.wait_all()
+    return r
+
+
+async def test_bom_upload_export_only_after_approval(api):
+    client, runtime, _ = api
+    r = await upload(client, runtime, deadline="2027-01-31")
+    assert r.status_code == 202, r.text
+    body = r.json()
+    assert body["lines"] == 2 and len(body["skipped_rows"]) == 1 and body["skipped_rows"][0].startswith("row 4")
+    sid = body["search_id"]
+    got = (await client.get(f"/search/{sid}", headers=ALICE)).json()
+    assert [x["item"]["mpn"] for x in got["results"]] == ["STM32F103C8T6", "NE555P"]
+    assert got["order_summary"] is None
+    assert (await client.get(f"/search/{sid}/export?format=csv", headers=ALICE)).status_code == 409
+
+    rv = (await client.post(f"/review/{sid}", json={"action": "approve"}, headers=ALICE)).json()
+    orders = rv["order_summary"]["orders"]
+    assert sum(len(o["lines"]) for o in orders) == 2
+    assert all(o["delivery_charge_label"] for o in orders)
+
+    csv_r = await client.get(f"/search/{sid}/export?format=csv", headers=ALICE)
+    assert csv_r.status_code == 200 and "attachment" in csv_r.headers["content-disposition"]
+    assert "STM32F103C8T6" in csv_r.content.decode("utf-8-sig")
+    xlsx_r = await client.get(f"/search/{sid}/export", headers=ALICE)
+    assert xlsx_r.status_code == 200 and xlsx_r.content[:2] == b"PK"
+    assert (await client.get(f"/search/{sid}/export", headers=BOB)).status_code == 404  # not Bob's
+    assert (await client.get(f"/search/{sid}/export?format=pdf", headers=ALICE)).status_code == 422
+
+
+async def test_bom_upload_rejects_bad_files(api):
+    client, runtime, _ = api
+    assert (await upload(client, runtime, data=b"Part,Count\nX,1\n")).status_code == 422
+    assert (await upload(client, runtime, name="bom.exe")).status_code == 422
+    assert (await upload(client, runtime, import_duty_pct="500")).status_code == 422
+    assert (await upload(client, runtime, headers={})).status_code == 401

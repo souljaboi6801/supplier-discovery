@@ -189,3 +189,18 @@ Created by `AsyncPostgresSaver.setup()` (`checkpoints`, `checkpoint_blobs`, `che
 - `datasheets` — PDFs
 - `uploads` — user BOMs and quotes
 - `exports` — CSV/Excel results
+
+## Order summary (P4b, `order.py`; built only for approved runs)
+```
+SearchRequest.import_duty_pct: Decimal | None   # user's own estimate, off by default; never from the LLM
+RankedOffer.import_duty_badge / est_landed_inr / est_landed_label
+
+OrderSummary
+  orders: [DistributorOrder]       # one per (source_name, supplier_name, distributor_type)
+    lines: [OrderLine]             # mpn, qty, unit price, total_inr, price_basis, delivery, product_url, source, fetched_at
+    subtotal_inr                   # excl. GST
+    delivery_charge_inr | None     # None = no verified source page ("delivery charge not verified")
+    total_inr | None, latest_arrival | None
+  unfilled: [UnfilledLine]         # item_index, mpn, qty, reason
+  goods_subtotal_inr, delivery_charges_inr (verified only), unverified_charges, grand_total_inr, grand_total_label
+```
