@@ -68,19 +68,28 @@ class ItemResult(BaseModel):
     offers: list[RankedOffer]               # eligible by rank, then ineligible
     errors: list[str]                       # provider failures
 
-class PartSpec(BaseModel):
+class PartSpec(BaseModel):                  # rag/specs.py; one per MPN in part_specs.spec
     mpn: str
-    core: str | None
-    max_freq_mhz: float | None
-    flash_kb: int | None
-    ram_kb: int | None
-    package: str | None
-    pin_count: int | None
-    voltage_min: float | None
-    voltage_max: float | None
-    peripherals: list[str] = []
-    temp_range: str | None
-    source_pages: dict[str, int] = {}
+    category: str                           # mcu | ldo | diode | can_transceiver | instrumentation_amp
+                                            # | digital_isolator | rs232_transceiver (CATEGORIES)
+    datasheet_id: str | None
+    values: dict[str, SpecValue]            # only values that passed the code checks
+    missing: list[str]                      # LLM found nothing
+    rejected: dict[str, str]                # key -> why code refused the LLM's answer
+    chunks_read: int
+    extracted_at: str
+
+class SpecValue(BaseModel):
+    key: str                                # e.g. dropout_v, flash_kb
+    value: float | None                     # canonical unit of the param (V, mA, KB, ...)
+    text: str | None                        # text params (core, package)
+    unit: str
+    as_printed: str                         # "1.3 V" as in the datasheet
+    page: int                               # from the chunk, not from the LLM
+    chunk_id: int
+    quote: str                              # verbatim; checked to be in the chunk
+    condition: str | None                   # LLM note (max/typ, test condition): NOT checked
+    variant_ok: bool | None                 # variant-specific params: cited row names this MPN?
 
 class AlternativeSuggestion(BaseModel):
     target_mpn: str

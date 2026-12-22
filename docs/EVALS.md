@@ -95,6 +95,29 @@ Found on the way (added to `terms.py`, cited): element14 "Delivery in 3-5 Busine
 - Hardening from this check: Digi-Key responses whose `SearchLocaleUsed` is missing or not IN/INR are now rejected (the API silently answers in USD when asked for INR on site US); previously a missing locale was assumed to be INR. Regression tests in `tests/test_digikey.py`. Re-run after the change: eval 30/30, 0 invented; fresh list `evals/results/spot_check_20261221-1612.md` gives the same Digi-Key prices as `spot_check_20261221-1535.md`.
 
 
+## Datasheet spec extraction (P5) — checked by Claude, 2026-12-22
+
+Lists: `evals/results/specs_20261222_2058.md` (all parts) and `specs_20261222_2106.md` (MCP2551, AD8226, ADuM1201
+re-run after fixes). Each kept value was compared with the stored page text it cites.
+Code checks before this: the quote is in the cited chunk (one table row for table chunks), the number is printed in the
+quote, the unit converts, then an LLM meaning check can only remove values.
+
+| Part | Category | Kept | Correct | Not found / refused | Note |
+|---|---|---|---|---|---|
+| 1N4148W-7-F | diode | 8 | 8 | 1 | |
+| TLV1117-33IDCYR | ldo | 7 | 7 | 3 | VOUT 3.3 V and dropout not found |
+| MCP2551-I/SN | can_transceiver | 7 | 7 | 2 | |
+| AD8226ARZ | instrumentation_amp | 9 | 9 | 2 | offset refused as ambiguous (ARZ/BRZ columns) |
+| ADUM1201ARZ | digital_isolator | 2 | 2 | 7 | channels, data rate, isolation refused (unit V vs Vrms) |
+| TPS7A4700RGWR | ldo | 5 | 4 | 5 | 0.5 A is a p.15 design example (rated 1 A); stored row is from the run before the stricter meaning check, re-run blocked by Groq 429 |
+| STM32F103C8T6 | mcu | 6 | 6 | 4 | |
+| GD32F103C8T6 | mcu | 9 | 9 | 1 | before the variant check: flash 256 KB / RAM 48 KB / LQFP144 from other variants' rows |
+| **Total** | | **53** | **52** | 25 of 78 | coverage 68%; 1 known wrong value |
+
+Lessons: a number being printed is not enough — family datasheets list many variants (now flagged unless the cited
+row names the part), and example/operating-point lines look like limits (now refused by the meaning check).
+Variant-specific values flagged "not tied to this part number" are unproven: P6 must not use them for "drop-in".
+
 ## Results table (fill in)
 
 | Date | Change | Part match | Invented values | Alt in top 3 | Notes |

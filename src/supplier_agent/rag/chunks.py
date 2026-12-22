@@ -35,6 +35,17 @@ INSERT_BATCH = 200
 class Chunk:
     page: int  # 1-based, as printed in a PDF viewer
     content: str
+    kind: str = "text"  # text | table
+
+
+Table = list[list[str]]
+
+
+@dataclass
+class PdfText:
+    page_count: int
+    pages: list[tuple[int, str]]  # (page, text) for pages that have text
+    tables: list[tuple[int, Table]]  # (page, rows of cells)
 
 
 # ---------------------------------------------------------------- extract + split
@@ -46,26 +57,35 @@ def _clean(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
-def extract_pages(pdf: bytes) -> list[tuple[int, str]]:
-    """(page number, text) for every page that has text. Tables come out as text lines, row by row."""
+def _cell(c: str | None) -> str:
+    return " ".join(_clean(c or "").split())  # line breaks inside a cell -> spaces
+
+
+def extract_pdf(pdf: bytes) -> PdfText:
+    """Page text plus tables. Plain text reads a table line by line, which mixes values stacked in one cell
+    ("0. 1 8 . 5 0 5 V"); the table reader keeps each cell intact, so spec tables are also kept as rows."""
     import pdfplumber
 
-    pages: list[tuple[int, str]] = []
+    out = PdfText(0, [], [])
     with pdfplumber.open(io.BytesIO(pdf)) as doc:
+        out.page_count = len(doc.pages)
         for i, page in enumerate(doc.pages, start=1):
-            # dedupe: some PDFs draw each glyph twice (fake bold), which reads as "I I F F = = 1 5 0 0"
-            text = _clean(page.dedupe_chars().extract_text() or "")
+            # dedupe: some PDFs draw each glyph twice (fake bold)
+            page = page.dedupe_chars()
+            text = _clean(page.extract_text() or "")
             if text:
-                pages.append((i, text))
+                out.pages.append((i, text))
+            for t in page.extract_tables():
+                rows = [[_cell(c) for c in r] for r in t]
+                rows = [r for r in rows if any(r)]
+                if len(rows) >= 2:
+                    out.tables.append((i, rows))
             page.flush_cache()  # keep memory flat on 100+ page reference manuals
-    return pages
+    return out
 
 
-def page_count(pdf: bytes) -> int:
-    import pdfplumber
-
-    with pdfplumber.open(io.BytesIO(pdf)) as doc:
-        return len(doc.pages)
+def extract_pages(pdf: bytes) -> list[tuple[int, str]]:
+    return extract_pdf(pdf).pages
 
 
 def chunk_pages(pages: Sequence[tuple[int, str]], size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[Chunk]:
@@ -75,6 +95,25 @@ def chunk_pages(pages: Sequence[tuple[int, str]], size: int = CHUNK_SIZE, overla
     splitter = RecursiveCharacterTextSplitter(chunk_size=size, chunk_overlap=overlap,
                                               separators=["\n\n", "\n", " ", ""])
     return [Chunk(page, part) for page, text in pages for part in splitter.split_text(text) if part.strip()]
+
+
+def chunk_tables(tables: Sequence[tuple[int, Table]], size: int = CHUNK_SIZE) -> list[Chunk]:
+    """One row per line ("cell | cell | ..."), packed up to `size`. Every chunk repeats the table's first row
+    (usually the column header), so a chunk from the middle of a table still says which column is Min/Max/Unit.
+    A row is never split; a single row longer than `size` becomes its own chunk."""
+    chunks: list[Chunk] = []
+    for page, rows in tables:
+        lines = [" | ".join(c for c in r) for r in rows]
+        head = f"Table (page {page}):\n{lines[0]}"
+        body: list[str] = []
+        for line in lines[1:]:
+            if body and len(head) + sum(len(x) + 1 for x in body) + len(line) + 1 > size:
+                chunks.append(Chunk(page, "\n".join([head, *body]), "table"))
+                body = []
+            body.append(line)
+        if body:
+            chunks.append(Chunk(page, "\n".join([head, *body]), "table"))
+    return chunks
 
 
 # ---------------------------------------------------------------- embed
@@ -120,6 +159,7 @@ class ChunkStore(Protocol):
     async def replace_chunks(self, datasheet_id: str, mpn: str, rows: list[dict[str, Any]]) -> None: ...
     async def update_row(self, datasheet_id: str, values: dict[str, Any]) -> None: ...
     async def match(self, embedding: str, mpn: str | None, k: int) -> list[dict[str, Any]]: ...
+    async def hybrid(self, tsquery: str, embedding: str, mpn: str | None, k: int) -> list[dict[str, Any]]: ...
 
 
 class SupabaseChunkStore:
@@ -169,6 +209,28 @@ class SupabaseChunkStore:
                 "query_embedding": embedding, "match_mpn": mpn, "match_count": k}).execute().data
         )
 
+    async def chunks_naming(self, mpn: str, text: str) -> list[dict[str, Any]]:
+        """Chunks of this part's datasheet that contain `text` (e.g. the part number in an ordering table);
+        table chunks first."""
+        rows = await asyncio.to_thread(
+            lambda: self.client.table("datasheet_chunks").select("id,mpn,page,kind,content")
+            .eq("mpn", mpn).ilike("content", f"%{text}%").order("id").limit(20).execute().data
+        )
+        return sorted(rows, key=lambda r: (r["kind"] != "table", r["page"]))
+
+    async def chunks_on_pages(self, mpn: str, pages: Sequence[int]) -> list[dict[str, Any]]:
+        return await asyncio.to_thread(
+            lambda: self.client.table("datasheet_chunks").select("id,mpn,page,kind,content")
+            .eq("mpn", mpn).in_("page", list(pages)).order("id").execute().data
+        )
+
+    async def hybrid(self, tsquery: str, embedding: str, mpn: str | None, k: int) -> list[dict[str, Any]]:
+        return await asyncio.to_thread(
+            lambda: self.client.rpc("hybrid_datasheet_chunks", {
+                "query_tsquery": tsquery, "query_embedding": embedding,
+                "match_mpn": mpn, "match_count": k}).execute().data
+        )
+
 
 # ---------------------------------------------------------------- pipeline
 
@@ -180,6 +242,7 @@ class IngestOutcome:
     pages: int = 0
     text_pages: int = 0
     chunks: int = 0
+    table_chunks: int = 0
     error: str | None = None
     notes: list[str] = field(default_factory=list)
 
@@ -191,17 +254,17 @@ async def ingest_row(row: dict[str, Any], store: ChunkStore, embedder: Embedder)
     out = IngestOutcome(mpn, "failed")
     try:
         pdf = await store.get_pdf(row["storage_path"])
-        out.pages = await asyncio.to_thread(page_count, pdf)
-        pages = await asyncio.to_thread(extract_pages, pdf)
-        out.text_pages = len(pages)
-        if sum(len(t) for _, t in pages) < MIN_TEXT_CHARS:
+        doc = await asyncio.to_thread(extract_pdf, pdf)
+        out.pages, out.text_pages = doc.page_count, len(doc.pages)
+        if sum(len(t) for _, t in doc.pages) < MIN_TEXT_CHARS:
             raise ValueError("no text layer (scanned PDF?); not OCR'd")
-        chunks = chunk_pages(pages)
+        tables = chunk_tables(doc.tables)
+        chunks = chunk_pages(doc.pages) + tables
         vectors = await asyncio.to_thread(embedder.embed, [c.content for c in chunks])
-        rows = [{"datasheet_id": ds_id, "mpn": mpn, "page": c.page, "content": c.content,
+        rows = [{"datasheet_id": ds_id, "mpn": mpn, "page": c.page, "kind": c.kind, "content": c.content,
                  "embedding": to_pgvector(v)} for c, v in zip(chunks, vectors, strict=True)]
         await store.replace_chunks(ds_id, mpn, rows)
-        out.status, out.chunks = "ingested", len(rows)
+        out.status, out.chunks, out.table_chunks = "ingested", len(rows), len(tables)
         if out.text_pages < out.pages:
             out.notes.append(f"{out.pages - out.text_pages} page(s) without text (figures or scans)")
     except Exception as e:  # noqa: BLE001 - recorded on the row; one bad PDF must not stop the batch
@@ -219,8 +282,21 @@ async def ingest_row(row: dict[str, Any], store: ChunkStore, embedder: Embedder)
     return out
 
 
+_STOP = frozenset(["a", "an", "and", "are", "at", "by", "for", "from", "in", "is", "it", "of", "on", "or", "the", "to", "with", "what", "which", "how"])
+
+
+def to_tsquery(text: str) -> str:
+    """Plain words -> an OR tsquery ("dropout | voltage | 800 | ma"). Only [a-z0-9] tokens, so nothing the
+    caller types can change the query syntax; the keyword list ranks chunks matching more words higher."""
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return " | ".join(dict.fromkeys(w for w in words if w not in _STOP))
+
+
 async def search_chunks(question: str, store: ChunkStore, embedder: Embedder,
-                        mpn: str | None = None, k: int = 5) -> list[dict[str, Any]]:
-    """Top-k chunks for a question (optionally one part only), each with its page and similarity."""
+                        mpn: str | None = None, k: int = 5, hybrid: bool = True) -> list[dict[str, Any]]:
+    """Top-k chunks for a question (optionally one part only), each with its page.
+    hybrid (default): vector + keyword lists fused by rank; else vector only."""
     [vec] = await asyncio.to_thread(embedder.embed, [question])
+    if hybrid:
+        return await store.hybrid(to_tsquery(question), to_pgvector(vec), mpn, k)
     return await store.match(to_pgvector(vec), mpn, k)

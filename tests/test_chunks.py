@@ -4,10 +4,12 @@ from supplier_agent.config import PROJECT_ROOT
 from supplier_agent.rag.chunks import (
     EMBED_DIM,
     chunk_pages,
+    chunk_tables,
     extract_pages,
     ingest_row,
     search_chunks,
     to_pgvector,
+    to_tsquery,
 )
 
 
@@ -75,6 +77,10 @@ class FakeChunkStore:
     async def match(self, embedding, mpn, k):
         self.matched = (embedding, mpn, k)
         return [{"mpn": mpn, "page": 1, "content": "x", "similarity": 0.9}]
+
+    async def hybrid(self, tsquery, embedding, mpn, k):
+        self.matched = (embedding, mpn, k, tsquery)
+        return [{"mpn": mpn, "page": 1, "kind": "table", "content": "x", "similarity": 0.9}]
 
 
 ROW = {"id": "ds-1", "mpn": "TLV1117-33IDCYR", "storage_path": "pdf/abc.pdf", "status": "downloaded"}
@@ -151,8 +157,47 @@ async def test_search_embeds_the_question_and_filters_by_part():
     store, emb = FakeChunkStore({}), FakeEmbedder()
     hits = await search_chunks("dropout voltage", store, emb, mpn="TLV1117-33IDCYR", k=3)
     assert emb.calls == [["dropout voltage"]]
-    assert store.matched[1:] == ("TLV1117-33IDCYR", 3)
+    assert store.matched[1:] == ("TLV1117-33IDCYR", 3, "dropout | voltage")
     assert hits[0]["page"] == 1
+
+
+async def test_vector_only_search_skips_keywords():
+    store, emb = FakeChunkStore({}), FakeEmbedder()
+    await search_chunks("dropout voltage", store, emb, k=2, hybrid=False)
+    assert store.matched[1:] == (None, 2)
+
+
+def test_tsquery_is_plain_words_only():
+    assert to_tsquery("What is the dropout voltage at 800 mA?") == "dropout | voltage | 800 | ma"
+    assert to_tsquery("V_IN') | !(x & y:*") == "v | x | y"  # no tsquery syntax gets through
+    assert to_tsquery("the of") == ""
+
+
+TABLE = [["Characteristic", "Symbol", "Value", "Unit"],
+         ["Forward Continuous Current", "IFM", "300", "mA"]] + [[f"Param {i}", f"S{i}", str(i), "V"] for i in range(60)]
+
+
+def test_table_chunks_keep_rows_whole_and_repeat_the_header():
+    chunks = chunk_tables([(2, TABLE)])
+    assert len(chunks) > 1 and all(c.kind == "table" and c.page == 2 for c in chunks)
+    assert all(c.content.startswith("Table (page 2):\nCharacteristic | Symbol | Value | Unit") for c in chunks)
+    assert "Forward Continuous Current | IFM | 300 | mA" in chunks[0].content
+    rows = [ln for c in chunks for ln in c.content.splitlines()[2:]]
+    assert rows == [" | ".join(r) for r in TABLE[1:]]  # every row once, none cut
+
+
+async def test_ingest_adds_table_chunks():
+    pdf = make_pdf([P1, P2])
+    store, emb = FakeChunkStore({"pdf/abc.pdf": pdf}), FakeEmbedder()
+    out = await ingest_row(ROW, store, emb)
+    assert all(r["kind"] in ("text", "table") for r in store.chunks["ds-1"])
+    assert out.table_chunks == sum(r["kind"] == "table" for r in store.chunks["ds-1"])
+
+
+def test_hybrid_migration_is_service_only():
+    sql = (PROJECT_ROOT / "supabase" / "migrations" / "0005_hybrid_chunk_search.sql").read_text(encoding="utf-8")
+    assert "to_tsvector('simple', content)" in sql and "using gin (fts)" in sql
+    assert "from public, anon, authenticated" in sql
 
 
 def test_chunk_meta_migration():

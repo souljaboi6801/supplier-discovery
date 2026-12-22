@@ -67,7 +67,8 @@ supplier-discovery/
 - Same eval as a LangSmith experiment (compare runs in LangSmith): `uv run python evals/langsmith_search.py --label "what changed"`
 - Price/stock spot-check list (fresh, no cache): `uv run python evals/spot_check.py`, then compare each link by hand
 - Datasheets into the private bucket: `uv run python scripts/ingest_datasheets.py` (manifest `evals/datasets/datasheets_p5.csv`; sites that refuse bots: save the PDF under `datasheets/` and set `local_file`)
-- Chunk + embed stored datasheets: `uv run python scripts/chunk_datasheets.py [--force]` · search them: `--ask "dropout voltage" --mpn TLV1117-33IDCYR`
+- Chunk + embed stored datasheets: `uv run python scripts/chunk_datasheets.py [--force]` · search them: `--ask "dropout voltage" --mpn TLV1117-33IDCYR` (vector + keyword)
+- Spec sheets from datasheets: `uv run python scripts/extract_specs.py [--mpn X]` (category from the manifest; writes a page-cited review list to `evals/results/specs_*.md`; values flagged "not tied to this part number" are unproven)
 - Windows: async Postgres (checkpointer) needs `asyncio.run(..., loop_factory=asyncio.SelectorEventLoop)`
 - API: `uv run uvicorn supplier_agent.api.main:app --loop asyncio:SelectorEventLoop` (add `--reload` while developing; docs at `/docs`)
 - UI: `uv run streamlit run app/Home.py`

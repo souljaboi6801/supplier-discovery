@@ -91,8 +91,10 @@ class LLMGateway:
             try:
                 out = await runnable.ainvoke(messages)
             except Exception as e:  # noqa: BLE001  (network, rate limit, provider errors)
-                failures.append(f"{model}: {type(e).__name__}")
-                log.warning("LLM %s failed (%s); trying next", model, type(e).__name__)
+                status = getattr(e, "status_code", None)  # HTTP status only: messages may echo the request
+                why = f"{type(e).__name__}{f' {status}' if status else ''}"
+                failures.append(f"{model}: {why}")
+                log.warning("LLM %s failed (%s); trying next", model, why)
                 continue
             self.budget.add(model, getattr(out["raw"], "usage_metadata", None))
             if out.get("parsed") is not None:

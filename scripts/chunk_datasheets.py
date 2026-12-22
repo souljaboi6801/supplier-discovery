@@ -23,19 +23,23 @@ from supplier_agent.rag.chunks import (
 
 
 async def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # datasheets use −, µ, Ω; Windows console is cp1252
     ap = argparse.ArgumentParser()
     ap.add_argument("--mpn", nargs="*", help="only these parts")
     ap.add_argument("--force", action="store_true", help="re-chunk datasheets already ingested")
     ap.add_argument("--ask", help="search the chunks instead of ingesting")
     ap.add_argument("-k", type=int, default=5)
+    ap.add_argument("--vector-only", action="store_true", help="--ask without the keyword list")
     args = ap.parse_args()
 
     store, embedder = SupabaseChunkStore(), FastEmbedder()
     if args.ask:
         mpn = args.mpn[0] if args.mpn else None
-        for hit in await search_chunks(args.ask, store, embedder, mpn=mpn, k=args.k):
+        for hit in await search_chunks(args.ask, store, embedder, mpn=mpn, k=args.k,
+                                         hybrid=not args.vector_only):
             text = " ".join(hit["content"].split())
-            print(f"{hit['similarity']:.3f}  {hit['mpn']:16} p.{hit['page']:<4} {text[:160]}")
+            kind = hit.get("kind", "text")
+            print(f"{hit['similarity']:.3f}  {hit['mpn']:16} p.{hit['page']:<4} {kind:5} {text[:150]}")
         return
 
     rows = await store.rows_to_ingest(args.mpn, args.force)
@@ -48,7 +52,7 @@ async def main() -> None:
         if out.status == "ingested":
             ok += 1
             extra = f"  ({'; '.join(out.notes)})" if out.notes else ""
-            print(f"INGESTED  {out.mpn:18} {out.pages:>4} pages  {out.chunks:>5} chunks{extra}")
+            print(f"INGESTED  {out.mpn:18} {out.pages:>4} pages  {out.chunks:>5} chunks ({out.table_chunks} from tables){extra}")
         else:
             print(f"FAILED    {out.mpn:18} {out.error}")
     print(f"\n{ok}/{len(rows)} datasheets chunked and embedded")
