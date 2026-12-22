@@ -225,9 +225,13 @@ def _norm_text(s: str) -> str:
     s = s.replace("μ", "µ")
     s = re.sub(r"[\u2212\u2013\u2014\u2010\u2011]", "-", s)  # minus, en/em dash, hyphens
     s = s.replace("|", " ")
+    s = re.sub(r"[®™©]", "", s)  # "Arm® Cortex®-M3" vs "Arm Cortex-M3"
     s = re.sub(r"[\ue000-\uf8ff]", " ", s)  # private-use glyphs (symbol fonts: ≤ ≥ ±) differ between copies
     return " ".join(s.lower().split())
 
+
+# Typical-application sections list the example circuit's targets ("Output Current | 500 mA"), not ratings.
+_EXAMPLE = re.compile(r"design\s+(requirements?|parameters?)|example\s+design|design\s+example", re.IGNORECASE)
 
 _NUM = re.compile(r"(?<![\w.])[-+]?\d+(?:\.\d+)?")
 
@@ -334,6 +338,8 @@ def _check(p: Param, fv: FoundValue, by_id: dict[int, dict[str, Any]], mpn: str)
         return SpecValue(**base, text=text, unit="text", as_printed=text)
     if fv.value is None:
         return "no number given"
+    if _EXAMPLE.search(chunk["content"]):
+        return "chunk is an application example (design requirements), not the part's rating"
     printed = numbers_in(quote)
     if p.key == "pin_count":  # pin counts are glued to package names: LQFP48, SOIC-8, TSSOP20
         printed += [float(n) for n in re.findall(r"[A-Za-z]{2,}-?(\d{1,3})\b", quote)]

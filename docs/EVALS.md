@@ -118,6 +118,17 @@ Lessons: a number being printed is not enough — family datasheets list many va
 row names the part), and example/operating-point lines look like limits (now refused by the meaning check).
 Variant-specific values flagged "not tied to this part number" are unproven: P6 must not use them for "drop-in".
 
+### Spec extraction, batch 2 — MAX232CPE, TPS7A47 re-run, 9 STM32F1/GD32F1 (checked by Claude, 2026-12-22)
+
+Lists: `specs_20261222_2229.md`, `specs_20261222_2232.md` (Groq at its daily limit: Gemini 3.5 Flash-Lite did most calls).
+88 kept, 85 correct. Wrong: TPS7A47 iout 0.5 A again (p.15 design example; the meaning check missed it this time),
+TPS7A47 vout 1.4 V (bottom of the adjustable range; flagged), STM32F103T8U6 flash 32 KB (is 64 KB; flagged).
+Fix: code now refuses any number from a "design requirements/parameters" chunk; TPS7A47 re-run keeps 5, all correct
+(rated 1 A on p.1 is not found: a gap, not an error).
+
+**Stored now (`part_specs`, 19 parts): 134 values kept, 133 correct; the one wrong value (T8 flash) is flagged
+"not tied to this part number", so P6 cannot use it. Coverage 134/178 = 75%.**
+
 ## Results table (fill in)
 
 | Date | Change | Part match | Invented values | Alt in top 3 | Notes |

@@ -243,3 +243,18 @@ def test_private_use_glyphs_are_ignored_when_matching():
     chunk = {"id": 1, "page": 4, "kind": "table", "content": "Table (page 4):\nVDD | x\n4.5V \uf0a3 VDD \uf0a3 5.5V | y"}
     assert quote_in_chunk("4.5V \uf0a3 VDD \uf0a3 5.5V", chunk)
     assert quote_in_chunk("4.5V VDD 5.5V", chunk)
+
+
+def test_trademark_signs_do_not_block_text_values():
+    chunk = {"id": 5, "page": 1, "kind": "text", "content": "• Arm® Cortex®-M3 CPU core"}
+    ex = SpecExtraction(values=[fv("core", 5, "Arm® Cortex®-M3 CPU core", text="Arm Cortex-M3")])
+    s = validate("STM32F103C8T6", "mcu", ex, [chunk])
+    assert s.values["core"].text == "Arm Cortex-M3"
+
+
+def test_values_from_application_examples_are_refused():
+    chunk = {"id": 7, "page": 15, "kind": "table",
+             "content": "Table (page 15):\nPARAMETER | DESIGN REQUIREMENT\nOutput Current | 500 mA"}
+    ex = SpecExtraction(values=[fv("iout_max", 7, "Output Current | 500 mA", 500, "mA")])
+    s = validate("TPS7A4700RGWR", "ldo", ex, [chunk])
+    assert "application example" in s.rejected["iout_max"]
