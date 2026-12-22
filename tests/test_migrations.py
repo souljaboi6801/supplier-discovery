@@ -30,3 +30,10 @@ def test_buckets_are_private():
         assert f"('{b}'," in SQL
     assert "public = false" in SQL
     assert ", true)" not in SQL
+
+
+def test_datasheet_provenance_migration():
+    sql = (PROJECT_ROOT / "supabase" / "migrations" / "0003_datasheet_provenance.sql").read_text(encoding="utf-8")
+    for col in ("sha256", "byte_size", "url_source", "fetched_at", "error"):
+        assert f"add column if not exists {col} " in sql, col
+    assert "create unique index if not exists datasheets_mpn_key on public.datasheets (mpn)" in sql
