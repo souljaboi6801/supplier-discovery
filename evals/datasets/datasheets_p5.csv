@@ -5,6 +5,15 @@ MCP2551-I/SN,Microchip,can_transceiver,https://ww1.microchip.com/downloads/en/De
 AD8226ARZ,Analog Devices,instrumentation_amp,https://www.analog.com/media/en/technical-documentation/data-sheets/AD8226.pdf,datasheets/AD8226.pdf,BOM line 16 unfillable by 2027-01-31
 ADUM1201ARZ,Analog Devices,digital_isolator,https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM1200_1201.pdf,datasheets/ADuM1200_1201.pdf,BOM line 17 unfillable by 2027-01-31
 TPS7A4700RGWR,Texas Instruments,ldo,,,BOM line 18 unfillable by 2027-01-31
-MAX232CPE,Analog Devices,rs232_transceiver,,,BOM line 20 unfillable by 2027-01-31
+MAX232CPE,Analog Devices,rs232_transceiver,https://www.analog.com/media/en/technical-documentation/data-sheets/MAX220-MAX249.pdf,datasheets/max220-max249.pdf,BOM line 20 unfillable by 2027-01-31
 STM32F103C8T6,STMicroelectronics,mcu,,,P6 target part
 GD32F103C8T6,GigaDevice,mcu,https://download.gigadevice.com/Datasheet/GD32F103xx%20Datasheet_Rev3.4.pdf,,known STM32F103C8T6 alternative; not listed by Mouser/Digi-Key/element14 (link from gigadevice.com GD32F103 series page 2026-12-22)
+STM32F103CBT6,STMicroelectronics,mcu,,,P6 candidate: same family as STM32F103C8T6 (128 KB)
+STM32F103RBT6,STMicroelectronics,mcu,,,P6 candidate: 64-pin STM32F103 (128 KB)
+STM32F103R8T6,STMicroelectronics,mcu,,,P6 candidate: 64-pin STM32F103 (64 KB)
+STM32F103T8U6,STMicroelectronics,mcu,,,P6 candidate: 36-pin STM32F103 (64 KB)
+STM32F103C6T6A,STMicroelectronics,mcu,,,P6 candidate: low-density STM32F103 (32 KB)
+STM32F101C8T6,STMicroelectronics,mcu,https://www.st.com/resource/en/datasheet/stm32f101c8.pdf,,P6 candidate: STM32F101 access line (no USB/CAN)
+STM32F102C8T6,STMicroelectronics,mcu,https://www.st.com/resource/en/datasheet/stm32f102c8.pdf,,P6 candidate: STM32F102 USB access line
+GD32F103CBT6,GigaDevice,mcu,https://download.gigadevice.com/Datasheet/GD32F103xx%20Datasheet_Rev3.4.pdf,datasheets/GD32F103xx_Datasheet_Rev3.4.pdf,P6 candidate: GD32F103 128 KB (same family datasheet as GD32F103C8T6)
+GD32F103RBT6,GigaDevice,mcu,https://download.gigadevice.com/Datasheet/GD32F103xx%20Datasheet_Rev3.4.pdf,datasheets/GD32F103xx_Datasheet_Rev3.4.pdf,P6 candidate: GD32F103 64-pin 128 KB (same family datasheet)
