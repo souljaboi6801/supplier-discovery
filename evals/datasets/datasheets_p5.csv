@@ -2,8 +2,8 @@ mpn,manufacturer,manual_url,local_file,why
 1N4148W-7-F,Diodes Inc,,,BOM line 8 unfillable by 2027-01-31
 TLV1117-33IDCYR,Texas Instruments,,,BOM line 10 unfillable by 2027-01-31
 MCP2551-I/SN,Microchip,,,BOM line 11 unfillable by 2027-01-31
-AD8226ARZ,Analog Devices,,,BOM line 16 unfillable by 2027-01-31
-ADUM1201ARZ,Analog Devices,,,BOM line 17 unfillable by 2027-01-31
+AD8226ARZ,Analog Devices,https://www.analog.com/media/en/technical-documentation/data-sheets/AD8226.pdf,datasheets/AD8226.pdf,BOM line 16 unfillable by 2027-01-31
+ADUM1201ARZ,Analog Devices,https://www.analog.com/media/en/technical-documentation/data-sheets/ADuM1200_1201.pdf,datasheets/ADuM1200_1201.pdf,BOM line 17 unfillable by 2027-01-31
 TPS7A4700RGWR,Texas Instruments,,,BOM line 18 unfillable by 2027-01-31
 MAX232CPE,Analog Devices,,,BOM line 20 unfillable by 2027-01-31
 STM32F103C8T6,STMicroelectronics,,,P6 target part
