@@ -1,6 +1,6 @@
 """LLM gateway: one place for model choice, fallback, retries, max_tokens and a daily cost cap.
 
-Chain: Groq gpt-oss-20b -> Groq gpt-oss-120b. (Gemini backup: add when GOOGLE_API_KEY is set.)
+Chain: Groq gpt-oss-20b -> Groq gpt-oss-120b -> Gemini 3.5 Flash-Lite (only when GOOGLE_API_KEY is set).
 The LLM never produces prices, stock, MOQ or lead times (CLAUDE.md rule 1).
 """
 
@@ -22,8 +22,16 @@ T = TypeVar("T", bound=BaseModel)
 PRICES = {
     "openai/gpt-oss-20b": (0.075, 0.30),
     "openai/gpt-oss-120b": (0.15, 0.60),
+    # Gemini price not listed here on purpose: unknown models are costed as expensive (over-, never under-count)
 }
-CHAIN = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]
+GROQ_CHAIN = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]
+GEMINI_BACKUP = "gemini-3.5-flash-lite"  # 2.5-flash returns 404 for this key; 3.5-flash errors (2026-12-22)
+CHAIN = GROQ_CHAIN  # kept for callers that import it
+
+
+def default_chain(settings: Settings) -> list[str]:
+    """Groq first (cheap, fast); Gemini only as a backup and only if its key is configured."""
+    return GROQ_CHAIN + ([GEMINI_BACKUP] if settings.google_api_key else [])
 
 
 class BudgetExceededError(RuntimeError):
@@ -64,10 +72,21 @@ class Budget:
 class LLMGateway:
     def __init__(self, settings: Settings | None = None, chain: list[str] | None = None, budget: Budget | None = None):
         self.settings = settings or get_settings()
-        self.chain = chain or CHAIN
+        self.chain = chain or default_chain(self.settings)
         self.budget = budget or Budget(self.settings.daily_llm_budget_usd)
 
     def _chat(self, model: str, max_tokens: int):
+        if model.startswith("gemini"):
+            from langchain_google_genai import ChatGoogleGenerativeAI
+
+            self.settings.require("google_api_key")
+            return ChatGoogleGenerativeAI(
+                model=model,
+                api_key=self.settings.google_api_key,  # SecretStr: never printed
+                temperature=0,
+                max_tokens=max_tokens,
+                max_retries=2,
+            )
         from langchain_groq import ChatGroq
 
         self.settings.require("groq_api_key")
@@ -85,8 +104,9 @@ class LLMGateway:
         failures = []
         for model in self.chain:
             self.budget.check()
+            extra = {} if model.startswith("gemini") else {"strict": True}  # Gemini: schema enforced natively
             runnable = self._chat(model, max_tokens).with_structured_output(
-                schema, method="json_schema", strict=True, include_raw=True
+                schema, method="json_schema", include_raw=True, **extra
             )
             try:
                 out = await runnable.ainvoke(messages)
