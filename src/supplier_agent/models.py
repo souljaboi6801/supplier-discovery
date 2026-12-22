@@ -98,6 +98,7 @@ class RankedOffer(BaseModel):
     delivery_label: str | None = None  # e.g. "4-6 business days (UK stock)"; None = not stated
     delivery_days_max: int | None = None
     latest_arrival: date | None = None  # today (+ lead time if backorder) + max delivery days
+    earliest_arrival: date | None = None  # NOT BEFORE: today (+ lead time) (+ min delivery days if stated)
     eligible: bool
     reasons: list[str] = []  # why ineligible, or what to watch out for
     score: float | None = None  # 0..1, 1 = best eligible offer

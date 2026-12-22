@@ -64,6 +64,8 @@ supplier-discovery/
 - One search from the CLI: `uv run python scripts/search.py "need 100 STM32F103C8T6 by 2027-01-31"`, then `--approve <thread_id> [--pick 0=OFFER_ID]` or `--reject <thread_id>`
 - BOM: `uv run python scripts/search.py --bom evals/datasets/bom_20.csv --deadline 2027-01-31`, then `--approve <thread_id> --export order.xlsx` (export only after approval; `--duty-pct 10` adds your own landed-cost estimate)
 - Search eval (30 parts, real APIs): `uv run python evals/run_search_eval.py --label "what changed"` (adds a row to `docs/EVALS.md`)
+- Same eval as a LangSmith experiment (compare runs in LangSmith): `uv run python evals/langsmith_search.py --label "what changed"`
+- Price/stock spot-check list (fresh, no cache): `uv run python evals/spot_check.py`, then compare each link by hand
 - Windows: async Postgres (checkpointer) needs `asyncio.run(..., loop_factory=asyncio.SelectorEventLoop)`
 - API: `uv run uvicorn supplier_agent.api.main:app --loop asyncio:SelectorEventLoop` (add `--reload` while developing; docs at `/docs`)
 - UI: `uv run streamlit run app/Home.py`

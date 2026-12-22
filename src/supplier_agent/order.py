@@ -21,6 +21,7 @@ from supplier_agent.pricing import money
 from supplier_agent.terms import (
     DELIVERY_CHARGES,
     IMPORT_DUTY_BADGE,
+    LIST_PRICE_NOTE,
     PRICE_BASIS,
     delivery_charge,
 )
@@ -42,6 +43,7 @@ class OrderLine(BaseModel):
     est_landed_inr: Decimal | None
     delivery: str | None
     latest_arrival: date | None
+    earliest_arrival: date | None
     stock_qty: int | None
     product_url: str | None
     source_name: str
@@ -61,6 +63,7 @@ class DistributorOrder(BaseModel):
     price_basis: str
     import_duty_badge: str | None
     latest_arrival: date | None  # None if any line's delivery time is not stated
+    earliest_arrival: date | None  # whole order not before this (latest of the lines' lower bounds)
 
 
 class UnfilledLine(BaseModel):
@@ -98,6 +101,7 @@ def _line(s: SelectedOffer) -> OrderLine:
         est_landed_inr=o.est_landed_inr,
         delivery=o.delivery_label,
         latest_arrival=o.latest_arrival,
+        earliest_arrival=o.earliest_arrival,
         stock_qty=r.stock_qty,
         product_url=r.product_url,
         source_name=r.source_name,
@@ -117,6 +121,7 @@ def build_summary(results: list[ItemResult], selected: list[SelectedOffer]) -> O
         subtotal = money(sum((ln.total_inr for ln in lines), Decimal(0)))
         charge, label = delivery_charge(source, subtotal, dtype)
         arrivals = [ln.latest_arrival for ln in lines]
+        lows = [ln.earliest_arrival for ln in lines]
         orders.append(
             DistributorOrder(
                 supplier=supplier,
@@ -130,6 +135,7 @@ def build_summary(results: list[ItemResult], selected: list[SelectedOffer]) -> O
                 price_basis=lines[0].price_basis,
                 import_duty_badge=lines[0].import_duty_badge,
                 latest_arrival=None if None in arrivals else max(arrivals),
+                earliest_arrival=None if None in lows else max(lows),
             )
         )
     orders.sort(key=lambda o: -o.subtotal_inr)
@@ -174,12 +180,13 @@ LINE_COLUMNS = [
     ("Order qty", "order_qty"), ("Distributor", "supplier"), ("Distributor part no.", "supplier_part_number"),
     ("Unit price", "unit_price"), ("Currency", "currency"), ("Total INR", "total_inr"), ("Price basis", "price_basis"),
     ("Import duty", "import_duty_badge"), ("Est. landed INR (your duty %)", "est_landed_inr"),
-    ("Delivery to India", "delivery"), ("Latest arrival", "latest_arrival"), ("Stock", "stock_qty"),
+    ("Delivery to India", "delivery"), ("Latest arrival", "latest_arrival"), ("Not before", "earliest_arrival"),
+    ("Stock", "stock_qty"),
     ("Product page (order here)", "product_url"), ("Source", "source_name"), ("Source tier", "source_tier"),
     ("Fetched at (UTC)", "fetched_at"),
 ]
 ORDER_COLUMNS = ["Distributor", "Lines", "Subtotal INR (excl. GST)", "Delivery charge INR", "Delivery charge rule",
-                 "Total INR", "Price basis", "Import duty", "Latest arrival"]
+                 "Total INR", "Price basis", "Import duty", "Latest arrival"]  # latest, or "not before <date>" if unknown
 
 
 def safe_cell(v: Any) -> Any:
@@ -203,11 +210,15 @@ def _line_row(ln: OrderLine) -> list[Any]:
     return row
 
 
+def not_before(d: date | None) -> str:
+    return f"not before {d.isoformat()} (delivery time not stated)" if d else "not stated"
+
+
 def _order_row(o: DistributorOrder) -> list[Any]:
     return [_plain(v) for v in (
         o.supplier, len(o.lines), o.subtotal_inr, o.delivery_charge_inr if o.delivery_charge_inr is not None else "",
         o.delivery_charge_label, o.total_inr if o.total_inr is not None else "", o.price_basis,
-        o.import_duty_badge or "", o.latest_arrival or "not stated",
+        o.import_duty_badge or "", o.latest_arrival or not_before(o.earliest_arrival),
     )]
 
 
@@ -218,6 +229,7 @@ def notes(summary: OrderSummary, search_id: str) -> list[str]:
         f"Grand total INR {summary.grand_total_inr:,.2f} ({summary.grand_total_label}).",
         "Order on each distributor's own site using the product page links. Nothing has been ordered.",
         "Prices and stock are from distributor APIs at 'Fetched at'; check them again before ordering.",
+        LIST_PRICE_NOTE,
         f"'{IMPORT_DUTY_BADGE}': the buyer pays import duty on top. Landed cost (if shown) is only your own estimate.",
     ]
     if "mouser" in used:

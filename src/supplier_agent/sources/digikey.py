@@ -135,12 +135,16 @@ class DigiKeyClient:
 
         cached = await self._cache.get(key)
         if cached is not None:
-            return parse_keyword_response(query, cached.response, cached.fetched_at, from_cache=True)
+            return parse_keyword_response(
+                query, cached.response, cached.fetched_at, from_cache=True, site=self._site, currency=self._currency
+            )
 
         data = await self._fetch(query)
         fetched_at = datetime.now(UTC)
+        # parse before caching: a response in the wrong locale is rejected and never cached
+        records = parse_keyword_response(query, data, fetched_at, site=self._site, currency=self._currency)
         await self._cache.set(key, PROVIDER, data, self._ttl, fetched_at)
-        return parse_keyword_response(query, data, fetched_at)
+        return records
 
     async def _fetch(self, query: str) -> dict[str, Any]:
         body = {"Keywords": query, "Limit": 10, "Offset": 0}
@@ -175,9 +179,23 @@ class DigiKeyClient:
 
 
 def parse_keyword_response(
-    query: str, data: dict[str, Any], fetched_at: datetime, from_cache: bool = False
+    query: str,
+    data: dict[str, Any],
+    fetched_at: datetime,
+    from_cache: bool = False,
+    site: str = "IN",
+    currency: str = "INR",
 ) -> list[SupplierRecord]:
-    currency = (data.get("SearchLocaleUsed") or {}).get("Currency") or "INR"
+    """Prices must be Digi-Key's own list for the requested site and currency (digikey.in: INR), never
+    converted by us. The API can silently answer in another locale (asking site US for INR returns USD),
+    so the locale it reports is checked; a missing or different one is an error, never assumed."""
+    used = data.get("SearchLocaleUsed") or {}
+    if (used.get("Site"), used.get("Currency")) != (site, currency):
+        raise ProviderError(
+            PROVIDER,
+            f"answered in locale {used.get('Site') or '?'}/{used.get('Currency') or '?'}, "
+            f"not the requested {site}/{currency}; prices not used",
+        )
     exact = data.get("ExactMatches") or []
     if exact:
         products, is_exact = exact, True

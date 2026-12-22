@@ -171,69 +171,105 @@ def pct(n: int, d: int) -> str:
     return f"{100 * n / d:.1f}%" if d else "n/a"
 
 
+def load_cases(only: str | None = None) -> list[dict[str, Any]]:
+    cases = [json.loads(line) for line in DATASET.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if only:
+        wanted = set(only.split(","))
+        cases = [c for c in cases if c["id"] in wanted]
+    return cases
+
+
+class EvalRuntime:
+    """The real graph plus what scoring needs: the recording cache and the LLM budget counters.
+    Shared by this runner and evals/langsmith_search.py so both score cases the same way."""
+
+    def __init__(self) -> None:
+        get_settings().apply_langsmith_env()
+        self.cache = RecordingCache(SupabaseApiCache())
+        self.providers = {
+            "mouser": MouserClient.from_settings(self.cache),
+            "digikey": DigiKeyClient.from_settings(self.cache),
+            "element14": Element14Client.from_settings(self.cache),
+        }
+        self.fx = FxRates(self.cache.inner)
+        self.llm = LLMGateway()
+        self.graph = build_graph(self.providers, self.fx, llm=self.llm, human_review=False)
+
+    async def aclose(self) -> None:
+        for p in self.providers.values():
+            await p.aclose()
+        await self.fx.aclose()
+
+    async def run_case(self, case: dict[str, Any]) -> dict[str, Any]:
+        """Run one dataset case through the graph and score it. Run cases one at a time:
+        cost and cache-hit counts are measured as before/after differences."""
+        if "query" in case:
+            graph_input: dict[str, Any] = {"query": case["query"]}
+        else:
+            deadline = date.fromisoformat(case["deadline"]) if case.get("deadline") else None
+            graph_input = {
+                "request": SearchRequest(items=[RequestItem(mpn=case["mpn"], qty=case["qty"])], deadline=deadline)
+            }
+        llm, cache = self.llm, self.cache
+        usd0, tin0, tout0, hits0 = llm.budget.spent_usd, llm.budget.input_tokens, llm.budget.output_tokens, cache.hits
+        t0 = time.perf_counter()
+        config = {"run_name": f"eval-{case['id']}", "tags": ["eval", "search_30"], "metadata": {"case": case["id"]}}
+        out = await self.graph.ainvoke(graph_input, config)
+        latency = time.perf_counter() - t0
+
+        row: dict[str, Any] = {"id": case["id"], "category": case["category"],
+                               "input": case.get("query") or case["mpn"], "expected_mpn": case.get("expected_mpn")}
+        row.update(score(case, out))
+        mpns = [normalise_mpn(r.item.mpn) for r in out.get("results") or []]
+        raw = {p: cache.raw.get((p, m)) for p in self.providers for m in mpns if (p, m) in cache.raw}
+        row["invented"] = untraced_values(out.get("results") or [], raw, out.get("fx_rates") or {})
+        row["guardrail_violations"] = out.get("violations") or []
+        row["errors"] = [e for r in out.get("results") or [] for e in r.errors]
+        row["notes"] = out.get("parse_notes") or []
+        row["latency_s"] = round(latency, 2)
+        row["cache_hits"] = cache.hits - hits0
+        row["llm_usd"] = round(llm.budget.spent_usd - usd0, 6)
+        row["llm_tokens"] = (llm.budget.input_tokens - tin0) + (llm.budget.output_tokens - tout0)
+        return row
+
+
 async def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", default="first run")
     ap.add_argument("--only", help="comma-separated case ids")
     args = ap.parse_args()
 
-    settings = get_settings()
-    settings.apply_langsmith_env()
-    cases = [json.loads(line) for line in DATASET.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if args.only:
-        wanted = set(args.only.split(","))
-        cases = [c for c in cases if c["id"] in wanted]
-
-    cache = RecordingCache(SupabaseApiCache())
-    providers = {
-        "mouser": MouserClient.from_settings(cache),
-        "digikey": DigiKeyClient.from_settings(cache),
-        "element14": Element14Client.from_settings(cache),
-    }
-    fx = FxRates(cache.inner)
-    llm = LLMGateway()
-    graph = build_graph(providers, fx, llm=llm, human_review=False)
-
+    cases = load_cases(args.only)
+    rt = EvalRuntime()
     rows = []
     try:
         for case in cases:
-            if "query" in case:
-                graph_input = {"query": case["query"]}
-            else:
-                deadline = date.fromisoformat(case["deadline"]) if case.get("deadline") else None
-                graph_input = {
-                    "request": SearchRequest(items=[RequestItem(mpn=case["mpn"], qty=case["qty"])], deadline=deadline)
-                }
-            usd0, tin0, tout0, hits0 = llm.budget.spent_usd, llm.budget.input_tokens, llm.budget.output_tokens, cache.hits
-            t0 = time.perf_counter()
-            config = {"run_name": f"eval-{case['id']}", "tags": ["eval", "search_30"], "metadata": {"case": case["id"]}}
-            out = await graph.ainvoke(graph_input, config)
-            latency = time.perf_counter() - t0
-
-            row = {"id": case["id"], "category": case["category"], "input": case.get("query") or case["mpn"],
-                   "expected_mpn": case.get("expected_mpn")}
-            row.update(score(case, out))
-            mpns = [normalise_mpn(r.item.mpn) for r in out.get("results") or []]
-            raw = {p: cache.raw.get((p, m)) for p in providers for m in mpns if (p, m) in cache.raw}
-            row["invented"] = untraced_values(out.get("results") or [], raw, out.get("fx_rates") or {})
-            row["guardrail_violations"] = out.get("violations") or []
-            row["errors"] = [e for r in out.get("results") or [] for e in r.errors]
-            row["notes"] = out.get("parse_notes") or []
-            row["latency_s"] = round(latency, 2)
-            row["cache_hits"] = cache.hits - hits0
-            row["llm_usd"] = round(llm.budget.spent_usd - usd0, 6)
-            row["llm_tokens"] = (llm.budget.input_tokens - tin0) + (llm.budget.output_tokens - tout0)
+            row = await rt.run_case(case)
             rows.append(row)
             mark = "PASS" if row["pass"] else "FAIL"
             print(f"{mark} {case['id']:<4} {row['input'][:40]:<40} top={row['top_mpn']} "
-                  f"({row['top_supplier']}) offers={row['n_offers']} invented={len(row['invented'])} {latency:.1f}s",
-                  flush=True)
+                  f"({row['top_supplier']}) offers={row['n_offers']} invented={len(row['invented'])} "
+                  f"{row['latency_s']:.1f}s", flush=True)
     finally:
-        for p in providers.values():
-            await p.aclose()
-        await fx.aclose()
+        await rt.aclose()
 
     write_report(rows, args.label, record=not args.only)
+
+
+RESULTS_HEADING = "## Results table (fill in)"
+
+
+def insert_result_row(text: str, row: str) -> str:
+    """Put the row right after the last row of the results table, wherever that table sits in the file
+    (sections added below it, e.g. manual spot-checks, stay where they are)."""
+    lines = text.split("\n")
+    start = lines.index(RESULTS_HEADING)  # ValueError if the heading was renamed: fail loudly
+    i = start + 1
+    while i < len(lines) and not lines[i].startswith("|"):
+        i += 1
+    while i < len(lines) and lines[i].startswith("|"):
+        i += 1
+    return "\n".join(lines[:i] + [row] + lines[i:])
 
 
 def write_report(rows: list[dict[str, Any]], label: str, record: bool = True) -> None:
@@ -306,11 +342,10 @@ def write_report(rows: list[dict[str, Any]], label: str, record: bool = True) ->
     if not record:  # partial run: report files only
         print(f"\nPartial run: {passed}/{n} passed, invented {invented}; not added to docs/EVALS.md")
         return
-    text = evals_md.read_text(encoding="utf-8").rstrip("\n")
-    text += (f"\n| {summary['date']} | {label} | {summary['part_match']} ({passed}/{n}) | {invented} | — | "
-             f"usable offer {summary['usable_offer']} ({usable}/{len(buyable)}); p50 {summary['latency_p50_s']:.1f}s, p95 {p95:.1f}s; Tier 1 {summary['tier1_share']}; "
-             f"report `evals/results/search_30_{stamp}.md` |\n")
-    evals_md.write_text(text, encoding="utf-8")
+    row = (f"| {summary['date']} | {label} | {summary['part_match']} ({passed}/{n}) | {invented} | — | "
+           f"usable offer {summary['usable_offer']} ({usable}/{len(buyable)}); p50 {summary['latency_p50_s']:.1f}s, "
+           f"p95 {p95:.1f}s; Tier 1 {summary['tier1_share']}; report `evals/results/search_30_{stamp}.md` |")
+    evals_md.write_text(insert_result_row(evals_md.read_text(encoding="utf-8"), row), encoding="utf-8")
     print(f"\nPart match {summary['part_match']} | invented {invented} | violations {violations} | "
           f"p50 {summary['latency_p50_s']:.2f}s p95 {p95:.2f}s | report evals/results/search_30_{stamp}.md")
 

@@ -14,6 +14,7 @@ from supplier_agent.api.repo import InMemorySearchRepo
 from supplier_agent.api.runtime import Runtime
 from supplier_agent.graph import build_graph
 from supplier_agent.graph.checkpoint import make_serde
+from supplier_agent.terms import LIST_PRICE_NOTE
 from tests.test_graph import TODAY, StaticFx, providers
 
 STM32_REQ = {"request": {"items": [{"mpn": "STM32F103C8T6", "qty": 100}], "deadline": "2027-01-31"}}
@@ -81,6 +82,7 @@ async def test_full_flow_search_review_links(api):
     got = (await client.get(f"/search/{sid}", headers=ALICE)).json()
     assert got["status"] == "awaiting_review" and got["awaiting_review"] is True
     assert got["violations"] == []
+    assert got["price_note"] == LIST_PRICE_NOTE
     offers = got["results"][0]["offers"]
     assert offers and all(o["record"]["product_url"] is None for o in offers)  # no links before approval
     assert got["order_links"] == []
@@ -95,7 +97,7 @@ async def test_full_flow_search_review_links(api):
     r = await client.post(f"/review/{sid}", json={"action": "approve", "selections": {"0": second["offer_id"]}}, headers=ALICE)
     assert r.status_code == 200, r.text
     body = r.json()
-    assert body["status"] == "approved"
+    assert body["status"] == "approved" and body["price_note"] == LIST_PRICE_NOTE
     [link] = body["order_links"]
     assert link["url"].startswith("https://") and link["supplier_part_number"] == second["record"]["supplier_part_number"]
     assert repo.searches[sid]["status"] == "approved"
@@ -126,7 +128,7 @@ async def test_reject(api):
     client, runtime, repo = api
     sid = await start(client, runtime)
     r = await client.post(f"/review/{sid}", json={"action": "reject", "comment": "wait for Q2"}, headers=ALICE)
-    assert r.json() == {"search_id": sid, "status": "rejected", "order_links": []}
+    assert r.json() == {"search_id": sid, "status": "rejected", "order_links": [], "price_note": LIST_PRICE_NOTE}
     assert repo.searches[sid]["status"] == "rejected"
 
 
@@ -194,6 +196,7 @@ async def test_bom_upload_export_only_after_approval(api):
     csv_r = await client.get(f"/search/{sid}/export?format=csv", headers=ALICE)
     assert csv_r.status_code == 200 and "attachment" in csv_r.headers["content-disposition"]
     assert "STM32F103C8T6" in csv_r.content.decode("utf-8-sig")
+    assert LIST_PRICE_NOTE in csv_r.content.decode("utf-8-sig")
     xlsx_r = await client.get(f"/search/{sid}/export", headers=ALICE)
     assert xlsx_r.status_code == 200 and xlsx_r.content[:2] == b"PK"
     assert (await client.get(f"/search/{sid}/export", headers=BOB)).status_code == 404  # not Bob's

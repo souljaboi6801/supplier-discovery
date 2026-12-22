@@ -166,3 +166,54 @@ async def test_filter_options_not_cached():
     await make_client(fake, cache=cache).search_mpn("NE555P")
     [row] = cache._rows.values()
     assert "FilterOptions" not in row[0]
+
+
+# ---------------------------------------------------------------- INR pricing (regression, 2026-12-21)
+# digikey.in has its own INR price list; it is NOT the USD list times an exchange rate.
+# 497-6063-ND @100 on 2026-12-21: digikey.in ₹504.8102 (also in the recorded IN/INR response);
+# USD list $5.7193, and $5.7193 x 93.56 = ₹535.10, which is what a USD-converted view shows.
+
+
+def test_digikey_inr_price_is_digikeys_own_list_not_converted_usd():
+    from supplier_agent.models import RequestItem
+    from supplier_agent.ranking import rank_offers
+
+    [r] = parse_keyword_response("STM32F103C8T6", fx("kw_stm32f103c8t6"), NOW)
+    brk100 = next(b for b in r.price_breaks if b.qty == 100)
+    assert (brk100.unit_price, brk100.currency) == (Decimal("504.8102"), "INR")
+    # even with a USD rate on hand, INR prices are used as-is (rate 1), never re-derived from USD
+    rates = {"INR": Decimal(1), "USD": Decimal("93.56")}
+    [o] = rank_offers([r], RequestItem(mpn="STM32F103C8T6", qty=100), rates, today=NOW.date())
+    assert o.fx_rate_to_inr == Decimal(1)
+    assert o.record.unit_price_at_qty == Decimal("504.8102")
+    assert o.record.total_inr_at_qty == Decimal("50481.02")  # not 53,509.54 (USD 5.7193 x 93.56 x 100)
+
+
+@pytest.mark.parametrize(
+    "locale",
+    [
+        {"Site": "US", "Language": "en", "Currency": "USD"},  # what the API answers for site US, even if INR asked
+        {"Site": "IN", "Language": "en", "Currency": "USD"},
+        None,  # locale missing: never assume INR
+    ],
+)
+def test_response_in_another_locale_is_rejected_not_relabelled(locale):
+    data = fx("kw_stm32f103c8t6")
+    if locale is None:
+        data.pop("SearchLocaleUsed")
+    else:
+        data["SearchLocaleUsed"] = locale
+    with pytest.raises(ProviderError, match="not the requested IN/INR"):
+        parse_keyword_response("STM32F103C8T6", data, NOW)
+
+
+async def test_wrong_locale_response_is_not_cached():
+    usd = fx("kw_stm32f103c8t6")
+    usd["SearchLocaleUsed"] = {"Site": "US", "Language": "en", "Currency": "USD"}
+    fake = FakeDigiKey(search_responses=[httpx.Response(200, json=usd)])
+    cache = InMemoryApiCache()
+    client = make_client(fake, cache=cache)
+    with pytest.raises(ProviderError):
+        await client.search_mpn("STM32F103C8T6")
+    records = await client.search_mpn("STM32F103C8T6")  # next call fetches again (fixture is IN/INR)
+    assert len(fake.search_calls) == 2 and records[0].price_breaks[0].currency == "INR"

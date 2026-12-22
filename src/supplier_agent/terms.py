@@ -32,6 +32,7 @@ class Delivery:
 
 
 CHECKED = date(2026, 12, 17)
+CHECKED_SG = date(2026, 12, 21)
 
 PRICE_BASIS: dict[str, PriceBasis] = {
     "mouser": PriceBasis(
@@ -60,6 +61,9 @@ PRICE_BASIS: dict[str, PriceBasis] = {
 }
 UNKNOWN_BASIS = PriceBasis(None, "GST basis not stated", None, "no source", CHECKED)
 IMPORT_DUTY_BADGE = "+ import duty at delivery"
+# Shown with every price list (CLI, API, export). The APIs return public, logged-out list prices; a logged-in
+# distributor account can show its own price list (seen on digikey.in, 2026-12-22 spot-check).
+LIST_PRICE_NOTE = "Prices are public list prices (excl. GST). Your distributor account may show different pricing."
 
 # (source_name, ship-from country) -> delivery time to India for IN-STOCK items
 DELIVERY: dict[tuple[str, str | None], Delivery] = {
@@ -67,6 +71,16 @@ DELIVERY: dict[tuple[str, str | None], Delivery] = {
         4, 6, True, "4-6 business days (UK stock)",
         "in.element14.com product page, e.g. /dp/3006909: 'Delivery in 4-6 Business Days (UK stock)'", CHECKED,
     ),
+    ("element14", "SG"): Delivery(
+        3, 5, True, "3-5 business days (SG stock)",
+        "in.element14.com product page /dp/3129604: 'Delivery in 3-5 Business Days (SG stock)'", CHECKED_SG,
+    ),
+    ("element14", "US"): Delivery(
+        5, 7, True, "5-7 business days (US stock)",
+        "in.element14.com product page /dp/2695348: 'Delivery in 5-7 Business Days (US stock)'", CHECKED_SG,
+    ),
+    # element14 backorders: the API gives no warehouse breakdown, so the ship-from country (and the
+    # delivery time) is unknown. ranking.py then shows only 'not before today + lead time'.
     ("digikey", "US"): Delivery(
         4, 4, True, "about 4 days from the US; customs can add time",
         "https://www.digikey.in/en/help-support/delivery-information/delivery-time-and-cost "

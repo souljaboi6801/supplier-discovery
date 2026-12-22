@@ -142,13 +142,16 @@ def evaluate(
             start = today + timedelta(days=lead)
             reasons.append(f"Backorder: {have}, {lead}-day lead time")
 
-    latest = None
+    latest = earliest = None
     if start is not None:
+        earliest = start  # a true lower bound even when the delivery time is not stated
         if deliv is None:
             if deadline and start > deadline:
                 reject(f"Lead time misses deadline {deadline.isoformat()}")
             elif deadline:
                 reasons.append(f"Delivery time to India not stated by {record.supplier_name}: check before relying on the deadline")
+            if backorder:
+                reasons.append(f"Arrives no earlier than {start.isoformat()} (lead time; delivery time to India not stated)")
         else:
             earliest = add_days(start, deliv.min_days, deliv.business_days)
             latest = add_days(start, deliv.max_days, deliv.business_days)
@@ -180,6 +183,7 @@ def evaluate(
         delivery_label=deliv.label if deliv else None,
         delivery_days_max=deliv.max_days if deliv else None,
         latest_arrival=latest,
+        earliest_arrival=earliest,
         eligible=eligible,
         reasons=reasons,
     )

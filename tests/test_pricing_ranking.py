@@ -276,3 +276,29 @@ def test_duty_pct_bounds():
 
     with pytest.raises(ValueError):
         SearchRequest(items=[RequestItem(mpn="X", qty=1)], import_duty_pct=Decimal(150))
+
+
+def test_element14_sg_stock_delivery_is_cited():
+    sg = rec(source_name="element14", supplier_name="element14", country="SG")
+    [o] = rank_offers([sg], RequestItem(mpn="PART1", qty=10), INR, today=TODAY)
+    # Thu 12-17 + 3..5 business days -> Tue 12-22 .. Thu 12-24
+    assert o.delivery_label == "3-5 business days (SG stock)"
+    assert (o.earliest_arrival, o.latest_arrival) == (date(2026, 12, 22), date(2026, 12, 24))
+
+
+def test_backorder_without_warehouse_gives_only_a_lower_bound():
+    # element14 out of stock: the API has no warehouse breakdown -> country None -> delivery time unknown
+    bo = rec(source_name="element14", supplier_name="element14", country=None, stock_qty=0, lead_time_days=30)
+    item = RequestItem(mpn="PART1", qty=10)
+    [o] = rank_offers([bo], item, INR, deadline=date(2027, 1, 31), today=TODAY)
+    assert o.eligible and o.delivery_label is None and o.latest_arrival is None
+    assert o.earliest_arrival == date(2027, 1, 16)  # today + lead time, nothing guessed on top
+    assert any("Arrives no earlier than 2027-01-16" in r for r in o.reasons)
+    [late] = rank_offers([bo], item, INR, deadline=date(2027, 1, 10), today=TODAY)
+    assert not late.eligible
+
+
+def test_element14_us_stock_delivery_is_cited():
+    us = rec(source_name="element14", supplier_name="element14", country="US")
+    [o] = rank_offers([us], RequestItem(mpn="PART1", qty=10), INR, today=TODAY)
+    assert o.delivery_label == "5-7 business days (US stock)" and o.latest_arrival == date(2026, 12, 28)

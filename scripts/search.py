@@ -31,16 +31,24 @@ from supplier_agent.graph.checkpoint import postgres_checkpointer
 from supplier_agent.graph.nodes.review import decision_errors
 from supplier_agent.llm import LLMGateway
 from supplier_agent.models import ItemResult, ReviewDecision, SearchRequest
-from supplier_agent.order import OrderSummary, build_summary, to_csv, to_xlsx
+from supplier_agent.order import (
+    OrderSummary,
+    build_summary,
+    not_before,
+    to_csv,
+    to_xlsx,
+)
 from supplier_agent.sources.digikey import DigiKeyClient
 from supplier_agent.sources.element14 import Element14Client
 from supplier_agent.sources.files import BomError, parse_bom
 from supplier_agent.sources.mouser import MouserClient
+from supplier_agent.terms import LIST_PRICE_NOTE
 
 
 def show(results: list[ItemResult], notes: list[str]) -> None:
     for n in notes:
         print(f"  note: {n}")
+    print(f"  note: {LIST_PRICE_NOTE}")
     for res in results:
         print(f"\n== {res.item.mpn} x {res.item.qty}" + (f" ({res.item.manufacturer})" if res.item.manufacturer else ""))
         for e in res.errors:
@@ -68,10 +76,11 @@ def show_summary(summary: OrderSummary) -> None:
         badge = f" [{o.import_duty_badge}]" if o.import_duty_badge else ""
         print(f"  {o.supplier}: {len(o.lines)} lines, goods INR {o.subtotal_inr:,.2f} ({o.price_basis}){badge}")
         print(f"     delivery charge {charge} ({o.delivery_charge_label}) -> {total}; "
-              f"latest arrival {o.latest_arrival or 'not stated'}")
+              f"latest arrival {o.latest_arrival or not_before(o.earliest_arrival)}")
     for u in summary.unfilled:
         print(f"  NOT FILLED line {u.item_index + 1} {u.mpn} x {u.qty}: {u.reason[:150]}")
     print(f"  Grand total INR {summary.grand_total_inr:,.2f} ({summary.grand_total_label})")
+    print(f"  {LIST_PRICE_NOTE}")
 
 
 def export(summary: OrderSummary, thread: str, path: str) -> None:

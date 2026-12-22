@@ -139,3 +139,23 @@ async def test_twenty_line_bom_end_to_end_offline():
     assert by == {"element14": 15, "Mouser Electronics": 5}  # cheapest wins; P00, P04.. fall back to Mouser
     assert s.unfilled == [] and sum(by.values()) == 20
     assert load_workbook(io.BytesIO(to_xlsx(s, "bom20")))["Order lines"].max_row == 21
+
+
+def test_backorder_with_unknown_delivery_shows_not_before_date():
+    bo = {"source_name": "element14", "supplier_name": "element14", "country": None, "stock_qty": 0, "lead_time_days": 30}
+    s = summary_of(chosen(0, "A1", 10, price_breaks=pb((1, "100")), **bo))
+    o = s.orders[0]
+    assert o.latest_arrival is None and o.earliest_arrival is not None
+    assert o.lines[0].earliest_arrival == o.earliest_arrival
+    text = to_csv(s, "sid").decode("utf-8-sig")
+    assert f"not before {o.earliest_arrival.isoformat()} (delivery time not stated)" in text
+
+
+def test_exports_carry_the_list_price_note():
+    from supplier_agent.terms import LIST_PRICE_NOTE
+
+    s = summary_of(chosen(0, "A1", 10, price_breaks=pb((1, "100")), **E14))
+    assert LIST_PRICE_NOTE in to_csv(s, "sid").decode("utf-8-sig")
+    wb = load_workbook(io.BytesIO(to_xlsx(s, "sid")))
+    cells = [str(c.value) for ws in wb.worksheets for row in ws.iter_rows() for c in row if c.value]
+    assert LIST_PRICE_NOTE in cells

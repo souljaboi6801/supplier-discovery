@@ -36,6 +36,7 @@ from supplier_agent.models import (
 )
 from supplier_agent.order import build_summary, to_csv, to_xlsx
 from supplier_agent.sources.files import MAX_BYTES, BomError, parse_bom
+from supplier_agent.terms import LIST_PRICE_NOTE
 
 # ---------------------------------------------------------------- schemas
 
@@ -83,6 +84,7 @@ def order_links(selected: list[SelectedOffer]) -> list[dict[str, Any]]:
             "est_landed_label": s.offer.est_landed_label,
             "delivery": s.offer.delivery_label,
             "latest_arrival": s.offer.latest_arrival.isoformat() if s.offer.latest_arrival else None,
+            "earliest_arrival": s.offer.earliest_arrival.isoformat() if s.offer.earliest_arrival else None,
             "url": s.offer.record.product_url,
         }
         for s in selected
@@ -225,6 +227,7 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
             "results": public_results(values.get("results", [])),
             "order_links": order_links(selected),
             "order_summary": summary_json(values.get("results", []), selected) if approved else None,
+            "price_note": LIST_PRICE_NOTE,
         }
 
     @app.post("/review/{search_id}")
@@ -243,7 +246,8 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
         except TooManySearchesError as e:
             raise HTTPException(status.HTTP_409_CONFLICT, str(e)) from None
         selected = values.get("selected", [])
-        out = {"search_id": search_id, "status": values.get("status"), "order_links": order_links(selected)}
+        out = {"search_id": search_id, "status": values.get("status"), "order_links": order_links(selected),
+               "price_note": LIST_PRICE_NOTE}
         if values.get("status") == "approved":
             out["order_summary"] = summary_json(values.get("results", []), selected)
         return out
