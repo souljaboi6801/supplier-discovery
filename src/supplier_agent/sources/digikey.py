@@ -146,8 +146,45 @@ class DigiKeyClient:
         await self._cache.set(key, PROVIDER, data, self._ttl, fetched_at)
         return records
 
-    async def _fetch(self, query: str) -> dict[str, Any]:
-        body = {"Keywords": query, "Limit": 10, "Offset": 0}
+    async def exact_products(self, mpn: str) -> list[dict[str, Any]]:
+        """Raw Digi-Key products that exactly match the MPN (with Category and Parameters), via the same cached
+        keyword search as search_mpn (which also rejects responses in the wrong locale)."""
+        await self.search_mpn(mpn)
+        query = normalise_mpn(mpn)
+        cached = await self._cache.get(f"{PROVIDER}:keyword:v4:{self._site}:{self._currency}:{query}")
+        data = cached.response if cached is not None else await self._fetch(query)
+        return list(data.get("ExactMatches") or [])
+
+    async def search_parametric(self, category_id: int, filters: dict[int, list[str]], keywords: str = "",
+                                limit: int = 50) -> dict[str, Any]:
+        """Products in one category whose parameters have the given value ids (ParameterId -> ValueIds), in stock,
+        most stock first. Raw response (Products with Parameters), cached like search_mpn."""
+        key = (f"{PROVIDER}:parametric:v4:{self._site}:{self._currency}:{category_id}:{keywords}:"
+               + ";".join(f"{k}={','.join(sorted(v))}" for k, v in sorted(filters.items())) + f":{limit}")
+        cached = await self._cache.get(key)
+        if cached is not None:
+            return cached.response
+        body: dict[str, Any] = {
+            "Keywords": keywords, "Limit": limit, "Offset": 0,
+            "FilterOptionsRequest": {
+                "CategoryFilter": [{"Id": str(category_id)}],
+                "MinimumQuantityAvailable": 1,
+                "ParameterFilterRequest": {
+                    "CategoryFilter": {"Id": str(category_id)},
+                    "ParameterFilters": [{"ParameterId": pid, "FilterValues": [{"Id": v} for v in vals]}
+                                         for pid, vals in filters.items()],
+                },
+            },
+            "SortOptions": {"Field": "QuantityAvailable", "SortOrder": "Descending"},
+        }
+        data = await self._fetch(keywords, body)
+        if data.get("SearchLocaleUsed", {}).get("Currency") not in (None, self._currency):
+            raise ProviderError(PROVIDER, "response not in the requested currency")
+        await self._cache.set(key, PROVIDER, data, self._ttl, datetime.now(UTC))
+        return data
+
+    async def _fetch(self, query: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
+        body = body or {"Keywords": query, "Limit": 10, "Offset": 0}
 
         for attempt in (1, 2):
             token = await self._tokens.get()
