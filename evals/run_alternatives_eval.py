@@ -42,6 +42,7 @@ def score_case(case: dict[str, Any], ranked: list[Comparison]) -> dict[str, Any]
                 None)
     return {
         "id": case["id"], "target": case["target_mpn"], "pool": len(ranked),
+        "checked_by": case.get("checked_by", "unchecked"),
         "known_in_top3": any(c.candidate_mpn in known for c in shown),
         "known_first": bool(shown) and shown[0].candidate_mpn in known,
         "best_known_rank": best, "wrong_compatible": wrong,
@@ -63,15 +64,19 @@ def report(rows: list[dict[str, Any]], label: str) -> tuple[str, str]:
     must_not = sum(r["must_not_total"] for r in rows)
     drop_ins = sum(len(r["drop_in_claims"]) for r in rows)
     big = [r for r in rows if r["pool"] > 3]  # with 3 or fewer candidates, "in the top 3" is automatic
-    summary = (f"known alt offered in top 3: {top3}/{n} (pool > 3: {sum(r['known_in_top3'] for r in big)}/{len(big)})"
+    checked = {}
+    for r in rows:
+        checked[r["checked_by"]] = checked.get(r["checked_by"], 0) + 1
+    rows_by = ", ".join(f"{who} {k}" for who, k in sorted(checked.items()))
+    summary = (f"dataset rows checked by: {rows_by} · known alt offered in top 3: {top3}/{n} (pool > 3: {sum(r['known_in_top3'] for r in big)}/{len(big)})"
                f" · ranked 1st: {first}/{n} (pool > 3: {sum(r['known_first'] for r in big)}/{len(big)})"
                f" · wrong compatible claims: {wrong}"
                f" · must-not parts ruled out: {ruled}/{must_not} · drop-in claims: {drop_ins}")
     lines = [f"# Alternatives eval {datetime.now():%Y-%m-%d %H:%M} — {label}", "", summary, "",
-             "| id | target | pool | top 3 | 1st | best known rank | wrong claims | must-not ruled out | drop-in claims |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "| id | target | checked by | pool | top 3 | 1st | best known rank | wrong claims | must-not ruled out | drop-in claims |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        lines.append(f"| {r['id']} | {r['target']} | {r['pool']} | {'✓' if r['known_in_top3'] else '✗'} | "
+        lines.append(f"| {r['id']} | {r['target']} | {r['checked_by']} | {r['pool']} | {'✓' if r['known_in_top3'] else '✗'} | "
                      f"{'✓' if r['known_first'] else '✗'} | {r['best_known_rank'] or '—'} | "
                      f"{', '.join(r['wrong_compatible']) or '0'} | {len(r['must_not_ruled_out'])}/{r['must_not_total']} | "
                      f"{', '.join(r['drop_in_claims']) or '—'} |")
@@ -104,7 +109,7 @@ def main() -> None:
 
     summary, md = report(rows, args.label)
     RESULTS.mkdir(parents=True, exist_ok=True)
-    path: Path = RESULTS / f"alternatives_{datetime.now():%Y%m%d-%H%M}.md"
+    path: Path = RESULTS / f"alternatives_{datetime.now():%Y%m%d-%H%M%S}.md"
     path.write_text(md, encoding="utf-8")
     print(summary)
     print(f"report: {path.relative_to(PROJECT_ROOT)}")

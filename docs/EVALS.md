@@ -22,6 +22,9 @@ Mix: 15 common parts, 5 rare, 4 obsolete/EOL, 3 typo'd MPNs, 3 natural-language 
 Runner: `uv run python evals/run_alternatives_eval.py --label "..."` (code-only compare + rank over every stored
 spec of the same category; finding candidates via distributor search is not measured yet). Small pools make
 "top 3" automatic, so results also show cases with more than 3 candidates and "ranked 1st".
+Who checked each row is in its `checked_by` field: all 15 are "Claude" (known alternatives and must-not parts
+chosen from datasheet facts: package, pins, voltage, pin-compatibility claims). Nitesh will verify 5 targets
+and set those rows to "Nitesh". The runner reports how many rows each has checked.
 Example: STM32F103C8T6 → GD32F103C8T6.
 
 | Metric | Target |
@@ -137,6 +140,8 @@ the 8 STM32 parts from each datasheet's ordering-information scheme; the wrong T
 64 KB (decoded, p.108). Decoded values checked by hand against the scheme: 40/40.
 
 ### Spec extraction, batch 3 — 13 alternatives-eval parts (checked by Claude, 2026-12-23)
+
+**Checked by: Claude** (all 92 first-pass values plus the re-run values; not yet checked by Nitesh).
 
 List: `specs_20261223_2201.md` (+ re-runs `_2209`, `_2217`–`_2224`). First pass: 92 kept, 87 correct. Wrong and not
 flagged, removed by hand (reason stored in `rejected`): AZ1117 iout 1.35 A (current limit, rated 1 A), INA128 vs_max
