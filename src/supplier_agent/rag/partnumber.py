@@ -189,3 +189,89 @@ def merge_decoded(spec: PartSpec, decoded: dict[str, SpecValue]) -> Merge:
                                  f"gave {dv.as_printed} (p.{dv.page})")
             res.conflicts.append(key)
     return res
+
+
+# ---------------------------------------------------------------- device tables (SRAM per variant)
+
+TABLE_NOTE = "read from the datasheet's device table, in the column for this part number"
+
+
+def _cells(line: str) -> list[str]:
+    return [c.strip() for c in line.split("|")]
+
+
+def _kb(cell: str) -> float | None:
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)", cell.strip())
+    return float(m.group(1)) if m else None
+
+
+def _column_family(rows: list[list[str]], mpn: str, flash_kb: float | None) -> int | None:
+    """ST layout: header 'STM32F103Cx' over flash sub-columns (64 | 128). The part's group is the header whose
+    text before the 'x' starts the part number; inside the group, the sub-column whose flash equals the part's
+    proven flash (a group with one column needs no flash)."""
+    hdr = rows[0]
+    up = re.sub(r"[^A-Z0-9]", "", mpn.upper())
+    starts = [i for i, c in enumerate(hdr) if c]
+    for i, cell in enumerate(hdr):
+        m = re.fullmatch(r"([A-Z0-9]+)x", cell)
+        if not m or not up.startswith(m.group(1)):
+            continue
+        end = next((j for j in starts if j > i), len(hdr))
+        span = list(range(i, end))
+        if len(span) == 1:
+            return i
+        flash_row = next((r for r in rows if r and r[0].lower().startswith("flash")), None)
+        if flash_row is None or flash_kb is None:
+            return None
+        hits = [j for j in span if j < len(flash_row) and _kb(flash_row[j]) == flash_kb]
+        return hits[0] if len(hits) == 1 else None
+    return None
+
+
+def _column_suffix(rows: list[list[str]], mpn: str) -> int | None:
+    """GigaDevice layout: 'GD32F103xx' header, then a row of suffix codes (C8, CB, ...)."""
+    up = re.sub(r"[^A-Z0-9]", "", mpn.upper())
+    for r, row in enumerate(rows[:2]):
+        for cell in row:
+            m = re.fullmatch(r"([A-Z0-9]+?)(x{2,})", cell)
+            if not m or not up.startswith(m.group(1)) or r + 1 >= len(rows):
+                continue
+            code = up[len(m.group(1)):len(m.group(1)) + len(m.group(2))].upper()
+            hits = [j for j, c in enumerate(rows[r + 1]) if c.upper() == code]
+            if len(hits) == 1:
+                return hits[0]
+    return None
+
+
+def sram_from_tables(mpn: str, chunks: list[dict[str, Any]], flash_kb: float | None) -> SpecValue | None:
+    """SRAM (KB) for this exact part from a device table chunk; None unless exactly one column is the part's."""
+    for ch in sorted(chunks, key=lambda c: c["id"]):
+        if ch.get("kind") != "table":
+            continue
+        lines = ch["content"].splitlines()[1:]  # first line is 'Table (page N):'
+        rows = [_cells(ln) for ln in lines]
+        if not rows:
+            continue
+        sram_i = next((i for i, r in enumerate(rows) if r and r[0].upper().startswith("SRAM")), None)
+        if sram_i is None:
+            continue
+        col = _column_suffix(rows, mpn)
+        if col is None:
+            col = _column_family(rows, mpn, flash_kb)
+        if col is None:
+            continue
+        sram = rows[sram_i]
+        value = _kb(sram[col]) if col < len(sram) else None
+        if value is None and col < len(sram) and sram[col] == "":
+            # merged cell over the group: exactly one value in the group's columns
+            hdr, starts = rows[0], [i for i, c in enumerate(rows[0]) if c]
+            group_start = max((i for i in starts if i <= col), default=col)
+            group_end = next((j for j in starts if j > group_start), len(hdr))
+            vals = [_kb(sram[j]) for j in range(group_start, min(group_end, len(sram))) if sram[j]]
+            value = vals[0] if len(vals) == 1 and vals[0] is not None else None
+        if value is None:
+            continue
+        return SpecValue(key="ram_kb", value=value, unit="KB", as_printed=f"{value:g} KB", page=int(ch["page"]),
+                         chunk_id=int(ch["id"]), quote=lines[sram_i].strip(), condition=TABLE_NOTE,
+                         variant_ok=True)
+    return None

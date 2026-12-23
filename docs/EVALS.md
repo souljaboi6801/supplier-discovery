@@ -151,6 +151,9 @@ Checker fixes from this batch: number words ("Two drivers") and squashed ranges 
 fixed-voltage version ("TLV1117C/I-33", "LM1117-3.3") tie to the orderable number when only letters are added; those
 rows are now retrieved for extraction. TLV1117-33/-50 and LM1117-3.3 output voltages then found (p.7 / p.5, correct).
 
+2026-12-23: SRAM for the 11 STM32/GD32 parts read in code from the device tables (ST p.10/11 column per pin group
+and flash; GD32 p.9 suffix column). **Checked by: Claude** against the printed tables: 11/11.
+
 ## Results table (fill in)
 
 | Date | Change | Part match | Invented values | Alt in top 3 | Notes |
@@ -162,3 +165,4 @@ rows are now retrieved for extraction. TLV1117-33/-50 and LM1117-3.3 output volt
 | 2026-12-21 | Digi-Key: reject non-IN/INR responses (no currency guess) | 100.0% (30/30) | 0 | — | usable offer 100.0% (23/23); p50 0.4s, p95 1.7s; Tier 1 100.0%; report `evals/results/search_30_20261221-1611.md` |
 | 2026-12-23 | P6 first run: compare_specs + part-number decoding, 32-part pool | — | 0 wrong compatible | 15/15 | alternatives eval; ranked 1st 13/15; cases with > 3 candidates: top 3 9/9, 1st 8/9; report `evals/results/alternatives_20261223-2226.md` |
 | 2026-12-23 | rank: proven downgrade below no proven downgrade | — | 0 wrong compatible | 15/15 | alternatives eval; ranked 1st 14/15; cases with > 3 candidates: top 3 9/9, 1st 9/9; report `evals/results/alternatives_20261223-2232.md` |
+| 2026-12-23 | SRAM proven from device tables (STM32/GD32) | — | 0 wrong compatible | 15/15 | alternatives eval; ranked 1st 14/15; cases with > 3 candidates: top 3 9/9, 1st 9/9; report `evals/results/alternatives_20261223-223549.md` |

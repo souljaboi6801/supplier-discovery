@@ -1,10 +1,11 @@
-"""Prove variant-specific specs by decoding part numbers with each datasheet's ordering-information scheme (P6 step 2).
+"""Prove variant-specific specs from the part number (P6 step 2): the datasheet's ordering-information scheme
+(pins, flash, package, temperature) and, for MCUs, the device table column for the part (SRAM).
 
     uv run python scripts/decode_part_numbers.py [--mpn STM32F103C8T6 ...]          (dry run: shows what changes)
     uv run python scripts/decode_part_numbers.py --write                              (updates part_specs)
 
-No LLM. Parts whose datasheet has no "Example: ..." scheme (e.g. GigaDevice lists full part numbers in a table) are
-skipped; their values were already tied to the part number by the extraction's row check.
+No LLM. GigaDevice has no "Example: ..." scheme (its tables name each part's suffix, C8/CB/...), so only SRAM is
+read for it; its other values were tied to the part number by the extraction's row check.
 """
 
 from __future__ import annotations
@@ -14,7 +15,13 @@ import sys
 from typing import Any
 
 from supplier_agent.db import get_service_client
-from supplier_agent.rag.partnumber import Scheme, decode, merge_decoded, parse_scheme
+from supplier_agent.rag.partnumber import (
+    Scheme,
+    decode,
+    merge_decoded,
+    parse_scheme,
+    sram_from_tables,
+)
 from supplier_agent.rag.specs import PartSpec
 
 
@@ -44,13 +51,22 @@ def main() -> None:
     for row in sorted(q.execute().data, key=lambda r: r["mpn"]):
         spec = PartSpec.model_validate(row["spec"])
         scheme = find_scheme(client, spec.mpn)
-        if scheme is None:
-            print(f"SKIP     {spec.mpn:16} no ordering-information scheme that fits this part number")
+        decoded = decode(spec.mpn, scheme) if scheme else {}
+        if spec.category == "mcu":
+            flash = decoded.get("flash_kb") or spec.values.get("flash_kb")
+            flash_kb = flash.value if flash is not None and flash.variant_ok is not False else None
+            tables = (client.table("datasheet_chunks").select("id,page,kind,content").eq("mpn", spec.mpn)
+                      .eq("kind", "table").ilike("content", "%SRAM%").execute().data)
+            sram = sram_from_tables(spec.mpn, tables, flash_kb)
+            if sram is not None:
+                decoded["ram_kb"] = sram
+        if not decoded:
+            print(f"SKIP     {spec.mpn:16} no ordering-information scheme or device table that fits this part number")
             continue
-        decoded = decode(spec.mpn, scheme)
         m = merge_decoded(spec, decoded)
         shown = ", ".join(f"{k}={v.text if v.unit == 'text' else f'{v.value:g}{v.unit}'}" for k, v in decoded.items())
-        print(f"DECODED  {spec.mpn:16} p.{scheme.page}: {shown}")
+        pages = sorted({v.page for v in decoded.values()})
+        print(f"DECODED  {spec.mpn:16} p.{','.join(map(str, pages))}: {shown}")
         print(f"         added/proven: {', '.join(m.added) or '-'} | confirmed: {', '.join(m.confirmed) or '-'}"
               f" | conflicts: {', '.join(m.conflicts) or '-'}")
         for k in m.conflicts:

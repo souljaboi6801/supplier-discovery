@@ -175,3 +175,61 @@ def test_decoding_lets_compare_catch_pin_mismatch():
                        decode("STM32F103CBT6", s)).spec
     assert compare_specs(c8, rb).verdict == "not_compatible"  # 48 vs 64 pins
     assert compare_specs(c8, cb).verdict == "drop_in"  # same pins/package, more flash
+
+
+ST_MEDIUM = """Table (page 10):
+Peripheral |  | STM32F103Tx |  | STM32F103Cx |  | STM32F103Rx |  | STM32F103Vx | 
+Flash - Kbytes |  | 64 | 128 | 64 | 128 | 64 | 128 | 64 | 128
+SRAM - Kbytes |  | 20 |  | 20 |  | 20 |  | 20 | 
+sremiT | General-purpose | 3 |  | 3 |  | 3 |  | 3 | """
+
+ST_LOW = """Table (page 11):
+Peripheral |  | STM32F103Tx |  | STM32F103Cx |  | STM32F103Rx | 
+Flash - Kbytes |  | 16 | 32 | 16 | 32 | 16 | 32
+SRAM - Kbytes |  | 6 | 10 | 6 | 10 | 6 | 10"""
+
+GD = """Table (page 9):
+Part Number |  | GD32F103xx |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  | T4 | T6 | T8 | TB | C4 | C6 | C8 | CB | R4 | R6 | R8 | RB | V8 | VB
+h s a Fl | Code Area (KB) | 16 | 32 | 64 | 128 | 16 | 32 | 64 | 128 | 16 | 32 | 64 | 128 | 64 | 128
+SRAM (KB) |  | 6 | 10 | 20 | 20 | 6 | 10 | 20 | 20 | 6 | 10 | 20 | 20 | 20 | 20"""
+
+GD_BIG = """Table (page 10):
+Part Number |  | GD32F103xx |  |  | 
+ |  | RC | RD | VC | VD
+SRAM (KB) |  | 48 | 64 | 48 | 64"""
+
+
+def tchunk(text, cid=20, page=10):
+    return {"id": cid, "page": page, "kind": "table", "content": text}
+
+
+def test_sram_st_merged_cell_and_flash_subcolumn():
+    from supplier_agent.rag.partnumber import sram_from_tables
+    for mpn, flash in [("STM32F103C8T6", 64), ("STM32F103CBT6", 128), ("STM32F103RBT6", 128)]:
+        v = sram_from_tables(mpn, [tchunk(ST_MEDIUM)], flash)
+        assert v is not None and v.value == 20 and v.variant_ok and v.page == 10
+        assert quote_in_chunk(v.quote, tchunk(ST_MEDIUM))
+    assert sram_from_tables("STM32F103C6T6A", [tchunk(ST_LOW)], 32).value == 10
+    assert sram_from_tables("STM32F103C4T6A", [tchunk(ST_LOW)], 16).value == 6
+
+
+def test_sram_st_needs_proven_flash_when_split():
+    from supplier_agent.rag.partnumber import sram_from_tables
+    assert sram_from_tables("STM32F103C6T6A", [tchunk(ST_LOW)], None) is None  # 6 or 10: cannot tell
+    assert sram_from_tables("STM32F103C6T6A", [tchunk(ST_LOW)], 48) is None  # flash not in the table
+
+
+def test_sram_gd32_suffix_column():
+    from supplier_agent.rag.partnumber import sram_from_tables
+    chunks = [tchunk(GD_BIG, cid=21), tchunk(GD, cid=20, page=9)]
+    assert sram_from_tables("GD32F103C8T6", chunks, None).value == 20
+    assert sram_from_tables("GD32F103C6T6", chunks, None).value == 10
+    v = sram_from_tables("GD32F103RCT6", chunks, None)
+    assert v.value == 48 and v.page == 10
+
+
+def test_sram_other_family_not_read():
+    from supplier_agent.rag.partnumber import sram_from_tables
+    assert sram_from_tables("STM32F101C8T6", [tchunk(ST_MEDIUM)], 64) is None
+    assert sram_from_tables("GD32F303C8T6", [tchunk(GD)], None) is None
