@@ -22,3 +22,16 @@ def test_rank_order_and_offered():
     assert [c.candidate_mpn for c in ranked] == ["SAME", "WEAK", "FIVE"]  # itself and other categories left out
     assert [c.verdict for c in ranked] == ["drop_in", "similar", "not_compatible"]
     assert [c.candidate_mpn for c in offered(ranked)] == ["SAME", "WEAK"]  # ruled-out parts never offered
+
+
+def test_proven_downgrade_ranks_below_unproven_and_narrower_range():
+    target = ldo("T33", 3.3, iout=1.0)
+    less_current = ldo("LESS", 3.3, iout=0.5)  # proven downgrade, otherwise fully proven (high score)
+    unknown = ldo("UNK", 3.3)
+    del unknown.values["iout_max"]  # no proven downgrade, lower score
+    narrow = ldo("NARROW", 3.3, iout=1.0)
+    narrow.values["temp_min_c"] = v("temp_min_c", 0, "°C")  # narrower range: not a "no worse" downgrade
+    ranked = rank_candidates(target, [less_current, unknown, narrow])
+    assert ranked[-1].candidate_mpn == "LESS" and ranked[-1].downgraded
+    assert ranked[-1].score >= min(c.score for c in ranked[:-1])  # score (then name) alone would not put it last
+    assert not any(c.downgraded for c in ranked[:-1])

@@ -182,6 +182,7 @@ class Comparison(BaseModel):
     verdict: Verdict
     score: float  # 0..1, for ordering; weights: must 2, other 1; pass 1, unknown 0.5 (0.25 on same-checks), worse/fail 0 (non-must worse: 0.5 x closeness)
     checks: list[Check]
+    downgraded: bool = False  # a "no worse" spec (flash, RAM, current, dropout, ...) is proven worse
     differences: list[str]  # proven differences, worst first
     not_checked: list[str]  # unknowns + the pinout note
 
@@ -334,6 +335,7 @@ def compare_specs(target: PartSpec, candidate: PartSpec) -> Comparison:
     return Comparison(
         target_mpn=target.mpn, candidate_mpn=candidate.mpn, category=target.category, verdict=verdict,
         score=round(score, 3), checks=checks,
+        downgraded=any(ch.status == "worse" and ch.kind in ("at_least", "at_most") for ch in checks),
         differences=[("must-match: " if ch.must else "") + ch.note for ch in diffs],
         not_checked=[ch.note for ch in checks if ch.status == "unknown"] + [PINOUT_NOTE],
     )
