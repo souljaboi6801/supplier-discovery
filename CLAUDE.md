@@ -73,6 +73,7 @@ supplier-discovery/
 - Compare stored spec sheets (code only, no LLM): `uv run python scripts/compare_parts.py STM32F103C8T6 --all` (or list candidates); "drop_in" needs every must-match check proven
 - Candidate shortlist for a part (Digi-Key parametric search, no verdicts): `uv run python scripts/find_candidates.py TLV1117-33IDCYR [--category ldo] [-n 5]`
 - Find + check alternatives end to end (shortlist → datasheets → checked specs → verdicts; new parts cost LLM calls): `uv run python scripts/find_alternatives.py STM32F103C8T6 [-n 5]`
+- Cited explanation of target -> candidate (agent searches both datasheets; code keeps only points whose numbers are printed in the cited pages, refuses "drop-in" words unless the verdict is drop_in): `uv run python scripts/explain_alternative.py STM32F103C8T6 GD32F103C8T6 [more pairs]` (review list `evals/results/explain_*.md`)
 - Alternatives eval (15 targets, stored specs, no LLM): `uv run python evals/run_alternatives_eval.py --label "what changed"` (adds a row to `docs/EVALS.md`)
 - Windows: async Postgres (checkpointer) needs `asyncio.run(..., loop_factory=asyncio.SelectorEventLoop)`
 - API: `uv run uvicorn supplier_agent.api.main:app --loop asyncio:SelectorEventLoop` (add `--reload` while developing; docs at `/docs`)

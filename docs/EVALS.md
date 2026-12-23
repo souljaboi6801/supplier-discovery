@@ -154,6 +154,10 @@ rows are now retrieved for extraction. TLV1117-33/-50 and LM1117-3.3 output volt
 2026-12-23: SRAM for the 11 STM32/GD32 parts read in code from the device tables (ST p.10/11 column per pin group
 and flash; GD32 p.9 suffix column). **Checked by: Claude** against the printed tables: 11/11.
 
+2026-12-23: cited explanations (P6 step 4c), 6 pairs, 23 points kept by code. **Checked by: Claude** against the full
+cited chunks: citation support 22/23 (96%), 1 weak (true, but cited from a truth-table row). Code refused 2 true points
+(unit only in a column header; "kbit/s" spelling, now accepted). Review list `evals/results/explain_20261223-230537.md`.
+
 ## Results table (fill in)
 
 | Date | Change | Part match | Invented values | Alt in top 3 | Notes |
@@ -168,3 +172,4 @@ and flash; GD32 p.9 suffix column). **Checked by: Claude** against the printed t
 | 2026-12-23 | SRAM proven from device tables (STM32/GD32) | — | 0 wrong compatible | 15/15 | alternatives eval; ranked 1st 14/15; cases with > 3 candidates: top 3 9/9, 1st 9/9; report `evals/results/alternatives_20261223-223549.md` |
 | 2026-12-23 | family-wide values shared across identical PDFs; 4 new STM32F103 candidates in pool | — | 0 wrong compatible | 15/15 | alternatives eval; ranked 1st 12/15; cases with > 3 candidates: top 3 9/9, 1st 7/9; report `evals/results/alternatives_20261223-225646.md` |
 | 2026-12-23 | pool +4 STM32F103 parts from discovery; a01/a02 known lists extended | — | 0 wrong compatible | 15/15 | alternatives eval; ranked 1st 14/15; cases with > 3 candidates: top 3 9/9, 1st 9/9; report `evals/results/alternatives_20261223-225857.md` |
+| 2026-12-23 | P6 cited explanations (6 pairs) | — | 0 (numbers checked in cited text) | — | citation support 22/23 = 96% (target ≥ 90%), Claude hand check; 2 true points refused; LLM $0.022; report `evals/results/explain_20261223-230537.md` |
