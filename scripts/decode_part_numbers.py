@@ -12,29 +12,10 @@ from __future__ import annotations
 
 import argparse
 import sys
-from typing import Any
 
 from supplier_agent.db import get_service_client
-from supplier_agent.rag.partnumber import (
-    Scheme,
-    decode,
-    merge_decoded,
-    parse_scheme,
-    sram_from_tables,
-)
+from supplier_agent.rag.pipeline import prove_variants
 from supplier_agent.rag.specs import PartSpec
-
-
-def find_scheme(client: Any, mpn: str) -> Scheme | None:
-    hits = (client.table("datasheet_chunks").select("id,page").eq("mpn", mpn)
-            .ilike("content", "%Example:%").execute().data)
-    for page in sorted({h["page"] for h in hits}):
-        chunks = (client.table("datasheet_chunks").select("id,mpn,page,kind,content").eq("mpn", mpn)
-                  .in_("page", [page, page + 1]).execute().data)
-        scheme = parse_scheme([c for c in chunks if c.get("kind") != "table"])
-        if scheme is not None and decode(mpn, scheme):
-            return scheme
-    return None
 
 
 def main() -> None:
@@ -50,20 +31,11 @@ def main() -> None:
         q = q.in_("mpn", args.mpn)
     for row in sorted(q.execute().data, key=lambda r: r["mpn"]):
         spec = PartSpec.model_validate(row["spec"])
-        scheme = find_scheme(client, spec.mpn)
-        decoded = decode(spec.mpn, scheme) if scheme else {}
-        if spec.category == "mcu":
-            flash = decoded.get("flash_kb") or spec.values.get("flash_kb")
-            flash_kb = flash.value if flash is not None and flash.variant_ok is not False else None
-            tables = (client.table("datasheet_chunks").select("id,page,kind,content").eq("mpn", spec.mpn)
-                      .eq("kind", "table").ilike("content", "%SRAM%").execute().data)
-            sram = sram_from_tables(spec.mpn, tables, flash_kb)
-            if sram is not None:
-                decoded["ram_kb"] = sram
-        if not decoded:
+        proven = prove_variants(client, spec)
+        if proven is None:
             print(f"SKIP     {spec.mpn:16} no ordering-information scheme or device table that fits this part number")
             continue
-        m = merge_decoded(spec, decoded)
+        decoded, m = proven
         shown = ", ".join(f"{k}={v.text if v.unit == 'text' else f'{v.value:g}{v.unit}'}" for k, v in decoded.items())
         pages = sorted({v.page for v in decoded.values()})
         print(f"DECODED  {spec.mpn:16} p.{','.join(map(str, pages))}: {shown}")

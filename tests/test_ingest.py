@@ -194,3 +194,14 @@ async def test_local_pdf_saved_in_a_browser_is_checked_and_marked_manual():
     assert web.requests == []  # nothing fetched
     bad = await fetch_datasheet("X1", None, [], fetcher(web), store, local_pdf=(b"<html>login</html>", None))
     assert bad.status == "failed" and store.rows["X1"]["error"].endswith("not a PDF (no %PDF- header)")
+
+
+def test_direct_links_for_ti_redirects():
+    from supplier_agent.rag.ingest import direct_links
+    redirect = ("https://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&gotoUrl="
+                "https%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Fsn65hvd230")
+    assert direct_links(redirect) == ["https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf", redirect]
+    assert direct_links("https://www.ti.com/lit/gpn/INA826")[0] == "https://www.ti.com/lit/ds/symlink/ina826.pdf"
+    assert direct_links("https://www.st.com/resource/en/datasheet/stm32f103c8.pdf") == [
+        "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf"]
+    assert direct_links("") == []
