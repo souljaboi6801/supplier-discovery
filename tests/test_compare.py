@@ -140,3 +140,11 @@ def test_range_unknown_reason_not_repeated():
     c = compare_specs(t, mcu("B"))
     temp = next(ch for ch in c.checks if ch.rule == "temperature")
     assert temp.note.count("A: not found in datasheet") == 1
+
+
+def test_closer_worse_value_scores_higher():
+    t = mcu("T", max_freq_mhz=v("max_freq_mhz", 108, "MHz"))
+    near = compare_specs(t, mcu("NEAR", max_freq_mhz=v("max_freq_mhz", 72, "MHz")))
+    far = compare_specs(t, mcu("FAR", max_freq_mhz=v("max_freq_mhz", 48, "MHz")))
+    assert near.verdict == far.verdict == "similar"
+    assert near.score > far.score

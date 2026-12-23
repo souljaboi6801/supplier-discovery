@@ -1,0 +1,15 @@
+{"id": "a01", "target_mpn": "STM32F103C8T6", "known_alternatives": ["STM32F103CBT6", "GD32F103C8T6"], "must_not_suggest": ["STM32F103RBT6", "STM32F103R8T6", "STM32F103T8U6", "GD32F103RBT6"], "note": "same LQFP48 family; 64/36-pin variants are not compatible"}
+{"id": "a02", "target_mpn": "STM32F103CBT6", "known_alternatives": ["GD32F103CBT6"], "must_not_suggest": ["STM32F103RBT6", "GD32F103RBT6", "STM32F103T8U6"], "note": "C8T6 has half the flash, so not a full alternative"}
+{"id": "a03", "target_mpn": "STM32F103RBT6", "known_alternatives": ["GD32F103RBT6"], "must_not_suggest": ["STM32F103C8T6", "STM32F103CBT6", "GD32F103C8T6", "GD32F103CBT6", "STM32F103T8U6"], "note": "64-pin; 48-pin parts are not compatible"}
+{"id": "a04", "target_mpn": "STM32F103R8T6", "known_alternatives": ["STM32F103RBT6", "GD32F103RBT6"], "must_not_suggest": ["STM32F103C8T6", "STM32F103CBT6", "STM32F103T8U6"], "note": "64-pin 64 KB; RB has more flash"}
+{"id": "a05", "target_mpn": "GD32F103C8T6", "known_alternatives": ["STM32F103C8T6", "GD32F103CBT6"], "must_not_suggest": ["GD32F103RBT6", "STM32F103RBT6", "STM32F103R8T6"], "note": "reverse of a01"}
+{"id": "a06", "target_mpn": "GD32F103CBT6", "known_alternatives": ["STM32F103CBT6"], "must_not_suggest": ["GD32F103RBT6", "STM32F103RBT6"], "note": "reverse of a02"}
+{"id": "a07", "target_mpn": "TLV1117-33IDCYR", "known_alternatives": ["LM1117MPX-3.3/NOPB", "AZ1117CH-3.3TRG1"], "must_not_suggest": ["TLV1117-50IDCYR", "TPS7A4700RGWR"], "note": "1117-type 3.3 V SOT-223; the 5 V version must never be called compatible"}
+{"id": "a08", "target_mpn": "LM1117MPX-3.3/NOPB", "known_alternatives": ["TLV1117-33IDCYR", "AZ1117CH-3.3TRG1"], "must_not_suggest": ["TLV1117-50IDCYR", "TPS7A4700RGWR"], "note": "reverse of a07"}
+{"id": "a09", "target_mpn": "AZ1117CH-3.3TRG1", "known_alternatives": ["TLV1117-33IDCYR", "LM1117MPX-3.3/NOPB"], "must_not_suggest": ["TLV1117-50IDCYR", "TPS7A4700RGWR"], "note": "reverse of a07"}
+{"id": "a10", "target_mpn": "1N4148W-7-F", "known_alternatives": ["MMSD4148T1G"], "must_not_suggest": ["1N4148WS-7-F"], "note": "SOD-123; the WS is SOD-323 (different footprint)"}
+{"id": "a11", "target_mpn": "MCP2551-I/SN", "known_alternatives": ["TJA1050T/CM,118"], "must_not_suggest": ["SN65HVD230DR"], "note": "5 V high-speed CAN in SO-8; SN65HVD230 is a 3.3 V part"}
+{"id": "a12", "target_mpn": "TJA1050T/CM,118", "known_alternatives": ["MCP2551-I/SN"], "must_not_suggest": ["SN65HVD230DR"], "note": "reverse of a11"}
+{"id": "a13", "target_mpn": "AD8226ARZ", "known_alternatives": ["INA826AIDR"], "must_not_suggest": ["INA128UA"], "note": "INA826 is TI's pin-compatible counterpart; INA128 needs a higher minimum supply"}
+{"id": "a14", "target_mpn": "ADUM1201ARZ", "known_alternatives": ["ISO7221CDR"], "must_not_suggest": [], "note": "2-channel (1 forward / 1 reverse) SOIC-8 isolators"}
+{"id": "a15", "target_mpn": "MAX232CPE", "known_alternatives": ["MAX232N"], "must_not_suggest": ["MAX232DR", "MAX3232CDR"], "note": "DIP-16; SOIC-16 versions are a different footprint"}

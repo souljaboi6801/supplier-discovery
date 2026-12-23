@@ -18,7 +18,10 @@ Mix: 15 common parts, 5 rare, 4 obsolete/EOL, 3 typo'd MPNs, 3 natural-language 
 
 ## Dataset 2 — Alternatives (15 parts)
 
-`evals/datasets/alternatives_15.jsonl` — `{target_mpn, known_alternatives[], must_not_suggest[]}`
+`evals/datasets/alternatives_15.jsonl` — `{id, target_mpn, known_alternatives[], must_not_suggest[], note}`.
+Runner: `uv run python evals/run_alternatives_eval.py --label "..."` (code-only compare + rank over every stored
+spec of the same category; finding candidates via distributor search is not measured yet). Small pools make
+"top 3" automatic, so results also show cases with more than 3 candidates and "ranked 1st".
 Example: STM32F103C8T6 → GD32F103C8T6.
 
 | Metric | Target |
@@ -133,6 +136,16 @@ Fix: code now refuses any number from a "design requirements/parameters" chunk; 
 the 8 STM32 parts from each datasheet's ordering-information scheme; the wrong T8U6 flash value (32 KB) is replaced by
 64 KB (decoded, p.108). Decoded values checked by hand against the scheme: 40/40.
 
+### Spec extraction, batch 3 — 13 alternatives-eval parts (checked by Claude, 2026-12-23)
+
+List: `specs_20261223_2201.md` (+ re-runs `_2209`, `_2217`–`_2224`). First pass: 92 kept, 87 correct. Wrong and not
+flagged, removed by hand (reason stored in `rejected`): AZ1117 iout 1.35 A (current limit, rated 1 A), INA128 vs_max
+30 V (row misread; 36 V), MAX232DR cap 0.1 µF (sentence about another device; 1 µF). Wrong but flagged "not tied to
+this part number" (unusable by compare): TJA1050 temp max 150 °C (storage), INA128UA offset 50 µV (other grade).
+Checker fixes from this batch: number words ("Two drivers") and squashed ranges ("3Vto36V") are read; rows naming a
+fixed-voltage version ("TLV1117C/I-33", "LM1117-3.3") tie to the orderable number when only letters are added; those
+rows are now retrieved for extraction. TLV1117-33/-50 and LM1117-3.3 output voltages then found (p.7 / p.5, correct).
+
 ## Results table (fill in)
 
 | Date | Change | Part match | Invented values | Alt in top 3 | Notes |
@@ -142,3 +155,4 @@ the 8 STM32 parts from each datasheet's ordering-information scheme; the wrong T
 | 2026-12-17 | terms: GST labels + delivery time in deadline check; element14 /dp/ links | 100.0% (30/30) | 0 | — | usable offer 100.0% (23/23); p50 0.3s, p95 1.1s (warm cache); Tier 1 100.0%; report `evals/results/search_30_20261217-1437.md` |
 | 2026-12-21 | P4 close-out: SG/US delivery, not-before date, shared eval runtime | 100.0% (30/30) | 0 | — | usable offer 100.0% (23/23); p50 1.5s, p95 2.9s; Tier 1 100.0%; report `evals/results/search_30_20261221-1543.md` |
 | 2026-12-21 | Digi-Key: reject non-IN/INR responses (no currency guess) | 100.0% (30/30) | 0 | — | usable offer 100.0% (23/23); p50 0.4s, p95 1.7s; Tier 1 100.0%; report `evals/results/search_30_20261221-1611.md` |
+| 2026-12-23 | P6 first run: compare_specs + part-number decoding, 32-part pool | — | 0 wrong compatible | 15/15 | alternatives eval; ranked 1st 13/15; cases with > 3 candidates: top 3 9/9, 1st 8/9; report `evals/results/alternatives_20261223-2226.md` |

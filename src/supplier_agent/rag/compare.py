@@ -180,7 +180,7 @@ class Comparison(BaseModel):
     candidate_mpn: str
     category: str
     verdict: Verdict
-    score: float  # 0..1, for ordering; weights: must 2, other 1; pass 1, unknown 0.5, worse/fail 0
+    score: float  # 0..1, for ordering; weights: must 2, other 1; pass 1, unknown 0.5 (0.25 on same-checks), worse/fail 0 (non-must worse: 0.5 x closeness)
     checks: list[Check]
     differences: list[str]  # proven differences, worst first
     not_checked: list[str]  # unknowns + the pinout note
@@ -310,8 +310,22 @@ def compare_specs(target: PartSpec, candidate: PartSpec) -> Comparison:
 
     weight = {True: 2.0, False: 1.0}
     points = {"pass": 1.0, "unknown": 0.5, "worse": 0.0, "fail": 0.0}
+
+    def pts(ch: Check) -> float:
+        if ch.status == "unknown" and ch.kind == "same":
+            return 0.25  # an unproven identity check (voltage, package, pins, core) could be a mismatch
+        if ch.status == "worse" and not ch.must and ch.kind in ("at_least", "at_most"):
+            return 0.5 * closeness(ch)  # 72 vs 108 MHz is closer than 48 vs 108 MHz
+        return points[ch.status]
+
+    def closeness(ch: Check) -> float:
+        vals = [v.value for v in (target.values.get(ch.rule), candidate.values.get(ch.rule)) if v and v.value]
+        if len(vals) != 2 or min(vals) <= 0:
+            return 0.0
+        return min(vals) / max(vals)
+
     total = sum(weight[ch.must] for ch in checks)
-    score = sum(weight[ch.must] * points[ch.status] for ch in checks) / total if total else 0.0
+    score = sum(weight[ch.must] * pts(ch) for ch in checks) / total if total else 0.0
     if hard_fail:
         score = min(score, 0.25)
 

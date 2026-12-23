@@ -17,3 +17,16 @@ STM32F101C8T6,STMicroelectronics,mcu,https://www.st.com/resource/en/datasheet/st
 STM32F102C8T6,STMicroelectronics,mcu,https://www.st.com/resource/en/datasheet/stm32f102c8.pdf,,P6 candidate: STM32F102 USB access line
 GD32F103CBT6,GigaDevice,mcu,https://download.gigadevice.com/Datasheet/GD32F103xx%20Datasheet_Rev3.4.pdf,datasheets/GD32F103xx_Datasheet_Rev3.4.pdf,P6 candidate: GD32F103 128 KB (same family datasheet as GD32F103C8T6)
 GD32F103RBT6,GigaDevice,mcu,https://download.gigadevice.com/Datasheet/GD32F103xx%20Datasheet_Rev3.4.pdf,datasheets/GD32F103xx_Datasheet_Rev3.4.pdf,P6 candidate: GD32F103 64-pin 128 KB (same family datasheet)
+LM1117MPX-3.3/NOPB,Texas Instruments,ldo,,,P6 alternatives eval: known TLV1117-33 alternative (SOT-223 3.3 V)
+AZ1117CH-3.3TRG1,Diodes Inc,ldo,,,P6 alternatives eval: known TLV1117-33 alternative (SOT-223 3.3 V)
+TLV1117-50IDCYR,Texas Instruments,ldo,,,P6 alternatives eval: look-alike (same package; 5 V output: must not be called compatible)
+1N4148WS-7-F,Diodes Inc,diode,,,P6 alternatives eval: look-alike (SOD-323 package: must not be called compatible with SOD-123)
+MMSD4148T1G,onsemi,diode,,,P6 alternatives eval: known 1N4148W alternative (SOD-123)
+"TJA1050T/CM,118",NXP,can_transceiver,,,P6 alternatives eval: known MCP2551 alternative (SO-8 5 V CAN)
+SN65HVD230DR,Texas Instruments,can_transceiver,https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf,,P6 alternatives eval: look-alike (3.3 V CAN; supply range differs)
+INA826AIDR,Texas Instruments,instrumentation_amp,https://www.ti.com/lit/ds/symlink/ina826.pdf,,P6 alternatives eval: known AD8226 alternative
+INA128UA,Texas Instruments,instrumentation_amp,https://www.ti.com/lit/ds/symlink/ina128.pdf,,P6 alternatives eval: look-alike in-amp (different gain/supply)
+ISO7221CDR,Texas Instruments,digital_isolator,https://www.ti.com/lit/ds/symlink/iso7221c.pdf,,P6 alternatives eval: known ADuM1201 alternative (2-ch 1/1 SOIC-8)
+MAX232N,Texas Instruments,rs232_transceiver,https://www.ti.com/lit/ds/symlink/max232.pdf,,P6 alternatives eval: known MAX232CPE alternative (DIP-16)
+MAX232DR,Texas Instruments,rs232_transceiver,https://www.ti.com/lit/ds/symlink/max232.pdf,,P6 alternatives eval: look-alike (SOIC-16: must not be called compatible with DIP)
+MAX3232CDR,Texas Instruments,rs232_transceiver,,,P6 alternatives eval: look-alike (3-5.5 V; SOIC-16)
