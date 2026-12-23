@@ -129,6 +129,10 @@ Fix: code now refuses any number from a "design requirements/parameters" chunk; 
 **Stored now (`part_specs`, 19 parts): 134 values kept, 133 correct; the one wrong value (T8 flash) is flagged
 "not tied to this part number", so P6 cannot use it. Coverage 134/178 = 75%.**
 
+2026-12-23: part-number decoding (`scripts/decode_part_numbers.py`) proved pin count, flash, package and temperature for
+the 8 STM32 parts from each datasheet's ordering-information scheme; the wrong T8U6 flash value (32 KB) is replaced by
+64 KB (decoded, p.108). Decoded values checked by hand against the scheme: 40/40.
+
 ## Results table (fill in)
 
 | Date | Change | Part match | Invented values | Alt in top 3 | Notes |
