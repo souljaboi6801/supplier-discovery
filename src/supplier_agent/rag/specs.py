@@ -236,9 +236,14 @@ _EXAMPLE = re.compile(r"design\s+(requirements?|parameters?)|example\s+design|de
 _NUM = re.compile(r"(?<![\w.])[-+]?\d+(?:\.\d+)?")
 
 
+_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "eight": 8, "dual": 2, "quad": 4}
+_WORD = re.compile(r"\b(" + "|".join(_WORDS) + r")\b")
+
+
 def numbers_in(text: str) -> list[float]:
     t = _norm_text(text).replace(",", "")
-    return [float(m) for m in _NUM.findall(t)]
+    t = re.sub(r"(?<=[\da-z])to(?=[-+]?\d)", " to ", t)  # squashed PDF text: "3vto36v" -> "3v to 36v"
+    return [float(m) for m in _NUM.findall(t)] + [float(_WORDS[w]) for w in _WORD.findall(t)]
 
 
 def _in_order(needles: list[str], hay: list[str]) -> bool:
@@ -270,7 +275,24 @@ def names_part(evidence: str, mpn: str) -> bool:
     """The row names this part: its number with at most the last 2 characters (packing/grade) different,
     so "GD32F103C8" counts for GD32F103C8T6 but "GD32F103ZC" does not."""
     pn = _pn(mpn)
-    return pn[: max(len(pn) - 2, 6)] in _pn(evidence)
+    return pn[: max(len(pn) - 2, 6)] in _pn(evidence) or _names_voltage_version(evidence, mpn)
+
+
+# base number, optional grade letters ('C', 'C/I'), voltage code: TLV1117-33, TLV1117C/I-33, LM1117-3.3
+_VERSION = re.compile(r"\b([A-Z]{1,5}\d{3,6})[A-Z]{0,2}(?:/[A-Z]{1,2})?-(\d{1,2}(?:\.\d)?)\b")
+
+
+def _names_voltage_version(evidence: str, mpn: str) -> bool:
+    """Fixed-voltage versions are named like 'TLV1117-33' or 'LM1117-3.3' in electrical tables, while the
+    orderable number adds letters only (package/grade/reel): TLV1117-33IDCYR, LM1117MPX-3.3/NOPB.
+    Accepted only if the base number and the voltage code both appear and every added character is a
+    letter or separator (no digit), so 'TLV1117-33' never names TLV1117-50IDCYR and 'STM32F103' never
+    names STM32F103C8T6."""
+    up = unicodedata.normalize("NFKC", mpn).upper().strip()
+    for base, code in _VERSION.findall(unicodedata.normalize("NFKC", evidence).upper()):
+        if re.fullmatch(re.escape(base) + r"[A-Z]*-" + re.escape(code) + r"[A-Z/#\-]*", up):
+            return True
+    return False
 
 
 class SpecValue(BaseModel):
@@ -367,6 +389,12 @@ class SpecStore(Protocol):
     async def hybrid(self, tsquery: str, embedding: str, mpn: str | None, k: int) -> list[dict[str, Any]]: ...
     async def chunks_on_pages(self, mpn: str, pages: list[int]) -> list[dict[str, Any]]: ...
     async def chunks_naming(self, mpn: str, text: str) -> list[dict[str, Any]]: ...
+
+
+def version_tag(mpn: str) -> str | None:
+    """'-33' for TLV1117-33IDCYR, '-3.3' for LM1117MPX-3.3/NOPB; None if the part number has no voltage code."""
+    m = re.match(r"[A-Z]{1,5}\d{3,6}[A-Z]*-(\d{1,2}(?:\.\d)?)(?![\d.])", unicodedata.normalize("NFKC", mpn).upper())
+    return f"-{m.group(1)}" if m else None
 
 
 def stem(mpn: str) -> str:
@@ -477,10 +505,21 @@ async def judge(spec: PartSpec, llm: StructuredLLM) -> PartSpec:
 
 
 async def extract_part(mpn: str, category: str, store: SpecStore, embedder: Embedder,
-                       llm: StructuredLLM, check_meaning: bool = True) -> PartSpec:
-    """All of a category's parameters, GROUP_SIZE per call, each group with its own excerpts."""
+                       llm: StructuredLLM, check_meaning: bool = True, only: list[str] | None = None) -> PartSpec:
+    """All of a category's parameters (or just `only`), GROUP_SIZE per call, each group with its own excerpts."""
     params = params_for(category)
+    if only:
+        unknown = set(only) - {p.key for p in params}
+        if unknown:
+            raise ValueError(f"not {category} parameters: {', '.join(sorted(unknown))}")
+        params = [p for p in params if p.key in only]
     named = await store.chunks_naming(mpn, stem(mpn))
+    tag = version_tag(mpn)
+    if tag:  # electrical tables name the voltage version ('TLV1117C/I-33'), not the orderable number
+        seen = {c["id"] for c in named}
+        version = [c for c in await store.chunks_naming(mpn, tag) if c["id"] not in seen]
+        half = NAMED // 2  # share the NAMED slots: ordering rows (package, pins) and version rows (vout)
+        named = named[:half] + version[:half] + named[half:] + version[half:]
     first = await store.chunks_on_pages(mpn, [1])
     merged = PartSpec(mpn=mpn, category=category)
     for i in range(0, len(params), GROUP_SIZE):

@@ -1,6 +1,6 @@
 """Datasheet chunks -> checked, page-cited spec sheets in `part_specs` (P5 step 3).
 
-    uv run python scripts/extract_specs.py [--mpn TLV1117-33IDCYR ...] [--manifest evals/datasets/datasheets_p5.csv]
+    uv run python scripts/extract_specs.py [--mpn TLV1117-33IDCYR ...] [--only vout dropout_v] [--manifest ...]
 
 Category per part comes from the manifest's `category` column (see rag/specs.py CATEGORIES).
 Only parts whose datasheet is `ingested` (scripts/chunk_datasheets.py) are read. Writes a review list
@@ -50,11 +50,31 @@ def report(specs: list[PartSpec], spent: float) -> str:
     return "\n".join(lines)
 
 
+def merge_only(client, mpn: str, category: str, new: PartSpec) -> PartSpec:
+    """Targeted re-run: new checked values replace stored ones; keys not found again keep the stored value."""
+    rows = client.table("part_specs").select("spec").eq("mpn", mpn).execute().data
+    if not rows:
+        return new
+    old = PartSpec.model_validate(rows[0]["spec"])
+    for key, value in new.values.items():
+        old.values[key] = value
+        old.rejected.pop(key, None)
+        old.missing = [m for m in old.missing if m != key]
+    for key, why in new.rejected.items():
+        if key not in old.values:
+            old.rejected[key] = why
+    old.chunks_read += new.chunks_read
+    old.extracted_at = new.extracted_at
+    return old
+
+
 async def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     ap.add_argument("--mpn", nargs="*")
+    ap.add_argument("--only", nargs="*", help="re-extract just these parameters and merge them into the stored spec "
+                                              "(other stored values stay; a value not found again is kept)")
     args = ap.parse_args()
 
     rows = list(csv.DictReader(args.manifest.read_text(encoding="utf-8").splitlines()))
@@ -70,7 +90,9 @@ async def main() -> None:
             print(f"SKIP      {mpn:18} datasheet not ingested")
             continue
         try:
-            spec = await extract_part(mpn, category, store, embedder, llm)
+            spec = await extract_part(mpn, category, store, embedder, llm, only=args.only)
+            if args.only:
+                spec = merge_only(client, mpn, category, spec)
         except Exception as e:
             print(f"FAILED    {mpn:18} {type(e).__name__}: {e}")
             continue

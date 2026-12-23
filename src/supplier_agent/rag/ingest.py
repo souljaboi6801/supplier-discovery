@@ -13,6 +13,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import logging
+import re
 import time
 from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import dataclass, field
@@ -66,6 +67,20 @@ def _is_mirror(url: str) -> bool:
 def _without_query(url: str) -> str:
     s = urlsplit(url)
     return urlunsplit((s.scheme, s.netloc, s.path, "", ""))
+
+
+_TI_GPN = re.compile(r"ti\.com(?:%2F|/)lit(?:%2F|/)gpn(?:%2F|/)([A-Za-z0-9_\-]+)", re.IGNORECASE)
+
+
+def direct_links(url: str) -> list[str]:
+    """The link as given, plus a direct PDF link when the given one is a known redirect page: TI's distributor
+    links ('.../suppproductinfo.tsp?...gotoUrl=...ti.com/lit/gpn/sn65hvd230') are HTML, while
+    'https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf' is the datasheet. Direct link first."""
+    m = _TI_GPN.search(url or "")
+    if m:
+        direct = f"https://www.ti.com/lit/ds/symlink/{m.group(1).lower()}.pdf"
+        return [direct, url] if direct != url else [url]
+    return [url] if url else []
 
 
 def candidates_from_records(records: Iterable[SupplierRecord]) -> list[Candidate]:

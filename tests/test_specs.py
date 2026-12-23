@@ -107,6 +107,10 @@ def test_not_found_and_unknown_keys():
 
 def test_helpers():
     assert numbers_in("−0.4 +36 V; 1,000 pcs; STM32F103x8") == [-0.4, 36, 1000]
+    assert numbers_in("Singlesupply:3Vto36V") == [3, 36]  # squashed PDF text
+    assert numbers_in("V =4.75Vto5.25V;") == [4.75, 5.25]
+    assert numbers_in("Two drivers and two receivers") == [2, 2]
+    assert numbers_in("TLV1117-33 tonnes") == [33]  # 'to' inside words is not split
     assert quote_in_chunk("Package: SOD123", TEXT)
     assert all(params_for(c) for c in CATEGORIES)
     with pytest.raises(ValueError):
@@ -150,6 +154,14 @@ def test_variant_value_from_another_parts_row_is_flagged():
     assert names_part("GD32F103C8T6 | 64 | LQFP48", "GD32F103C8T6")
     assert names_part("GD32F103C8 xx", "GD32F103C8T6")  # packing/grade suffix may differ
     assert not names_part("GD32F103ZCT6 | 256 | LQFP144", "GD32F103C8T6")
+    # fixed-voltage versions named in electrical tables
+    assert names_part("TLV1117-33 | IOUT = 10 mA | 3.235 3.3 3.365 | V", "TLV1117-33IDCYR")
+    assert names_part("LM1117-3.3 IOUT = 10 mA, VIN = 5 V | 3.267 3.3 3.333 | V", "LM1117MPX-3.3/NOPB")
+    assert not names_part("TLV1117-33 | 3.235 3.3 3.365 | V", "TLV1117-50IDCYR")
+    assert not names_part("TLV1117-33 | 3.235 3.3 3.365 | V", "TLV1117-331DCYR")  # added digit
+    assert not names_part("STM32F103 | 64 Kbytes", "STM32F103C8T6")
+    assert names_part("VIN = 5V, IOUT = 10mA | TLV1117C/I-33 | 3.267 3.3 3.333", "TLV1117-33IDCYR")  # grade letters
+    assert not names_part("TLV1117C/I-50 | 4.950 5.0 5.050", "TLV1117-33IDCYR")
     ex = SpecExtraction(values=[fv("flash_kb", 21, "GD32F103ZCT6 | 256", 256, "KB"),
                                 fv("package", 21, "GD32F103C8T6 | 64 | LQFP48", text="LQFP48"),
                                 fv("core", 21, "Ordering code", text="Ordering code")])
@@ -258,3 +270,12 @@ def test_values_from_application_examples_are_refused():
     ex = SpecExtraction(values=[fv("iout_max", 7, "Output Current | 500 mA", 500, "mA")])
     s = validate("TPS7A4700RGWR", "ldo", ex, [chunk])
     assert "application example" in s.rejected["iout_max"]
+
+
+def test_version_tag():
+    from supplier_agent.rag.specs import version_tag
+    assert version_tag("TLV1117-33IDCYR") == "-33"
+    assert version_tag("LM1117MPX-3.3/NOPB") == "-3.3"
+    assert version_tag("AZ1117CH-3.3TRG1") == "-3.3"
+    assert version_tag("STM32F103C8T6") is None
+    assert version_tag("1N4148W-7-F") is None
