@@ -20,4 +20,4 @@ Mark each line done with the date and "checked by Nitesh"; where a file has a `c
 | 13 | 2026-12-24 | Public demo end to end: sign up, search "need 50 NE555P by 2027-02-28", approve, open the order link, download XLSX; also a BOM + the Acme quote PDF; check numbers match the distributor pages | deployed app | note result in `docs/PLAN.md` P10 line |
 | 14 | 2026-12-24 | Record the demo GIF (search → review → approve → links), save as `docs/demo.gif` (README already points to it) | deployed or local app | commit the GIF |
 | 15 | 2026-12-24 | Look over the UI wording and layout in a browser (tables, alternative labels, approval text); say what to change | local or deployed app | list changes for Claude |
-| 16 | 2026-12-24 | Check the first GitHub Actions CI run on main is green | GitHub → Actions | — |
+| 16 | 2026-12-24 | Check the first GitHub Actions CI run on main is green | GitHub → Actions | done 2026-12-24, checked by Claude (run 51629679762: success, 49 s) |
