@@ -228,6 +228,33 @@ class Fetcher:
         except _Transient as e:
             raise ValueError(f"network error ({e}), twice") from None
 
+    async def get_html(self, url: str, max_bytes: int = 3 * 1024 * 1024) -> tuple[str, str]:
+        """(final URL, HTML text) of a web page, or ValueError with a short reason (never the body).
+        Same manners as PDFs: robots.txt, per-host delay, size cap, honest user agent; HTML only."""
+        if not await self.allowed(url):
+            raise ValueError("disallowed by robots.txt")
+        await self._wait_turn(urlsplit(url).netloc.lower())
+        try:
+            async with self._http.stream("GET", url) as r:
+                if r.status_code != 200:
+                    raise ValueError(f"HTTP {r.status_code}")
+                ctype = r.headers.get("content-type", "").lower()
+                if "html" not in ctype:
+                    raise ValueError(f"not a web page ({ctype.split(';')[0] or 'no content type'})")
+                if not await self.allowed(str(r.url)):  # a redirect may land on a disallowed path
+                    raise ValueError("redirect target disallowed by robots.txt")
+                chunks, total = [], 0
+                async for chunk in r.aiter_bytes():
+                    total += len(chunk)
+                    if total > max_bytes:
+                        raise ValueError(f"page too large (> {max_bytes} bytes)")
+                    chunks.append(chunk)
+                final = str(r.url)
+                encoding = r.encoding or "utf-8"
+        except httpx.HTTPError as e:
+            raise ValueError(f"network error ({type(e).__name__})") from None
+        return final, b"".join(chunks).decode(encoding, errors="replace")
+
     async def _get_pdf_once(self, url: str) -> bytes:
         await self._wait_turn(urlsplit(url).netloc.lower())
         try:

@@ -8,6 +8,7 @@
     uv run python scripts/search.py --approve <thread_id> --export order.xlsx    # export only after approval
     uv run python scripts/search.py --resume <thread_id> --export order.csv      # re-export an approved run
     uv run python scripts/search.py "need 10 X by ..." --no-alternatives        # skip the alternatives branch
+    uv run python scripts/search.py "..." --no-research     # skip web research (Tier 2/4) for items Tier 1 leaves short
     uv run python scripts/search.py --bom bom.csv --quote acme.pdf --quote b.xlsx [--quote-currency USD]
 
 Items no supplier can deliver get checked alternative parts (P6): shown with their code verdict; one is used only
@@ -54,6 +55,7 @@ from supplier_agent.sources.element14 import Element14Client
 from supplier_agent.sources.files import BomError, parse_bom
 from supplier_agent.sources.mouser import MouserClient
 from supplier_agent.sources.quotes import QuoteError, parse_quote
+from supplier_agent.sources.research import web_researcher
 from supplier_agent.terms import LIST_PRICE_NOTE
 
 
@@ -141,6 +143,7 @@ async def main() -> None:
     ap.add_argument("--quote", action="append", default=[], help="supplier quote file (.csv/.xlsx/.pdf), Tier 3")
     ap.add_argument("--quote-currency", help="currency for quote rows that do not state one (never guessed)")
     ap.add_argument("--quotes-authorized", action="store_true", help="you vouch the quoting sellers are authorized")
+    ap.add_argument("--no-research", action="store_true", help="skip web research (Tier 2/4) for short items")
     ap.add_argument("--no-alternatives", action="store_true", help="skip the alternatives branch (faster, no LLM)")
     ap.add_argument("--duty-pct", type=float, help="your own import duty estimate in %% (adds an estimate column)")
     args = ap.parse_args()
@@ -181,9 +184,17 @@ async def main() -> None:
     }
     fx = FxRates(cache)
     try:
-        async with postgres_checkpointer() as saver, rag_finder(providers["digikey"]) as finder:
+        async with (
+            postgres_checkpointer() as saver,
+            rag_finder(providers["digikey"]) as finder,
+            web_researcher(cache) as researcher,
+        ):
             graph = build_graph(providers, fx, llm=LLMGateway(), checkpointer=saver,
-                                alternatives=None if args.no_alternatives else finder)
+                                alternatives=None if args.no_alternatives else finder,
+                                research=None if args.no_research else researcher)
+            if researcher is None and not args.no_research and not (args.approve or args.reject or args.resume):
+                print("  note: web research (Tier 2/4) is off: set TAVILY_API_KEY in .env to search other shops "
+                      "when the distributor APIs come up short")
             thread = args.resume or args.approve or args.reject or str(uuid.uuid4())
             config = {"configurable": {"thread_id": thread}}
             if args.approve or args.reject:
@@ -232,7 +243,7 @@ async def main() -> None:
                 print(f"Run {thread}: {values.get('status')}")
                 if values.get("status") == "awaiting_review":
                     print(f"  approve: uv run python scripts/search.py --approve {thread} [--pick 0=OFFER_ID]")
-            show(values.get("results", []), values.get("parse_notes", []))
+            show(values.get("results", []), [*values.get("parse_notes", []), *values.get("research_notes", [])])
             show_alternatives(values.get("alternatives", []), values.get("alt_notes", []))
     finally:
         for p in providers.values():

@@ -62,6 +62,7 @@ supplier-discovery/
 - Tests: `uv run pytest` (offline, recorded fixtures) · `uv run pytest -m live` (real APIs, Supabase, Groq)
 - Setup checks: `uv run python scripts/check_setup.py` · migrations: `uv run python scripts/migrate.py`
 - One search from the CLI: `uv run python scripts/search.py "need 100 STM32F103C8T6 by 2027-01-31"`, then `--approve <thread_id> [--pick 0=OFFER_ID]` or `--reject <thread_id>`
+- Web research (P8, Tier 2/4): runs only for items with < 2 eligible Tier 1 offers and only with `TAVILY_API_KEY` set; Tavily only finds URLs, the subagent picks pages (robots.txt honoured), offers come from JSON-LD/microdata or LLM-pointed text checked in code; skip with `--no-research`
 - Supplier quotes (Tier 3, code only): add `--quote acme.pdf --quote b.xlsx [--quote-currency USD] [--quotes-authorized]` to a search or `--bom` run; API: `quotes` files on `POST /search/bom`. Currency is never guessed; expired quotes are refused
 - Items no supplier can deliver get checked alternatives in the same run (P6 graph branch; never pre-selected): pick one with `--approve <id> --pick 0=alt:MPN:digikey:...`; skip with `--no-alternatives`
 - BOM: `uv run python scripts/search.py --bom evals/datasets/bom_20.csv --deadline 2027-01-31`, then `--approve <thread_id> --export order.xlsx` (export only after approval; `--duty-pct 10` adds your own landed-cost estimate)

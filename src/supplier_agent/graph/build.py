@@ -4,6 +4,8 @@
       -> fetch (Send: one per item x provider, in parallel)
       -> merge_and_normalise (adds the user's quote-file records as provider "quote"; FX rates)
       -> rank -> output_guardrail
+      -> research (only items with fewer than research_min_offers eligible offers, and only if a researcher is given:
+         Tavily finds pages, the subagent picks which to open, web_extract reads offers; re-ranked and re-checked)
       -> alternatives (only items with no eligible offer, and only if a finder is given)
       -> human_review (interrupt: approve / reject) -> END
 
@@ -41,6 +43,7 @@ from supplier_agent.models import (
 )
 from supplier_agent.ranking import rank_offers
 from supplier_agent.sources.http import ProviderError
+from supplier_agent.sources.research import Researcher
 
 
 class Provider(Protocol):
@@ -59,6 +62,8 @@ def build_graph(
     today: Callable[[], date] = date.today,
     human_review: bool = True,
     alternatives: AlternativeFinder | None = None,
+    research: Researcher | None = None,
+    research_min_offers: int = 2,
 ):
     async def input_guardrail(state: AgentState) -> dict:
         if state.get("request") is not None:
@@ -114,19 +119,49 @@ def build_graph(
         currencies = {b.currency for f in fetches for r in f.records for b in r.price_breaks}
         return {"fetches": quoted, "fx_rates": await fx.to_inr(currencies)}
 
+    def rank_item(i: int, request: Any, fetches: list[FetchResult], rates: dict) -> ItemResult:
+        item = request.items[i]
+        mine = [f for f in fetches if f.item_index == i]
+        records = _dedupe([r for f in mine for r in f.records])
+        offers = _with_ids(rank_offers(records, item, rates, request.deadline, today(), request.import_duty_pct))
+        return ItemResult(item=item, offers=offers, errors=[f.error for f in mine if f.error])
+
     async def rank(state: AgentState) -> dict:
         request = state["request"]
         assert request is not None
-        fetches = state.get("fetches", [])
-        results = []
-        for i, item in enumerate(request.items):
-            mine = [f for f in fetches if f.item_index == i]
-            records = _dedupe([r for f in mine for r in f.records])
-            offers = _with_ids(
-                rank_offers(records, item, state.get("fx_rates", {}), request.deadline, today(), request.import_duty_pct)
-            )
-            results.append(ItemResult(item=item, offers=offers, errors=[f.error for f in mine if f.error]))
-        return {"results": results}
+        fetches, rates = state.get("fetches", []), state.get("fx_rates", {})
+        return {"results": [rank_item(i, request, fetches, rates) for i in range(len(request.items))]}
+
+    def short_items(results: list[ItemResult]) -> list[int]:
+        return [i for i, r in enumerate(results) if sum(o.eligible for o in r.offers) < research_min_offers]
+
+    async def do_research(state: AgentState) -> dict:
+        request = state["request"]
+        assert request is not None and research is not None
+        new_fetches, notes = [], []
+        for i in short_items(state["results"]):
+            item = request.items[i]
+            try:
+                rr = await research.research(item.mpn, item.qty)
+            except Exception as e:  # noqa: BLE001  research is optional; never sink the search
+                notes.append(f"{item.mpn}: web research failed ({type(e).__name__})")
+                continue
+            notes += [f"{item.mpn}: {n}" for n in rr.notes]
+            if rr.records:
+                new_fetches.append(FetchResult(item_index=i, provider="web", records=rr.records))
+        if not new_fetches:
+            return {"research_notes": notes}
+        rates = dict(state.get("fx_rates", {}))
+        missing = {b.currency for f in new_fetches for r in f.records for b in r.price_breaks} - set(rates)
+        if missing:
+            rates.update(await fx.to_inr(missing))
+        fetches = [*state.get("fetches", []), *new_fetches]
+        touched = {f.item_index for f in new_fetches}
+        results = [rank_item(i, request, fetches, rates) if i in touched else r for i, r in enumerate(state["results"])]
+        results, violations = verify_results(results, fetches, rates, request.import_duty_pct)
+        old = state.get("violations", [])
+        return {"fetches": new_fetches, "fx_rates": rates, "results": results, "research_notes": notes,
+                "violations": [*old, *(v for v in violations if v not in old)]}
 
     async def output_guardrail(state: AgentState) -> dict:
         request = state["request"]
@@ -150,9 +185,15 @@ def build_graph(
             return "alternatives"
         return after_guard
 
+    def route_after_guard(state: AgentState):
+        if research is not None and short_items(state.get("results", [])):
+            return "research"
+        return route_alternatives(state)
+
     async def review(state: AgentState) -> dict:
         alts = state.get("alternatives", [])
-        answer = interrupt(review_payload(state["results"], state.get("parse_notes", []), alts,
+        notes = [*state.get("parse_notes", []), *state.get("research_notes", [])]
+        answer = interrupt(review_payload(state["results"], notes, alts,
                                           state.get("alt_notes", [])))
         decision = ReviewDecision.model_validate(answer)
         return {
@@ -174,10 +215,16 @@ def build_graph(
     g.add_edge("fetch", "merge_and_normalise")
     g.add_edge("merge_and_normalise", "rank")
     g.add_edge("rank", "output_guardrail")
+    alt_targets = ["alternatives", after_guard] if alternatives is not None else [after_guard]
     if alternatives is not None:
         g.add_node("alternatives", find_alts)
-        g.add_conditional_edges("output_guardrail", route_alternatives, ["alternatives", after_guard])
         g.add_edge("alternatives", after_guard)
+    if research is not None:
+        g.add_node("research", do_research)
+        g.add_conditional_edges("output_guardrail", route_after_guard, ["research", *alt_targets])
+        g.add_conditional_edges("research", route_alternatives, alt_targets)
+    elif alternatives is not None:
+        g.add_conditional_edges("output_guardrail", route_alternatives, alt_targets)
     else:
         g.add_edge("output_guardrail", after_guard)
     if human_review:

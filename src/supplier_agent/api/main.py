@@ -133,6 +133,7 @@ async def default_runtime() -> AsyncIterator[Runtime]:
     from supplier_agent.sources.digikey import DigiKeyClient
     from supplier_agent.sources.element14 import Element14Client
     from supplier_agent.sources.mouser import MouserClient
+    from supplier_agent.sources.research import web_researcher
 
     get_settings().apply_langsmith_env()
     cache = SupabaseApiCache()
@@ -143,8 +144,13 @@ async def default_runtime() -> AsyncIterator[Runtime]:
     }
     fx = FxRates(cache)
     try:
-        async with postgres_pool_checkpointer() as saver, rag_finder(providers["digikey"]) as finder:
-            graph = build_graph(providers, fx, llm=LLMGateway(), checkpointer=saver, alternatives=finder)
+        async with (
+            postgres_pool_checkpointer() as saver,
+            rag_finder(providers["digikey"]) as finder,
+            web_researcher(cache) as researcher,
+        ):
+            graph = build_graph(providers, fx, llm=LLMGateway(), checkpointer=saver, alternatives=finder,
+                                research=researcher)
             runtime = Runtime(graph, SupabaseSearchRepo())
             try:
                 yield runtime
@@ -265,6 +271,7 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
             "results": public_results(values.get("results", [])),
             "alternatives": public_alternatives(values.get("alternatives", [])),
             "alt_notes": values.get("alt_notes", []),
+            "research_notes": values.get("research_notes", []),
             "order_links": order_links(selected),
             "order_summary": summary_json(values.get("results", []), selected) if approved else None,
             "price_note": LIST_PRICE_NOTE,

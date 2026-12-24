@@ -28,6 +28,7 @@ class AgentState(TypedDict, total=False):
     fetches: Annotated[list[FetchResult], operator.add]
     fx_rates: dict[str, Decimal]
     results: list[ItemResult]
+    research_notes: list[str]  # P8: what the web research tried for short items (pages opened / skipped, why)
     violations: list[str]  # output guardrail: offers removed because a number did not trace
     alternatives: list[AlternativeOption]  # for items with no eligible offer (accepting one needs approval)
     alt_notes: list[str]  # why an item got no alternatives (not supported, no datasheet, ...)
