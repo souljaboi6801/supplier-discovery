@@ -34,6 +34,14 @@ Tax basis and delivery time come from the distributors' own pages, each entry ci
 - After approval, `order.py` builds one order per distributor: goods subtotal (excl. GST), delivery charge from `terms.py` (only with a cited page; otherwise "delivery charge not verified"), latest arrival, and lines not filled with reasons.
 - Export (CSV/XLSX) only for approved runs; text cells starting with `= + - @` are prefixed with `'` so spreadsheets never run them.
 
+## Web research (P8)
+- Runs after `output_guardrail`, only for items with fewer than `research_min_offers` (2) eligible offers, and only when a Tavily key is set.
+- `sources/tavily.py` (Tier 4) returns URLs, titles and snippets only (cached 7 days, 30 calls/day); never a number source.
+- `sources/research.py` subagent: drops Tier 1 hosts, PDFs and datasheet sites; the LLM picks up to 2 pages per round (2 rounds, 4 pages max; round 2 sees round 1's outcomes); stops at the first exact offer; falls back to "authorized hosts first" if the LLM fails.
+- `rag/ingest.Fetcher.get_html`: robots.txt (also after redirects), per-host delay, 3 MB cap, HTML only, honest user agent.
+- `sources/web_extract.py` (Tier 2): JSON-LD Offer / priceSpecification breaks → microdata → LLM that only quotes page text (code keeps a break only if the quote is on the page and its price, qty and currency symbol are in the quote). Boards/modules named after a chip are "not an exact match". Seller is authorized only on known franchised-distributor domains.
+- Web offers join the item as provider "web", are re-ranked and re-checked by the output guardrail; notes go to review.
+
 ## Workflow vs agent
 Mostly a fixed **workflow** (code decides steps). Two **agentic** parts only:
 1. Research subagent (Tier 2/4 fallback) — decides which sites to try.
