@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from datetime import UTC, datetime
 from typing import Any
 
 from langgraph.types import Command
@@ -25,10 +26,11 @@ class TooManySearchesError(RuntimeError):
 
 
 class Runtime:
-    def __init__(self, graph: Any, repo: SearchRepo, max_active_per_user: int = 3) -> None:
+    def __init__(self, graph: Any, repo: SearchRepo, max_active_per_user: int = 3, max_daily_per_user: int = 0) -> None:
         self.graph = graph
         self.repo = repo
         self.max_active = max_active_per_user
+        self.max_daily = max_daily_per_user  # 0 = no daily limit
         self._tasks: set[asyncio.Task] = set()
         self._active: dict[str, int] = {}
         self._reviewing: set[str] = set()
@@ -40,6 +42,10 @@ class Runtime:
     async def start(self, user_id: str, graph_input: dict[str, Any], request_json: dict[str, Any]) -> str:
         if self._active.get(user_id, 0) >= self.max_active:
             raise TooManySearchesError(f"at most {self.max_active} searches at a time")
+        if self.max_daily:
+            midnight = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+            if await self.repo.count_since(user_id, midnight) >= self.max_daily:
+                raise TooManySearchesError(f"daily limit reached: {self.max_daily} searches per day (resets 00:00 UTC)")
         search_id = await self.repo.create(user_id, request_json)
         self._active[user_id] = self._active.get(user_id, 0) + 1
         task = asyncio.create_task(self._run(search_id, user_id, graph_input))

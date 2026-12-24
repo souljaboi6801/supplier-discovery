@@ -1,0 +1,39 @@
+# Render Blueprint for the agent API. Values with sync: false are typed into the Render dashboard (never committed).
+services:
+  - type: web
+    name: supplier-discovery-api
+    runtime: docker
+    plan: starter        # free (512 MB) is likely too small: fastembed + LangGraph; see docs/DEPLOY.md
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SUPABASE_DB_URL
+        sync: false
+      - key: SUPABASE_DB_PASSWORD
+        sync: false
+      - key: MOUSER_API_KEY
+        sync: false
+      - key: DIGIKEY_CLIENT_ID
+        sync: false
+      - key: DIGIKEY_CLIENT_SECRET
+        sync: false
+      - key: ELEMENT14_API_KEY
+        sync: false
+      - key: ELEMENT14_STORE
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: DAILY_LLM_BUDGET_USD
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: LANGSMITH_API_KEY
+        sync: false
+      - key: LANGSMITH_TRACING
+        sync: false

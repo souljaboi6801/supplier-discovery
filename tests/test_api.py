@@ -275,3 +275,24 @@ async def test_bom_with_quote_files(api):
     bad = [("file", ("bom.csv", bom, "text/csv")), ("quotes", ("q.docx", b"x", "application/octet-stream"))]
     r = await client.post("/search/bom", files=bad, headers=ALICE)
     assert r.status_code == 422 and "q.docx" in r.text
+
+
+async def test_progress_and_history(api):
+    client, runtime, _ = api
+    sid = await start(client, runtime)
+    got = (await client.get(f"/search/{sid}", headers=ALICE)).json()
+    assert "1 part(s) to search" in got["progress"] and any("mouser" in (p or "") for p in got["progress"])
+    hist = (await client.get("/searches", headers=ALICE)).json()
+    assert hist[0]["search_id"] == sid and hist[0]["items"] == ["STM32F103C8T6"]
+    assert (await client.get("/searches", headers=BOB)).json() == []  # only your own searches
+
+
+async def test_daily_limit_per_user(api):
+    client, runtime, _ = api
+    runtime.max_daily = 2
+    body = {"request": {"items": [{"mpn": "STM32F103C8T6", "qty": 100}], "deadline": "2027-01-31"}}
+    for _ in range(2):
+        await start(client, runtime, body)
+    r = await client.post("/search", json=body, headers=ALICE)
+    assert r.status_code == 429 and "daily limit" in r.json()["detail"]
+    assert (await client.post("/search", json=body, headers=BOB)).status_code == 202  # other users unaffected

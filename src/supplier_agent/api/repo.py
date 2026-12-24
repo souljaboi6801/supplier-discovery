@@ -24,6 +24,9 @@ class SearchRepo(Protocol):
     async def add_event(self, search_id: str, step: str, message: str | None = None) -> None: ...
     async def save_offers(self, search_id: str, results: list[ItemResult]) -> None: ...
     async def mark_selected(self, search_id: str, selected: list[SelectedOffer]) -> None: ...
+    async def get_events(self, search_id: str, limit: int = 30) -> list[dict[str, Any]]: ...
+    async def list_for_user(self, user_id: str, limit: int = 20) -> list[dict[str, Any]]: ...
+    async def count_since(self, user_id: str, since: datetime) -> int: ...
 
 
 def offer_rows(search_id: str, results: list[ItemResult]) -> list[dict[str, Any]]:
@@ -78,6 +81,26 @@ class SupabaseSearchRepo:
             .execute()
         )
 
+    async def get_events(self, search_id: str, limit: int = 30) -> list[dict[str, Any]]:
+        rows = await self._run(
+            lambda: self.client.table("run_events").select("step,message,created_at").eq("search_id", search_id)
+            .order("id", desc=True).limit(limit).execute().data
+        )
+        return list(reversed(rows))
+
+    async def count_since(self, user_id: str, since: datetime) -> int:
+        resp = await self._run(
+            lambda: self.client.table("searches").select("id", count="exact").eq("user_id", user_id)
+            .gte("created_at", since.isoformat()).limit(1).execute()
+        )
+        return int(resp.count or 0)
+
+    async def list_for_user(self, user_id: str, limit: int = 20) -> list[dict[str, Any]]:
+        return await self._run(
+            lambda: self.client.table("searches").select("id,status,request,created_at").eq("user_id", user_id)
+            .order("created_at", desc=True).limit(limit).execute().data
+        )
+
     async def save_offers(self, search_id: str, results: list[ItemResult]) -> None:
         rows = offer_rows(search_id, results)
 
@@ -114,7 +137,8 @@ class InMemorySearchRepo:
 
     async def create(self, user_id: str, request: dict[str, Any]) -> str:
         sid = str(uuid.uuid4())
-        self.searches[sid] = {"id": sid, "user_id": user_id, "request": request, "status": "queued"}
+        self.searches[sid] = {"id": sid, "user_id": user_id, "request": request, "status": "queued",
+                              "created_at": datetime.now(UTC).isoformat()}
         return sid
 
     async def get(self, search_id: str) -> dict[str, Any] | None:
@@ -125,6 +149,17 @@ class InMemorySearchRepo:
 
     async def add_event(self, search_id: str, step: str, message: str | None = None) -> None:
         self.events.append({"search_id": search_id, "step": step, "message": message})
+
+    async def get_events(self, search_id: str, limit: int = 30) -> list[dict[str, Any]]:
+        return [e for e in self.events if e["search_id"] == search_id][-limit:]
+
+    async def count_since(self, user_id: str, since: datetime) -> int:
+        return sum(s["user_id"] == user_id and datetime.fromisoformat(s["created_at"]) >= since
+                   for s in self.searches.values())
+
+    async def list_for_user(self, user_id: str, limit: int = 20) -> list[dict[str, Any]]:
+        mine = [s for s in self.searches.values() if s["user_id"] == user_id]
+        return list(reversed(mine))[:limit]
 
     async def save_offers(self, search_id: str, results: list[ItemResult]) -> None:
         self.offers[search_id] = offer_rows(search_id, results)

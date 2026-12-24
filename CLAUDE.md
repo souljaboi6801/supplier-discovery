@@ -81,7 +81,8 @@ supplier-discovery/
 - MCP server (read-only tools for Claude Desktop, stdio): `uv run python -m supplier_agent.mcp_server`; config in `docs/MCP.md`
 - Windows: async Postgres (checkpointer) needs `asyncio.run(..., loop_factory=asyncio.SelectorEventLoop)`
 - API: `uv run uvicorn supplier_agent.api.main:app --loop asyncio:SelectorEventLoop` (add `--reload` while developing; docs at `/docs`)
-- UI: `uv run streamlit run app/Home.py`
+- UI: `uv run --group ui streamlit run app/Home.py` (Streamlit is in the `ui` group; the UI reads only SUPABASE_URL, SUPABASE_ANON_KEY, FASTAPI_URL and calls FastAPI with the user's token)
+- Deploy: `docs/DEPLOY.md` (API: `Dockerfile` + `render.yaml`; UI: Streamlit Cloud with `app/requirements.txt`); CI: `.github/workflows/ci.yml` (ruff + offline tests)
 
 ## Manual checks
 Hand checks are queued in `docs/MANUAL_QUEUE.md` for Nitesh to do at the end; keep building, add new items there.
