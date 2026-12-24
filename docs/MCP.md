@@ -31,5 +31,4 @@ Restart Claude Desktop. Ask e.g. "Find 500 NE555P by 2027-02-28" or "Is GD32F103
 - The server reads `.env` like the CLI scripts (provider keys; the Supabase service key for the stored datasheet
   tables). It is a local stdio process: never run it with an HTTP transport or deploy it.
 - stdout carries the protocol; logs go to stderr.
-- Test without Claude Desktop: `uv run mcp dev` is not needed; the offline tests call the tools directly
-  (`tests/test_mcp_server.py`).
+- Offline tests call the tools and the server directly (`tests/test_mcp_server.py`); no Claude Desktop needed.
