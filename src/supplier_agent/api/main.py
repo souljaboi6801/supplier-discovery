@@ -37,7 +37,10 @@ from supplier_agent.models import (
 )
 from supplier_agent.order import build_summary, to_csv, to_xlsx
 from supplier_agent.sources.files import MAX_BYTES, BomError, parse_bom
+from supplier_agent.sources.quotes import QuoteError, parse_quote
 from supplier_agent.terms import LIST_PRICE_NOTE
+
+MAX_QUOTE_FILES = 10
 
 # ---------------------------------------------------------------- schemas
 
@@ -100,7 +103,8 @@ def order_links(selected: list[SelectedOffer]) -> list[dict[str, Any]]:
             "delivery": s.offer.delivery_label,
             "latest_arrival": s.offer.latest_arrival.isoformat() if s.offer.latest_arrival else None,
             "earliest_arrival": s.offer.earliest_arrival.isoformat() if s.offer.earliest_arrival else None,
-            "url": s.offer.record.product_url,
+            "url": s.offer.record.product_url,  # None for quote-file offers: order as the supplier's quote says
+            "source": s.offer.record.notes if s.offer.record.source_tier == 3 else s.offer.record.source_name,
         }
         for s in selected
     ]
@@ -190,6 +194,9 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
         file: UploadFile = File(...),
         deadline: date | None = Form(default=None),
         import_duty_pct: Decimal | None = Form(default=None, ge=0, le=100),
+        quotes: list[UploadFile] = File(default=[]),  # optional supplier quotes (.csv/.xlsx/.pdf), Tier 3
+        quote_currency: str | None = Form(default=None, max_length=3),  # only for rows that do not state one
+        quotes_authorized: bool = Form(default=False),  # the user vouches the quoting sellers are authorized
         user_id: str = Depends(current_user_id),
         runtime: Runtime = Depends(rt),
     ):
@@ -199,15 +206,30 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
             request = SearchRequest(items=bom.items, deadline=deadline)
         except (BomError, ValidationError) as e:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(e)) from None
+        if len(quotes) > MAX_QUOTE_FILES:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"at most {MAX_QUOTE_FILES} quote files")
+        quote_records, quote_problems = [], []
+        for q in quotes:
+            try:
+                parsed = parse_quote(await q.read(MAX_BYTES + 1), q.filename or "", currency=quote_currency,
+                                     authorized=quotes_authorized)
+            except QuoteError as e:
+                raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"{(q.filename or '')[:80]}: {e}") from None
+            quote_records += parsed.records
+            quote_problems += [f"{(q.filename or '')[:80]}: {p}" for p in parsed.problems]
         graph_input: dict[str, Any] = {"request": request}
+        if quote_records:
+            graph_input["quotes"] = quote_records
         if import_duty_pct is not None:
             graph_input["import_duty_pct"] = import_duty_pct
-        record = {"bom_file": (file.filename or "")[:200], "request": request.model_dump(mode="json")}
+        record = {"bom_file": (file.filename or "")[:200], "request": request.model_dump(mode="json"),
+                  "quote_files": [(q.filename or "")[:200] for q in quotes]}
         try:
             sid = await runtime.start(user_id, graph_input, record)
         except TooManySearchesError as e:
             raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, str(e)) from None
-        return {"search_id": sid, "status": "queued", "lines": len(bom.items), "skipped_rows": bom.problems}
+        return {"search_id": sid, "status": "queued", "lines": len(bom.items), "skipped_rows": bom.problems,
+                "quote_lines": len(quote_records), "quote_skipped_rows": quote_problems}
 
     @app.get("/search/{search_id}/export")
     async def export(

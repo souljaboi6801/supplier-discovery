@@ -247,3 +247,31 @@ async def test_alternative_shown_without_links_and_accepted_only_by_pick():
         assert link["alternative_verdict"] == "similar" and link["url"].startswith("https://")
         xlsx = await client.get(f"/search/{sid}/export?format=csv", headers=ALICE)
         assert xlsx.status_code == 200 and "NE555P for GONE123 (similar)" in xlsx.text
+
+
+async def test_bom_with_quote_files(api):
+    from pathlib import Path
+
+    client, runtime, _ = api
+    pdf = (Path(__file__).parent / "fixtures" / "quotes" / "acme_quote.pdf").read_bytes()
+    bom = b"MPN,Qty\nNE555P,500\n"
+    files = [("file", ("bom.csv", bom, "text/csv")), ("quotes", ("acme_quote.pdf", pdf, "application/pdf")),
+             ("quotes", ("bad.csv", b"MPN,Qty,Price\nNE555P,1,0.5\n", "text/csv"))]
+    r = await client.post("/search/bom", files=files, data={"deadline": "2027-03-31"}, headers=ALICE)
+    assert r.status_code == 202, r.text
+    body = r.json()
+    assert body["quote_lines"] == 2 and "bad.csv: row 2: NE555P: currency not stated" in body["quote_skipped_rows"][0]
+    await runtime.wait_all()
+    got = (await client.get(f"/search/{body['search_id']}", headers=ALICE)).json()
+    q = [o for o in got["results"][0]["offers"] if o["record"]["source_name"] == "quote"]
+    assert q and q[0]["record"]["source_tier"] == 3 and got["violations"] == []
+    rv = await client.post(f"/review/{body['search_id']}", json={"action": "approve", "selections": {"0": q[0]["offer_id"]}},
+                           headers=ALICE)
+    [link] = rv.json()["order_links"]
+    assert link["url"] is None and "acme_quote.pdf" in link["source"]
+    csv_text = (await client.get(f"/search/{body['search_id']}/export?format=csv", headers=ALICE)).content.decode("utf-8-sig")
+    assert "quote file 'acme_quote.pdf' row 4" in csv_text and "Quote-file lines: order with that supplier" in csv_text
+
+    bad = [("file", ("bom.csv", bom, "text/csv")), ("quotes", ("q.docx", b"x", "application/octet-stream"))]
+    r = await client.post("/search/bom", files=bad, headers=ALICE)
+    assert r.status_code == 422 and "q.docx" in r.text
