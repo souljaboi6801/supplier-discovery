@@ -33,8 +33,10 @@ COMPAT_WORDS = re.compile(
     r"plug[\s-]?compatible|interchangeable|identical)\b", re.IGNORECASE)
 
 # A citation cannot show that something is missing (and the excerpts are only a few chunks): code lists unknowns.
-ABSENCE = re.compile(r"\bnot\s+(?:been\s+)?(?:found|given|provided|listed|specified|stated|available|shown|"
-                     r"mentioned|included)\b|\bno\s+(?:data|information|value)\b|\bunknown\b", re.IGNORECASE)
+ABSENCE = re.compile(r"\bnot\s+(?:been\s+)?(?:fully\s+|explicitly\s+|clearly\s+|directly\s+)?(?:found|given|"
+                     r"provided|listed|specified|stated|available|shown|mentioned|included)\b|"
+                     r"\bno\s+(?:data|information|value)\b|\bunknown\b|\bonly\s+(?:listed|given|shown|stated)\s+for\b",
+                     re.IGNORECASE)
 
 VERDICT_TEXT = {
     "drop_in": "passes every must-match check with proven datasheet values (pin functions still to be checked)",
@@ -131,7 +133,72 @@ def _number_and_unit_on_line(q: tuple[float, str], line: str) -> bool:
     return re.search(rf"(?<![A-Za-z])(?:{pat})(?![A-Za-z])", line.replace("μ", "µ")) is not None
 
 
-def check_point(p: Point, shown: dict[int, dict[str, Any]], verdict: str) -> CheckedPoint | str:
+# unit -> (base unit, factor): compare '800 mA' with a proven 0.8 A
+_BASE = {"A": ("A", 1.0), "mA": ("A", 1e-3), "µA": ("A", 1e-6), "V": ("V", 1.0), "mV": ("V", 1e-3), "µV": ("V", 1e-6),
+         "MHz": ("Hz", 1e6), "kHz": ("Hz", 1e3), "Hz": ("Hz", 1.0), "KB": ("KB", 1.0), "MB": ("KB", 1024.0),
+         "°C": ("°C", 1.0), "kbps": ("bps", 1e3), "Mbps": ("bps", 1e6), "µF": ("F", 1e-6), "nF": ("F", 1e-9),
+         "mW": ("W", 1e-3), "W": ("W", 1.0), "ns": ("s", 1e-9), "dB": ("dB", 1.0), "%": ("%", 1.0)}
+BOTH = re.compile(r"\b(both|same|each|either|identical|equal)\b", re.IGNORECASE)
+
+
+def _base(num: float, unit: str) -> tuple[str, float] | None:
+    b = _BASE.get(unit.replace("u", "µ") if unit.startswith("u") else unit)
+    return (b[0], num * b[1]) if b else None
+
+
+def _proven(spec: PartSpec) -> dict[str, list[float]]:
+    out: dict[str, list[float]] = {}
+    for v in spec.values.values():
+        if v.value is None or v.variant_ok is False:
+            continue
+        b = _base(float(v.value), v.unit)
+        if b:
+            out.setdefault(b[0], []).append(b[1])
+    return out
+
+
+def _mentions(text: str, mpn: str) -> bool:
+    return re.search(rf"(?<![A-Z0-9]){re.escape(mpn)}(?![A-Z0-9])", text, re.IGNORECASE) is not None
+
+
+def about(text: str, specs: dict[str, PartSpec], target: str, candidate: str) -> tuple[list[str], bool]:
+    """Which parts a point talks about, and whether it claims ALL of them (both / same)."""
+    named = [m for m in (target, candidate) if m in specs and _mentions(text, m)]
+    if re.search(r"\btarget\b", text, re.IGNORECASE) and target not in named:
+        named.append(target)
+    if re.search(r"\bcandidate\b", text, re.IGNORECASE) and candidate not in named:
+        named.append(candidate)
+    if BOTH.search(text):
+        return [m for m in (target, candidate) if m in specs], True
+    if len(named) == 1:
+        return named, True
+    return [m for m in (target, candidate) if m in specs], False  # unattributed or both named: any part may hold it
+
+
+def spec_conflict(text: str, specs: dict[str, PartSpec], target: str, candidate: str) -> str | None:
+    """A quantity in the point must equal a proven value of the part(s) it is about, when that part has proven
+    values in that unit. Catches 'Both have 64 KB Flash' when one part has 128 KB, even though 64 is printed on the
+    cited page. Unknown units and parts without proven values in that unit are not judged here."""
+    parts, all_of = about(text, specs, target, candidate)
+    proven = {m: _proven(specs[m]) for m in parts}
+    for num, unit in quantities(text):
+        b = _base(num, unit)
+        if b is None:
+            continue
+        judged = [m for m in parts if b[0] in proven[m]]
+        if not judged:
+            continue
+        holds = [m for m in judged if any(abs(b[1] - x) <= 1e-6 * max(1.0, abs(x)) for x in proven[m][b[0]])]
+        if all_of and len(holds) < len(judged):
+            miss = next(m for m in judged if m not in holds)
+            return f"'{num:g} {unit}' is not a proven value of {miss}"
+        if not all_of and not holds:
+            return f"'{num:g} {unit}' is not a proven value of either part"
+    return None
+
+
+def check_point(p: Point, shown: dict[int, dict[str, Any]], verdict: str,
+                specs: dict[str, PartSpec] | None = None, target: str = "", candidate: str = "") -> CheckedPoint | str:
     text = " ".join((p.text or "").split())
     if not text:
         return "empty"
@@ -151,6 +218,15 @@ def check_point(p: Point, shown: dict[int, dict[str, Any]], verdict: str) -> Che
     for q in quantities(text):  # '2 A' must be printed as 2 A, not just a '2' somewhere ('pin 2')
         if q not in with_units and not any(_number_and_unit_on_line(q, ln) for ln in lines):
             return f"'{q[0]:g} {q[1]}' is not printed with that unit in the cited excerpts"
+    if specs:
+        parts, all_of = about(text, specs, target, candidate)
+        cited_parts = {ch["mpn"] for ch in cited}
+        if all_of and len(parts) > 1 and not set(parts) <= cited_parts:
+            missing = ", ".join(m for m in parts if m not in cited_parts)
+            return f"claims something about both parts but cites nothing from {missing}"
+        conflict = spec_conflict(text, specs, target, candidate)
+        if conflict:
+            return conflict
     return CheckedPoint(text, [Citation(ch["mpn"], int(ch["page"]), int(ch["id"])) for ch in cited])
 
 
@@ -232,7 +308,8 @@ async def explain(c: Comparison, target: PartSpec, cand: PartSpec, store: Any, e
             log.append(f"[{step.mpn}: {step.query}]\n" + ("\n".join(_excerpt(h) for h in hits) or "(nothing found)"))
             continue
         for p in step.points or []:
-            res = check_point(p, shown, c.verdict)
+            res = check_point(p, shown, c.verdict, {target.mpn: target, cand.mpn: cand}, c.target_mpn,
+                              c.candidate_mpn)
             if isinstance(res, str):
                 out.dropped.append((p.text, res))
             else:

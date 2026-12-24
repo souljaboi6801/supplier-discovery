@@ -120,3 +120,34 @@ def test_bit_rate_spellings_match():
     from supplier_agent.rag.explain import quantities
     assert quantities("Operates up to 120 kbit/s") == quantities("120 kbps") == [(120, "kbps")]
     assert quantities("Supports 1 Mb/s operation") == [(1, "Mbps")]
+
+
+def test_both_claims_must_match_each_parts_proven_values():
+    from supplier_agent.rag.explain import spec_conflict
+    t = PartSpec(mpn="C8T6", category="mcu", values={
+        "flash_kb": v("flash_kb", 64, "KB"), "ram_kb": v("ram_kb", 20, "KB"),
+        "temp_min_c": v("temp_min_c", -40, "°C"), "temp_max_c": v("temp_max_c", 85, "°C")})
+    c = PartSpec(mpn="CBT6", category="mcu", values={
+        "flash_kb": v("flash_kb", 128, "KB"), "ram_kb": v("ram_kb", 20, "KB"),
+        "temp_min_c": v("temp_min_c", -40, "°C"), "temp_max_c": v("temp_max_c", 105, "°C"),
+        "iout": v("iout", 0.8, "A")})
+    specs = {"C8T6": t, "CBT6": c}
+    assert "not a proven value of CBT6" in spec_conflict("Both have 64 KB Flash.", specs, "C8T6", "CBT6")
+    assert "not a proven value of C8T6" in spec_conflict("Both cover -40 °C to 105 °C.", specs, "C8T6", "CBT6")
+    assert spec_conflict("Both include 20 KB of SRAM.", specs, "C8T6", "CBT6") is None
+    assert spec_conflict("C8T6 has 64 KB of Flash, CBT6 has 128 KB.", specs, "C8T6", "CBT6") is None
+    assert "not a proven value of CBT6" in spec_conflict("CBT6 has 64 KB of Flash.", specs, "C8T6", "CBT6")
+    assert spec_conflict("The candidate delivers 800 mA.", specs, "C8T6", "CBT6") is None  # 800 mA == 0.8 A
+    assert spec_conflict("Both run at 72 MHz.", specs, "C8T6", "CBT6") is None  # no proven MHz: not judged here
+
+
+def test_both_claim_must_cite_both_parts_and_more_absence_wording():
+    t, c = ldo("T33", 3.3, -40, 10), ldo("C33", 3.3, -40, 20)
+    specs = {"T33": t, "C33": c}
+    one_sided = check_point(Point(text="Both have a 3.3 V output.", cite=[20]), SHOWN, "drop_in", specs, "T33", "C33")
+    assert "cites nothing from T33" in one_sided
+    shown = {**SHOWN, 10: {"id": 10, "mpn": "T33", "page": 3, "content": "Output voltage 3.3 V"}}
+    ok = check_point(Point(text="Both have a 3.3 V output.", cite=[20, 10]), shown, "drop_in", specs, "T33", "C33")
+    assert not isinstance(ok, str)
+    for txt in ["Temperature ranges are not fully specified for either part.", "The package is only listed for T33."]:
+        assert "missing" in check_point(Point(text=txt, cite=[20]), SHOWN, "similar")

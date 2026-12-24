@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import Annotated, Literal, TypedDict
 
 from supplier_agent.models import (
+    AlternativeOption,
     FetchResult,
     ItemResult,
     ReviewDecision,
@@ -26,6 +27,8 @@ class AgentState(TypedDict, total=False):
     fx_rates: dict[str, Decimal]
     results: list[ItemResult]
     violations: list[str]  # output guardrail: offers removed because a number did not trace
+    alternatives: list[AlternativeOption]  # for items with no eligible offer (accepting one needs approval)
+    alt_notes: list[str]  # why an item got no alternatives (not supported, no datasheet, ...)
     review: ReviewDecision | None
     selected: list[SelectedOffer]
     status: Status

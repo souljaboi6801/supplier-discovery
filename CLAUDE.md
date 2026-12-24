@@ -62,6 +62,7 @@ supplier-discovery/
 - Tests: `uv run pytest` (offline, recorded fixtures) · `uv run pytest -m live` (real APIs, Supabase, Groq)
 - Setup checks: `uv run python scripts/check_setup.py` · migrations: `uv run python scripts/migrate.py`
 - One search from the CLI: `uv run python scripts/search.py "need 100 STM32F103C8T6 by 2027-01-31"`, then `--approve <thread_id> [--pick 0=OFFER_ID]` or `--reject <thread_id>`
+- Items no supplier can deliver get checked alternatives in the same run (P6 graph branch; never pre-selected): pick one with `--approve <id> --pick 0=alt:MPN:digikey:...`; skip with `--no-alternatives`
 - BOM: `uv run python scripts/search.py --bom evals/datasets/bom_20.csv --deadline 2027-01-31`, then `--approve <thread_id> --export order.xlsx` (export only after approval; `--duty-pct 10` adds your own landed-cost estimate)
 - Search eval (30 parts, real APIs): `uv run python evals/run_search_eval.py --label "what changed"` (adds a row to `docs/EVALS.md`)
 - Same eval as a LangSmith experiment (compare runs in LangSmith): `uv run python evals/langsmith_search.py --label "what changed"`
@@ -78,6 +79,9 @@ supplier-discovery/
 - Windows: async Postgres (checkpointer) needs `asyncio.run(..., loop_factory=asyncio.SelectorEventLoop)`
 - API: `uv run uvicorn supplier_agent.api.main:app --loop asyncio:SelectorEventLoop` (add `--reload` while developing; docs at `/docs`)
 - UI: `uv run streamlit run app/Home.py`
+
+## Manual checks
+Hand checks are queued in `docs/MANUAL_QUEUE.md` for Nitesh to do at the end; keep building, add new items there.
 
 ## Definition of done (every phase)
 - Code + tests pass

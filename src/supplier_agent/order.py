@@ -30,6 +30,8 @@ from supplier_agent.terms import (
 class OrderLine(BaseModel):
     item_index: int
     mpn: str
+    alternative_for: str | None = None  # the BOM part this accepted alternative replaces
+    alternative_verdict: str | None = None  # drop_in / similar (code verdict at acceptance)
     manufacturer: str | None
     requested_qty: int
     order_qty: int
@@ -88,6 +90,8 @@ def _line(s: SelectedOffer) -> OrderLine:
     return OrderLine(
         item_index=s.item_index,
         mpn=r.mpn,
+        alternative_for=s.alternative_for,
+        alternative_verdict=s.verdict,
         manufacturer=r.manufacturer,
         requested_qty=o.requested_qty,
         order_qty=o.order_qty,
@@ -184,6 +188,7 @@ LINE_COLUMNS = [
     ("Stock", "stock_qty"),
     ("Product page (order here)", "product_url"), ("Source", "source_name"), ("Source tier", "source_tier"),
     ("Fetched at (UTC)", "fetched_at"),
+    ("Alternative for", "alternative_for"), ("Alt. verdict", "alternative_verdict"),
 ]
 ORDER_COLUMNS = ["Distributor", "Lines", "Subtotal INR (excl. GST)", "Delivery charge INR", "Delivery charge rule",
                  "Total INR", "Price basis", "Import duty", "Latest arrival"]  # latest, or "not before <date>" if unknown
@@ -232,6 +237,11 @@ def notes(summary: OrderSummary, search_id: str) -> list[str]:
         LIST_PRICE_NOTE,
         f"'{IMPORT_DUTY_BADGE}': the buyer pays import duty on top. Landed cost (if shown) is only your own estimate.",
     ]
+    alts = [ln for o in summary.orders for ln in o.lines if ln.alternative_for]
+    if alts:
+        out.append("Alternative parts accepted by you: " + "; ".join(
+            f"line {ln.item_index + 1} {ln.mpn} for {ln.alternative_for} ({ln.alternative_verdict})" for ln in alts)
+            + ". Pin functions were not checked; check the pinout before ordering.")
     if "mouser" in used:
         out.append("Data from Mouser Electronics (mouser.in).")
     for s in sorted(used):

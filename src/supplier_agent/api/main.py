@@ -27,8 +27,9 @@ from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from supplier_agent.api.auth import current_user_id
 from supplier_agent.api.runtime import Runtime, TooManySearchesError
-from supplier_agent.graph.nodes.review import decision_errors
+from supplier_agent.graph.nodes.review import VERDICT_LABEL, decision_errors
 from supplier_agent.models import (
+    AlternativeOption,
     ItemResult,
     ReviewDecision,
     SearchRequest,
@@ -58,6 +59,18 @@ class SearchOut(BaseModel):
     status: str
 
 
+def public_alternatives(alts: list[AlternativeOption]) -> list[dict[str, Any]]:
+    """Alternatives without order links (rule 4), with the verdict label that says what 'similar' means."""
+    out = []
+    for a in alts:
+        d = a.model_dump(mode="json")
+        d["verdict_label"] = VERDICT_LABEL[a.candidate.verdict]
+        for o in d["result"]["offers"]:
+            o["record"]["product_url"] = None
+        out.append(d)
+    return out
+
+
 def public_results(results: list[ItemResult]) -> list[dict[str, Any]]:
     """Results without order links: those appear only after approval (rule 4)."""
     out = []
@@ -74,6 +87,8 @@ def order_links(selected: list[SelectedOffer]) -> list[dict[str, Any]]:
         {
             "item_index": s.item_index,
             "mpn": s.offer.record.mpn,
+            "alternative_for": s.alternative_for,
+            "alternative_verdict": s.verdict,
             "supplier": s.offer.record.supplier_name,
             "supplier_part_number": s.offer.record.supplier_part_number,
             "order_qty": s.offer.order_qty,
@@ -110,6 +125,7 @@ async def default_runtime() -> AsyncIterator[Runtime]:
     from supplier_agent.graph import build_graph
     from supplier_agent.graph.checkpoint import postgres_pool_checkpointer
     from supplier_agent.llm import LLMGateway
+    from supplier_agent.rag.finder import rag_finder
     from supplier_agent.sources.digikey import DigiKeyClient
     from supplier_agent.sources.element14 import Element14Client
     from supplier_agent.sources.mouser import MouserClient
@@ -123,8 +139,8 @@ async def default_runtime() -> AsyncIterator[Runtime]:
     }
     fx = FxRates(cache)
     try:
-        async with postgres_pool_checkpointer() as saver:
-            graph = build_graph(providers, fx, llm=LLMGateway(), checkpointer=saver)
+        async with postgres_pool_checkpointer() as saver, rag_finder(providers["digikey"]) as finder:
+            graph = build_graph(providers, fx, llm=LLMGateway(), checkpointer=saver, alternatives=finder)
             runtime = Runtime(graph, SupabaseSearchRepo())
             try:
                 yield runtime
@@ -225,6 +241,8 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
             "violations": values.get("violations", []),
             "deadline": values["request"].deadline if values.get("request") else None,
             "results": public_results(values.get("results", [])),
+            "alternatives": public_alternatives(values.get("alternatives", [])),
+            "alt_notes": values.get("alt_notes", []),
             "order_links": order_links(selected),
             "order_summary": summary_json(values.get("results", []), selected) if approved else None,
             "price_note": LIST_PRICE_NOTE,
@@ -238,7 +256,7 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
         values, nxt = await runtime.state(search_id)
         if row["status"] != "awaiting_review" or nxt != ("human_review",):
             raise HTTPException(status.HTTP_409_CONFLICT, f"search is '{row['status']}', not awaiting review")
-        errors = decision_errors(values.get("results", []), decision)
+        errors = decision_errors(values.get("results", []), decision, values.get("alternatives", []))
         if errors:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, errors)
         try:
