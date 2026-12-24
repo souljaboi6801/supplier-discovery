@@ -3,6 +3,7 @@
     input_guardrail -> parse_request
       -> fetch (Send: one per item x provider, in parallel)
       -> merge_and_normalise (FX rates) -> rank -> output_guardrail
+      -> alternatives (only items with no eligible offer, and only if a finder is given)
       -> human_review (interrupt: approve / reject) -> END
 
 Dependencies (provider clients, LLM, FX) are passed in, so tests use fakes.
@@ -20,6 +21,11 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send, interrupt
 
 from supplier_agent.fx import FxRates
+from supplier_agent.graph.nodes.alternatives import (
+    AlternativeFinder,
+    find_alternatives_for,
+    needs_alternatives,
+)
 from supplier_agent.graph.nodes.parse import StructuredLLM, parse_free_text
 from supplier_agent.graph.nodes.review import apply_decision, review_payload
 from supplier_agent.graph.state import AgentState, FetchTask
@@ -50,6 +56,7 @@ def build_graph(
     checkpointer: Any = None,
     today: Callable[[], date] = date.today,
     human_review: bool = True,
+    alternatives: AlternativeFinder | None = None,
 ):
     async def input_guardrail(state: AgentState) -> dict:
         if state.get("request") is not None:
@@ -124,12 +131,29 @@ def build_graph(
         )
         return {"results": results, "violations": violations, "status": "awaiting_review"}
 
+    async def find_alts(state: AgentState) -> dict:
+        request = state["request"]
+        assert request is not None and alternatives is not None
+        out = await find_alternatives_for(request, state["results"], alternatives, providers, fx,
+                                          state.get("fx_rates", {}), today, _dedupe, _with_ids)
+        return {"alternatives": out["alternatives"], "alt_notes": out["alt_notes"], "fx_rates": out["fx_rates"],
+                "violations": [*state.get("violations", []), *out["alt_violations"]]}
+
+    after_guard = "human_review" if human_review else END
+
+    def route_alternatives(state: AgentState):
+        if alternatives is not None and needs_alternatives(state.get("results", [])):
+            return "alternatives"
+        return after_guard
+
     async def review(state: AgentState) -> dict:
-        answer = interrupt(review_payload(state["results"], state.get("parse_notes", [])))
+        alts = state.get("alternatives", [])
+        answer = interrupt(review_payload(state["results"], state.get("parse_notes", []), alts,
+                                          state.get("alt_notes", [])))
         decision = ReviewDecision.model_validate(answer)
         return {
             "review": decision,
-            "selected": apply_decision(state["results"], decision),
+            "selected": apply_decision(state["results"], decision, alts),
             "status": "approved" if decision.action == "approve" else "rejected",
         }
 
@@ -146,12 +170,15 @@ def build_graph(
     g.add_edge("fetch", "merge_and_normalise")
     g.add_edge("merge_and_normalise", "rank")
     g.add_edge("rank", "output_guardrail")
+    if alternatives is not None:
+        g.add_node("alternatives", find_alts)
+        g.add_conditional_edges("output_guardrail", route_alternatives, ["alternatives", after_guard])
+        g.add_edge("alternatives", after_guard)
+    else:
+        g.add_edge("output_guardrail", after_guard)
     if human_review:
         g.add_node("human_review", review)
-        g.add_edge("output_guardrail", "human_review")
         g.add_edge("human_review", END)
-    else:
-        g.add_edge("output_guardrail", END)
     return g.compile(checkpointer=checkpointer)
 
 

@@ -209,3 +209,41 @@ async def test_bom_upload_rejects_bad_files(api):
     assert (await upload(client, runtime, name="bom.exe")).status_code == 422
     assert (await upload(client, runtime, import_duty_pct="500")).status_code == 422
     assert (await upload(client, runtime, headers={})).status_code == 401
+
+
+async def test_alternative_shown_without_links_and_accepted_only_by_pick():
+    from supplier_agent.graph.nodes.alternatives import FoundAlternatives
+    from tests.test_graph_alternatives import FakeFinder, cand
+
+    repo = InMemorySearchRepo()
+    finder = FakeFinder(FoundAlternatives(candidates=[cand("NE555P", "similar", manufacturer="Texas Instruments")]))
+    graph = build_graph(providers(), StaticFx(), checkpointer=InMemorySaver(serde=make_serde()), today=lambda: TODAY,
+                        alternatives=finder)
+    runtime = Runtime(graph, repo, max_active_per_user=2)
+
+    @asynccontextmanager
+    async def factory():
+        yield runtime
+
+    app = create_app(factory)
+    app.dependency_overrides[current_user_id] = fake_user
+    body = {"request": {"items": [{"mpn": "GONE123", "qty": 10}], "deadline": "2027-01-31"}}
+    async with (
+        app.router.lifespan_context(app),
+        httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
+    ):
+        sid = await start(client, runtime, body)
+        got = (await client.get(f"/search/{sid}", headers=ALICE)).json()
+        [alt] = got["alternatives"]
+        assert alt["candidate"]["mpn"] == "NE555P" and "NOT drop-in" in alt["verdict_label"]
+        offers = [o for o in alt["result"]["offers"] if o["eligible"]]
+        assert offers and all(o["record"]["product_url"] is None for o in offers)  # no links before approval
+        pick = offers[0]["offer_id"]
+        r = await client.post(f"/review/{sid}", json={"action": "approve", "selections": {"0": pick}},
+                              headers=ALICE)
+        assert r.status_code == 200, r.text
+        [link] = r.json()["order_links"]
+        assert link["mpn"] == "NE555P" and link["alternative_for"] == "GONE123"
+        assert link["alternative_verdict"] == "similar" and link["url"].startswith("https://")
+        xlsx = await client.get(f"/search/{sid}/export?format=csv", headers=ALICE)
+        assert xlsx.status_code == 200 and "NE555P for GONE123 (similar)" in xlsx.text

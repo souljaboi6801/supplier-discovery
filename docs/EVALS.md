@@ -158,6 +158,12 @@ and flash; GD32 p.9 suffix column). **Checked by: Claude** against the printed t
 cited chunks: citation support 22/23 (96%), 1 weak (true, but cited from a truth-table row). Code refused 2 true points
 (unit only in a column header; "kbit/s" spelling, now accepted). Review list `evals/results/explain_20261223-230537.md`.
 
+2026-12-24: explanation checks tightened after the live graph run showed two false "both" points whose numbers were
+printed on the cited page but belonged to another part grade: numbers must now equal each named part's proven spec
+values, and both-parts claims must cite both datasheets. Re-run on 7 pairs: 24 kept, **checked by Claude** 24/24
+supported; review list `evals/results/explain_20261224-210309.md`. Hand checks for Nitesh are queued in
+`docs/MANUAL_QUEUE.md`.
+
 ## Results table (fill in)
 
 | Date | Change | Part match | Invented values | Alt in top 3 | Notes |
@@ -173,3 +179,4 @@ cited chunks: citation support 22/23 (96%), 1 weak (true, but cited from a truth
 | 2026-12-23 | family-wide values shared across identical PDFs; 4 new STM32F103 candidates in pool | — | 0 wrong compatible | 15/15 | alternatives eval; ranked 1st 12/15; cases with > 3 candidates: top 3 9/9, 1st 7/9; report `evals/results/alternatives_20261223-225646.md` |
 | 2026-12-23 | pool +4 STM32F103 parts from discovery; a01/a02 known lists extended | — | 0 wrong compatible | 15/15 | alternatives eval; ranked 1st 14/15; cases with > 3 candidates: top 3 9/9, 1st 9/9; report `evals/results/alternatives_20261223-225857.md` |
 | 2026-12-23 | P6 cited explanations (6 pairs) | — | 0 (numbers checked in cited text) | — | citation support 22/23 = 96% (target ≥ 90%), Claude hand check; 2 true points refused; LLM $0.022; report `evals/results/explain_20261223-230537.md` |
+| 2026-12-24 | explanations: numbers vs each part's proven values; both-parts claims cite both | — | 0 | — | citation support 24/24 (Claude hand check); 2 false 'both' claims from the live run now refused; report `evals/results/explain_20261224-210309.md` |

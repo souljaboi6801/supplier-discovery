@@ -1,0 +1,14 @@
+# Manual check queue (for Nitesh, at the end)
+
+Nitesh does all hand checks after the project is built. Claude adds every manual item here and keeps building.
+Mark each line done with the date and "checked by Nitesh"; where a file has a `checked_by` field or column, set it.
+
+| # | Added | What to check | Where | How to mark |
+|---|---|---|---|---|
+| 1 | 2026-12-23 | Verify 5 alternatives-eval targets (known alternatives, must-not parts) against the datasheets | `evals/datasets/alternatives_15.jsonl` | set `"checked_by": "Nitesh"` on those 5 rows; re-run `evals/run_alternatives_eval.py` (it counts rows per checker) |
+| 2 | 2026-12-23 | Spec extraction batch 3: sample the 92 values (page + quote vs PDF) | `docs/EVALS.md` "batch 3"; review list `evals/results/specs_*.md` | add "checked by Nitesh: n/n" to the batch-3 note |
+| 3 | 2026-12-23 | SRAM read from device tables, 11 STM32/GD32 parts (ST p.10/11, GD32 p.9) | `docs/EVALS.md` SRAM note | add "checked by Nitesh" |
+| 4 | 2026-12-23 | STM32F101/F102: decoded part-number values (flash, pins, package, temperature) vs their own ordering-scheme pages (Claude did not compare these against the pages directly) | `scripts/decode_part_numbers.py --mpn STM32F101C8T6` (dry run) | note result in `docs/EVALS.md` |
+| 5 | 2026-12-23 | Cited explanations, run 1: does each cited page support its point? | `evals/results/explain_20261223-230537.md` (fill the "supported?" column) | Claude: 22/23 supported |
+| 6 | 2026-12-24 | Cited explanations, run 2 (after the both-parts / proven-value checks) | `evals/results/explain_20261224-210309.md` | Claude: 24/24 supported |
+| 7 | 2026-12-24 | Graph alternatives branch, live: run for 200000 STM32F103C8T6 shows C8T7 / C8T7TR / CBT6 as drop-in with cited points; confirm the verdicts and that no offer is pre-selected | `uv run python scripts/search.py --resume 1dcdc36a-5c4a-44ba-8e38-5b6e9474526d` | note in `docs/EVALS.md` |

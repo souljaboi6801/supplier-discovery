@@ -7,6 +7,10 @@
     uv run python scripts/search.py --bom my_bom.csv --deadline 2027-01-31     # CSV or .xlsx
     uv run python scripts/search.py --approve <thread_id> --export order.xlsx    # export only after approval
     uv run python scripts/search.py --resume <thread_id> --export order.csv      # re-export an approved run
+    uv run python scripts/search.py "need 10 X by ..." --no-alternatives        # skip the alternatives branch
+
+Items no supplier can deliver get checked alternative parts (P6): shown with their code verdict; one is used only
+if you pick its offer: --pick 1=alt:MPN:digikey:...
 
 Uses the real providers, Groq for parsing, and the Supabase Postgres checkpointer.
 """
@@ -28,9 +32,14 @@ from supplier_agent.db import SupabaseApiCache
 from supplier_agent.fx import FxRates
 from supplier_agent.graph import build_graph
 from supplier_agent.graph.checkpoint import postgres_checkpointer
-from supplier_agent.graph.nodes.review import decision_errors
+from supplier_agent.graph.nodes.review import VERDICT_LABEL, decision_errors
 from supplier_agent.llm import LLMGateway
-from supplier_agent.models import ItemResult, ReviewDecision, SearchRequest
+from supplier_agent.models import (
+    AlternativeOption,
+    ItemResult,
+    ReviewDecision,
+    SearchRequest,
+)
 from supplier_agent.order import (
     OrderSummary,
     build_summary,
@@ -38,6 +47,7 @@ from supplier_agent.order import (
     to_csv,
     to_xlsx,
 )
+from supplier_agent.rag.finder import rag_finder
 from supplier_agent.sources.digikey import DigiKeyClient
 from supplier_agent.sources.element14 import Element14Client
 from supplier_agent.sources.files import BomError, parse_bom
@@ -68,6 +78,30 @@ def show(results: list[ItemResult], notes: list[str]) -> None:
             print(f"       {terms}" + (f" | {'; '.join(o.reasons)}" if o.reasons else ""))
 
 
+def show_alternatives(alts: list[AlternativeOption], notes: list[str]) -> None:
+    if not (alts or notes):
+        return
+    print("\nAlternatives for items no supplier can deliver (used only if you --pick one of their offers):")
+    for n in notes:
+        print(f"  note: {n}")
+    for a in alts:
+        c = a.candidate
+        print(f"\n  line {a.item_index + 1} {a.for_mpn} -> {c.mpn} ({c.manufacturer or '?'}): {VERDICT_LABEL[c.verdict]}")
+        print(f"     {c.headline}")
+        for d in c.differences[:4]:
+            print(f"     - {d}")
+        for p in c.explanation:
+            print(f"     * {p}")
+        best = a.best
+        if best is None:
+            print("     no eligible offer for this alternative either")
+        for o in a.result.offers:
+            if o.eligible:
+                r = o.record
+                print(f"     #{o.rank} {r.supplier_name[:24]:<24} INR {r.total_inr_at_qty:>11,.2f}  stock {r.stock_qty!s:>6}"
+                      f"  [{o.offer_id}]")
+
+
 def show_summary(summary: OrderSummary) -> None:
     print("\nOrder summary (one order per distributor; order on their own sites)")
     for o in summary.orders:
@@ -92,6 +126,7 @@ def export(summary: OrderSummary, thread: str, path: str) -> None:
 
 
 async def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # datasheet text has non-ASCII (Windows console)
     ap = argparse.ArgumentParser()
     ap.add_argument("query", nargs="?")
     ap.add_argument("--resume")
@@ -101,6 +136,7 @@ async def main() -> None:
     ap.add_argument("--bom", help="BOM file (.csv or .xlsx) with MPN and Qty columns")
     ap.add_argument("--deadline", type=date.fromisoformat, help="YYYY-MM-DD (with --bom)")
     ap.add_argument("--export", help="write the approved order to .csv or .xlsx")
+    ap.add_argument("--no-alternatives", action="store_true", help="skip the alternatives branch (faster, no LLM)")
     ap.add_argument("--duty-pct", type=float, help="your own import duty estimate in %% (adds an estimate column)")
     args = ap.parse_args()
     if not (args.query or args.bom or args.resume or args.approve or args.reject):
@@ -127,8 +163,9 @@ async def main() -> None:
     }
     fx = FxRates(cache)
     try:
-        async with postgres_checkpointer() as saver:
-            graph = build_graph(providers, fx, llm=LLMGateway(), checkpointer=saver)
+        async with postgres_checkpointer() as saver, rag_finder(providers["digikey"]) as finder:
+            graph = build_graph(providers, fx, llm=LLMGateway(), checkpointer=saver,
+                                alternatives=None if args.no_alternatives else finder)
             thread = args.resume or args.approve or args.reject or str(uuid.uuid4())
             config = {"configurable": {"thread_id": thread}}
             if args.approve or args.reject:
@@ -137,13 +174,15 @@ async def main() -> None:
                     sys.exit(f"run {thread} is not waiting for review (status: {snap.values.get('status')})")
                 picks = {int(k): v for k, v in (p.split("=", 1) for p in args.pick)}
                 decision = ReviewDecision(action="approve" if args.approve else "reject", selections=picks)
-                errors = decision_errors(snap.values["results"], decision)
+                errors = decision_errors(snap.values["results"], decision, snap.values.get("alternatives", []))
                 if errors:
                     sys.exit("; ".join(errors))
                 values = await graph.ainvoke(Command(resume=decision.model_dump(mode="json")), config)
                 print(f"Run {thread}: {values['status']}")
                 for sel in values.get("selected", []):
                     r = sel.offer.record
+                    if sel.alternative_for:
+                        print(f"  ALTERNATIVE accepted for {sel.alternative_for} ({sel.verdict}); check the pinout")
                     print(f"  {r.mpn} x {sel.offer.order_qty} from {r.supplier_name}: INR {r.total_inr_at_qty:,.2f} "
                           f"({sel.offer.price_basis}); delivery {sel.offer.delivery_label or 'not stated'}")
                     print(f"    order here: {r.product_url}")
@@ -174,6 +213,7 @@ async def main() -> None:
                 if values.get("status") == "awaiting_review":
                     print(f"  approve: uv run python scripts/search.py --approve {thread} [--pick 0=OFFER_ID]")
             show(values.get("results", []), values.get("parse_notes", []))
+            show_alternatives(values.get("alternatives", []), values.get("alt_notes", []))
     finally:
         for p in providers.values():
             await p.aclose()

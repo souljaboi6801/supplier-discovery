@@ -130,3 +130,35 @@ class SelectedOffer(BaseModel):
     item_index: int
     item: RequestItem
     offer: RankedOffer
+    alternative_for: str | None = None  # set when the user accepted an alternative part for item.mpn
+    verdict: str | None = None  # the alternative's code verdict (drop_in / similar) at acceptance
+
+
+# ---------------------------------------------------------------- alternatives (P6)
+
+
+class AltCandidate(BaseModel):
+    """One checked alternative part. Verdict, score and differences come from compare_specs (code), never the LLM."""
+
+    mpn: str
+    manufacturer: str | None = None
+    verdict: Literal["drop_in", "similar"]  # not_compatible parts are never offered
+    score: float
+    downgraded: bool = False
+    headline: str = ""  # written by code from the verdict
+    differences: list[str] = []
+    not_proven: list[str] = []  # includes "pin functions not checked" (always)
+    explanation: list[str] = []  # code-checked points, each ending with its citations "[MPN p.N]"
+
+
+class AlternativeOption(BaseModel):
+    """An alternative for an item no supplier can deliver: the checked part plus its live offers."""
+
+    item_index: int
+    for_mpn: str
+    candidate: AltCandidate
+    result: ItemResult  # offers for the candidate at the item's qty and deadline; offer ids start with "alt:"
+
+    @property
+    def best(self) -> RankedOffer | None:
+        return self.result.best

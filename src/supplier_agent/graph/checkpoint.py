@@ -32,6 +32,8 @@ STATE_TYPES = [
     models.ItemResult,
     models.ReviewDecision,
     models.SelectedOffer,
+    models.AltCandidate,
+    models.AlternativeOption,
 ]
 
 
