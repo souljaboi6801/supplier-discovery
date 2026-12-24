@@ -151,7 +151,7 @@ async def default_runtime() -> AsyncIterator[Runtime]:
         ):
             graph = build_graph(providers, fx, llm=LLMGateway(), checkpointer=saver, alternatives=finder,
                                 research=researcher)
-            runtime = Runtime(graph, SupabaseSearchRepo())
+            runtime = Runtime(graph, SupabaseSearchRepo(), max_daily_per_user=get_settings().daily_searches_per_user)
             try:
                 yield runtime
             finally:
@@ -255,6 +255,14 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
         name = f"order-{search_id[:8]}.{format}"
         return Response(body, media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
+    @app.get("/searches")
+    async def list_searches(user_id: str = Depends(current_user_id), runtime: Runtime = Depends(rt)):
+        rows = await runtime.repo.list_for_user(user_id, 20)
+        return [{"search_id": r["id"], "status": r["status"], "created_at": r.get("created_at"),
+                 "items": [i.get("mpn") for i in ((r.get("request") or {}).get("request") or {}).get("items", [])][:5],
+                 "query": (r.get("request") or {}).get("query"), "bom_file": (r.get("request") or {}).get("bom_file")}
+                for r in rows]
+
     @app.get("/search/{search_id}")
     async def get_search(search_id: str, user_id: str = Depends(current_user_id), runtime: Runtime = Depends(rt)):
         row = await owned(search_id, user_id, runtime)
@@ -265,6 +273,7 @@ def create_app(runtime_factory: RuntimeFactory = default_runtime) -> FastAPI:
             "search_id": search_id,
             "status": row["status"],
             "awaiting_review": nxt == ("human_review",),
+            "progress": [e.get("message") or e.get("step") for e in await runtime.repo.get_events(search_id, 30)],
             "notes": values.get("parse_notes", []),
             "violations": values.get("violations", []),
             "deadline": values["request"].deadline if values.get("request") else None,

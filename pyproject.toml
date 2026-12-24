@@ -40,6 +40,9 @@ dev = [
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.7",
 ]
+ui = [
+    "streamlit>=1.69.0",
+]
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/*" = ["BLE001"]  # smoke checks report any failure as FAIL

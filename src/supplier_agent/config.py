@@ -45,6 +45,7 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr | None = None
     google_api_key: SecretStr | None = None
     daily_llm_budget_usd: float = 1.0
+    daily_searches_per_user: int = 30  # public demo: protects distributor quotas (0 = no limit)
 
     # LangSmith
     langsmith_api_key: SecretStr | None = None
