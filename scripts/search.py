@@ -8,6 +8,7 @@
     uv run python scripts/search.py --approve <thread_id> --export order.xlsx    # export only after approval
     uv run python scripts/search.py --resume <thread_id> --export order.csv      # re-export an approved run
     uv run python scripts/search.py "need 10 X by ..." --no-alternatives        # skip the alternatives branch
+    uv run python scripts/search.py --bom bom.csv --quote acme.pdf --quote b.xlsx [--quote-currency USD]
 
 Items no supplier can deliver get checked alternative parts (P6): shown with their code verdict; one is used only
 if you pick its offer: --pick 1=alt:MPN:digikey:...
@@ -52,6 +53,7 @@ from supplier_agent.sources.digikey import DigiKeyClient
 from supplier_agent.sources.element14 import Element14Client
 from supplier_agent.sources.files import BomError, parse_bom
 from supplier_agent.sources.mouser import MouserClient
+from supplier_agent.sources.quotes import QuoteError, parse_quote
 from supplier_agent.terms import LIST_PRICE_NOTE
 
 
@@ -136,6 +138,9 @@ async def main() -> None:
     ap.add_argument("--bom", help="BOM file (.csv or .xlsx) with MPN and Qty columns")
     ap.add_argument("--deadline", type=date.fromisoformat, help="YYYY-MM-DD (with --bom)")
     ap.add_argument("--export", help="write the approved order to .csv or .xlsx")
+    ap.add_argument("--quote", action="append", default=[], help="supplier quote file (.csv/.xlsx/.pdf), Tier 3")
+    ap.add_argument("--quote-currency", help="currency for quote rows that do not state one (never guessed)")
+    ap.add_argument("--quotes-authorized", action="store_true", help="you vouch the quoting sellers are authorized")
     ap.add_argument("--no-alternatives", action="store_true", help="skip the alternatives branch (faster, no LLM)")
     ap.add_argument("--duty-pct", type=float, help="your own import duty estimate in %% (adds an estimate column)")
     args = ap.parse_args()
@@ -153,6 +158,19 @@ async def main() -> None:
         print(f"BOM: {len(bom.items)} lines read" + (f", {len(bom.problems)} rows skipped" if bom.problems else ""))
         for prob in bom.problems:
             print(f"  skipped {prob}")
+
+    quote_records = []
+    for qf in args.quote:
+        try:
+            parsed = parse_quote(Path(qf).read_bytes(), qf, currency=args.quote_currency,
+                                 authorized=args.quotes_authorized)
+        except (QuoteError, OSError) as e:
+            sys.exit(f"quote {qf} not usable: {e}")
+        print(f"Quote {qf}: {parsed.supplier}, {len(parsed.records)} parts"
+              + (f", valid until {parsed.valid_until}" if parsed.valid_until else ""))
+        for prob in parsed.problems:
+            print(f"  skipped {prob}")
+        quote_records += parsed.records
 
     get_settings().apply_langsmith_env()  # trace runs to LangSmith project 'supplier-discovery'
     cache = SupabaseApiCache()
@@ -185,7 +203,7 @@ async def main() -> None:
                         print(f"  ALTERNATIVE accepted for {sel.alternative_for} ({sel.verdict}); check the pinout")
                     print(f"  {r.mpn} x {sel.offer.order_qty} from {r.supplier_name}: INR {r.total_inr_at_qty:,.2f} "
                           f"({sel.offer.price_basis}); delivery {sel.offer.delivery_label or 'not stated'}")
-                    print(f"    order here: {r.product_url}")
+                    print(f"    order here: {r.product_url}" if r.product_url else f"    order per the supplier's quote: {r.notes}")
                 if values["status"] == "approved":
                     summary = build_summary(values["results"], values["selected"])
                     show_summary(summary)
@@ -206,6 +224,8 @@ async def main() -> None:
                     return
             else:
                 graph_input = {"request": request} if request is not None else {"query": args.query}
+                if quote_records:
+                    graph_input["quotes"] = quote_records
                 if args.duty_pct is not None:
                     graph_input["import_duty_pct"] = Decimal(str(args.duty_pct))
                 values = await graph.ainvoke(graph_input, config)

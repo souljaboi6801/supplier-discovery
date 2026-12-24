@@ -13,6 +13,7 @@ from supplier_agent.models import (
     ReviewDecision,
     SearchRequest,
     SelectedOffer,
+    SupplierRecord,
 )
 
 Status = Literal["running", "awaiting_review", "approved", "rejected", "failed"]
@@ -22,6 +23,7 @@ class AgentState(TypedDict, total=False):
     query: str | None  # free text from the user (parsed by the LLM, checked by code)
     request: SearchRequest | None  # structured request (skips the LLM)
     import_duty_pct: Decimal | None  # user setting (never from the LLM); copied onto the request
+    quotes: list[SupplierRecord]  # Tier 3: records parsed from the user's quote files (sources/quotes.py)
     parse_notes: list[str]  # what the guardrails / parser changed or rejected, and why
     fetches: Annotated[list[FetchResult], operator.add]
     fx_rates: dict[str, Decimal]

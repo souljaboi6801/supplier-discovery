@@ -30,6 +30,7 @@ Tax basis and delivery time come from the distributors' own pages, each entry ci
 
 ## BOM upload and order summary (P4b)
 - `sources/files.py` reads CSV/.xlsx into `RequestItem`s; the BOM path skips the LLM. Bad rows are skipped and reported with their row number.
+- `sources/quotes.py` reads supplier quotes (CSV/.xlsx/PDF table) into Tier 3 `SupplierRecord`s (`source_name="quote"`, file + rows in `notes`), code only; `merge_and_normalise` adds them per item as provider "quote", so ranking, the output guardrail and review treat them like API offers.
 - After approval, `order.py` builds one order per distributor: goods subtotal (excl. GST), delivery charge from `terms.py` (only with a cited page; otherwise "delivery charge not verified"), latest arrival, and lines not filled with reasons.
 - Export (CSV/XLSX) only for approved runs; text cells starting with `= + - @` are prefixed with `'` so spreadsheets never run them.
 

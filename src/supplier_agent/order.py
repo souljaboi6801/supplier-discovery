@@ -32,6 +32,7 @@ class OrderLine(BaseModel):
     mpn: str
     alternative_for: str | None = None  # the BOM part this accepted alternative replaces
     alternative_verdict: str | None = None  # drop_in / similar (code verdict at acceptance)
+    quote_ref: str | None = None  # Tier 3: which quote file and rows this line comes from (no product page)
     manufacturer: str | None
     requested_qty: int
     order_qty: int
@@ -92,6 +93,7 @@ def _line(s: SelectedOffer) -> OrderLine:
         mpn=r.mpn,
         alternative_for=s.alternative_for,
         alternative_verdict=s.verdict,
+        quote_ref=r.notes if r.source_tier == 3 else None,
         manufacturer=r.manufacturer,
         requested_qty=o.requested_qty,
         order_qty=o.order_qty,
@@ -188,7 +190,7 @@ LINE_COLUMNS = [
     ("Stock", "stock_qty"),
     ("Product page (order here)", "product_url"), ("Source", "source_name"), ("Source tier", "source_tier"),
     ("Fetched at (UTC)", "fetched_at"),
-    ("Alternative for", "alternative_for"), ("Alt. verdict", "alternative_verdict"),
+    ("Alternative for", "alternative_for"), ("Alt. verdict", "alternative_verdict"), ("Quote (file, rows)", "quote_ref"),
 ]
 ORDER_COLUMNS = ["Distributor", "Lines", "Subtotal INR (excl. GST)", "Delivery charge INR", "Delivery charge rule",
                  "Total INR", "Price basis", "Import duty", "Latest arrival"]  # latest, or "not before <date>" if unknown
@@ -237,6 +239,10 @@ def notes(summary: OrderSummary, search_id: str) -> list[str]:
         LIST_PRICE_NOTE,
         f"'{IMPORT_DUTY_BADGE}': the buyer pays import duty on top. Landed cost (if shown) is only your own estimate.",
     ]
+    quoted = [ln for o in summary.orders for ln in o.lines if ln.quote_ref]
+    if quoted:
+        out.append("Quote-file lines: order with that supplier as their quote says (no product page); "
+                   "the quote's GST basis and delivery terms were not verified by this tool.")
     alts = [ln for o in summary.orders for ln in o.lines if ln.alternative_for]
     if alts:
         out.append("Alternative parts accepted by you: " + "; ".join(

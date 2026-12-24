@@ -2,7 +2,8 @@
 
     input_guardrail -> parse_request
       -> fetch (Send: one per item x provider, in parallel)
-      -> merge_and_normalise (FX rates) -> rank -> output_guardrail
+      -> merge_and_normalise (adds the user's quote-file records as provider "quote"; FX rates)
+      -> rank -> output_guardrail
       -> alternatives (only items with no eligible offer, and only if a finder is given)
       -> human_review (interrupt: approve / reject) -> END
 
@@ -13,6 +14,7 @@ after output_guardrail instead (evals).
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from datetime import date
 from typing import Any, Protocol
@@ -107,8 +109,10 @@ def build_graph(
         return {"fetches": [result]}
 
     async def merge_and_normalise(state: AgentState) -> dict:
-        currencies = {b.currency for f in state.get("fetches", []) for r in f.records for b in r.price_breaks}
-        return {"fx_rates": await fx.to_inr(currencies)}
+        quoted = quote_fetches(state.get("request"), state.get("quotes", []))
+        fetches = [*state.get("fetches", []), *quoted]
+        currencies = {b.currency for f in fetches for r in f.records for b in r.price_breaks}
+        return {"fetches": quoted, "fx_rates": await fx.to_inr(currencies)}
 
     async def rank(state: AgentState) -> dict:
         request = state["request"]
@@ -182,10 +186,27 @@ def build_graph(
     return g.compile(checkpointer=checkpointer)
 
 
+def _mpn_key(mpn: str) -> str:
+    return "".join(mpn.upper().split())
+
+
+def quote_fetches(request: Any, quotes: list[SupplierRecord]) -> list[FetchResult]:
+    """Quote records as one more provider per item (exact MPN match, spaces and case ignored), so ranking, the
+    output guardrail and review treat them like API records."""
+    if request is None or not quotes:
+        return []
+    out = []
+    for i, item in enumerate(request.items):
+        mine = [r for r in quotes if _mpn_key(r.mpn) == _mpn_key(item.mpn)]
+        if mine:
+            out.append(FetchResult(item_index=i, provider="quote", records=mine))
+    return out
+
+
 def _dedupe(records: list[SupplierRecord]) -> list[SupplierRecord]:
     seen, out = set(), []
     for r in records:
-        key = (r.source_name, r.supplier_part_number or r.product_url, r.mpn.upper())
+        key = (r.source_name, r.supplier_name, r.supplier_part_number or r.product_url, r.mpn.upper())
         if key not in seen:
             seen.add(key)
             out.append(r)
@@ -196,7 +217,9 @@ def _with_ids(offers: list[RankedOffer]) -> list[RankedOffer]:
     seen: dict[str, int] = {}
     out = []
     for o in offers:
-        base = f"{o.record.source_name}:{o.record.supplier_part_number or o.record.mpn}"
+        r = o.record
+        who = f":{re.sub(r'[^a-z0-9]+', '-', r.supplier_name.lower()).strip('-')[:24]}" if r.source_tier == 3 else ""
+        base = f"{r.source_name}{who}:{r.supplier_part_number or r.mpn}"
         seen[base] = seen.get(base, 0) + 1
         oid = base if seen[base] == 1 else f"{base}#{seen[base]}"
         out.append(o.model_copy(update={"offer_id": oid}))
